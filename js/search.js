@@ -1,82 +1,71 @@
-var searchFunc = function (path, search_id, content_id) {
-    'use strict';
-    $.ajax({
-        url: path,
-        dataType: "xml",
-        success: function (xmlResponse) {
-            // get the contents from search data
-            var datas = $("entry", xmlResponse).map(function () {
-                return {
-                    title: $("title", this).text(),
-                    content: $("content", this).text(),
-                    url: $("url", this).text()
-                };
-            }).get();
-            var $input = document.getElementById(search_id);
-            var $resultContent = document.getElementById(content_id);
-            $input.addEventListener('input', function () {
-                var str = '<ul class=\"search-result-list\">';
-                var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
-                $resultContent.innerHTML = "";
-                if (this.value.trim().length <= 0) {
-                    return;
-                }
-                // perform local searching
-                var cnt = 1;
-                datas.forEach(function (data) {
-                    var isMatch = true;
-                    var content_index = [];
-                    var data_title = data.title.trim().toLowerCase();
-                    var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
-                    var data_url = data.url;
-                    var index_title = -1;
-                    var index_content = -1;
-                    var first_occur = -1;
-                    // only match artiles with not empty titles and contents
-                    if (data_title != '' && data_content != '') {
-                        keywords.forEach(function (keyword, i) {
-                            index_title = data_title.indexOf(keyword);
-                            index_content = data_content.indexOf(keyword);
-                            if (index_title < 0 && index_content < 0) {
-                                isMatch = false;
-                            } else {
-                                if (index_content < 0) {
-                                    index_content = 0;
-                                }
-                                if (i == 0) {
-                                    first_occur = index_content;
-                                }
-                            }
-                        });
-                    }
-                    // show search results
-                    if (isMatch) {
-                        str += "<li><a href='" + data_url + "' class='search-result-title'>" + String(cnt) + ". " + data_title + "</a>";
-                        cnt += 1;
+// Do not download or parse the full blog index until someone uses blog search.
+(() => {
+    const input = document.getElementById('searchInput');
+    const result = document.getElementById('searchResult');
+    let index;
 
-                        var content = data.content.trim().replace(/<[^>]+>/g, "");
-                        if (first_occur >= 0) {
-                            // cut out 100 characters
-                            var start = first_occur - 20;
-                            if (start < 0) {
-                                start = 0;
-                            }
-                            var match_content = content.substr(start, 100);
-                            // highlight all keywords
-                            keywords.forEach(function (keyword) {
-                                var regS = new RegExp(keyword, "gi");
-                                match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
-                            });
+    async function loadIndex() {
+        const response = await fetch(input.dataset.index);
+        if (!response.ok) throw new Error('Search index unavailable');
+        const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+        if (xml.querySelector('parsererror')) throw new Error('Invalid search index');
+        return Array.from(xml.querySelectorAll('entry'), entry => {
+            const title = entry.querySelector('title').textContent.trim();
+            const url = new URL(entry.querySelector('url').textContent.trim(), location.origin);
+            const content = entry.querySelector('content').textContent
+                .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            return { title, url, content, text: (title + ' ' + content).toLowerCase() };
+        });
+    }
 
-                            str += "<p class=\"search-result\">" + match_content + "...</p>"
-                        }
-                        str += "</li>";
-                    }
-                });
-                str += "</ul>";
-                str = "<p class=\"search-result-summary\">共找到" + String(cnt-1) + "条结果</p>"  + str;
-                $resultContent.innerHTML = str;
-            });
+    function showResults(posts) {
+        const query = input.value.trim().toLowerCase();
+        result.replaceChildren();
+        if (!query) return;
+        const terms = query.split(/\s+/);
+        const list = document.createElement('ul');
+        list.className = 'search-result-list';
+        for (const post of posts) {
+            if (post.url.origin !== location.origin || !terms.every(term => post.text.includes(term))) continue;
+            const row = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = post.url.href;
+            link.className = 'search-result-title';
+            link.textContent = post.title;
+            row.append(link);
+            const at = post.content.toLowerCase().indexOf(terms[0]);
+            const desc = document.createElement('p');
+            desc.className = 'search-result';
+            if (at >= 0) {
+                const end = at + terms[0].length;
+                const keyword = document.createElement('em');
+                keyword.className = 'search-keyword';
+                keyword.textContent = post.content.slice(at, end);
+                desc.append(post.content.slice(Math.max(0, at - 20), at), keyword,
+                    post.content.slice(end, end + 80));
+            } else {
+                desc.textContent = post.content.slice(0, 100);
+            }
+            row.append(desc);
+            list.append(row);
+        }
+        result.append(list.children.length ? list : '没有找到相关文章');
+    }
+
+    input.addEventListener('input', () => {
+        if (!input.value.trim()) {
+            result.replaceChildren();
+        } else if (index) {
+            showResults(index);
+        } else if (!result.hasAttribute('aria-busy')) {
+            result.setAttribute('aria-busy', 'true');
+            result.textContent = '正在搜索…';
+            loadIndex().then(posts => {
+                index = posts;
+                showResults(posts);
+            }).catch(() => {
+                result.textContent = input.value.trim() ? '搜索索引加载失败，请重新输入以重试。' : '';
+            }).finally(() => result.removeAttribute('aria-busy'));
         }
     });
-}
+})();

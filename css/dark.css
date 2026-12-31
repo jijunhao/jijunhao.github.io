@@ -39,9 +39,6 @@ body.DarkMode .row .text,
 body.DarkMode .statis .name,
 body.DarkMode .supervise_details,
 body.DarkMode .title,
-body.DarkMode .v[data-class="v"] .vcount,
-body.DarkMode .v[data-class="v"] .vcount .vnum,
-body.DarkMode .valine-card .comment_headling,
 body.DarkMode a body.DarkMode table,
 body.DarkMode article .article-content .summary,
 body.DarkMode article .article-tags .chip,
@@ -68,9 +65,6 @@ body.DarkMode .read .bg-cover .description {
 }
 body.DarkMode .fArticleTitle, body.DarkMode .fArticleAuthor, body.DarkMode .fArticleUpdate {
     color: rgba(255, 255, 255, 0.6) !important;
-}
-body.DarkMode .v[data-class="v"] .vinput, .v[data-class="v"] .veditor, .v[data-class="v"] p, .v[data-class="v"] pre code, .v[data-class="v"] .status-bar {
-    color: rgba(255, 255, 255, 0.6);
 }
 body.DarkMode blockquote {
     background-color: #666 !important;
@@ -106,33 +100,14 @@ body.DarkMode span.bg-color {
 }
 
 /* 背景颜色变黑色 */
-body.DarkMode #vcomments ::placeholder,
-body.DarkMode #vcomments .vbtn,
-body.DarkMode #waline ::placeholder,
-body.DarkMode #waline .wl-header label ,
-body.DarkMode #waline .wl-header input,
-body.DarkMode #waline .wl-btn,
-body.DarkMode #waline .wl-footer .wl-action svg,
-body.DarkMode #waline .wl-reply svg,
-body.DarkMode #waline .wl-info span,
-body.DarkMode #waline .wl-info div,
 body.DarkMode .toc-widget,
 body.DarkMode .tag_share .chip,
 body.DarkMode .archive-container,
 body.DarkMode .modal,
-body.DarkMode .v[data-class="v"] .vcount,
 body.DarkMode header .side-nav,
 body.DarkMode header .side-nav .menu-list .m-nav-show {
     filter: invert(0.8);
 }
-body.DarkMode .waline-card .comment_headling span {
-    color: rgba(255, 255, 255, 0.6);
-}
-body.DarkMode #waline .wl-card .wl-meta span{
-    color: rgba(255, 255, 255, 0.6);
-    background: #666666;
-}
-
 body.DarkMode .tabs .tab a,
 body.DarkMode .tabs .tab {
     filter: invert(0.8);
@@ -236,13 +211,10 @@ body.DarkMode header .brand-logo .logo-img {
 .DarkMode #readmode, 
 .DarkMode #backTop, 
 .DarkMode #button-body,
-.DarkMode .comment-scroll,
 .DarkMode .recommend .post-card, 
 .DarkMode .post-card,
 .DarkMode .read-more,
 .DarkMode #floating-toc-btn .btn-floating, 
-.DarkMode #vcomments .vtag, 
-.DarkMode #waline .v, 
 .DarkMode #cd-timeline,
 .DarkMode .V-badge, 
 .DarkMode .V-title-top, 
@@ -253,7 +225,6 @@ body.DarkMode header .brand-logo .logo-img {
 .DarkMode .card-image:after, 
 .DarkMode .card-image:before, 
 .DarkMode .cat-container, 
-.DarkMode .comment-switch, 
 .DarkMode .new-item-badge, 
 .DarkMode .note, 
 .DarkMode .our-team .pic, 
@@ -317,18 +288,6 @@ body.DarkMode {
     background-color: rgba(30, 30, 30);
 }
 
-body.DarkMode #vcomments textarea,
-body.DarkMode #waline textarea {
-    background: url(/medias_webp/simiao.webp) 100% 100% no-repeat;
-    box-sizing: border-box;
-    background-size: contain;
-    background-position: right;
-    background-color: rgba(255, 255, 255, 0);
-    resize: vertical;
-    caret-color: red;
-    color: #b8abab;
-    white-space: pre-line
-}
 /* 黑夜模式动画 */
 .Cuteen_DarkSky,
 .Cuteen_DarkSky:before {

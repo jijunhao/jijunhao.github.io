@@ -58,7 +58,7 @@ $(function () {
     });
 
     /*初始化瀑布流布局*/
-    $('#articles').masonry({
+    if ($.fn.masonry) $('#articles').masonry({
         itemSelector: '.article'
     });
 
@@ -100,7 +100,7 @@ $(function () {
                 this.insertAdjacentElement('afterend', captionDiv)
             }
         });
-        $('#articleContent, #myGallery').lightGallery({
+        if ($.fn.lightGallery) $('#articleContent, #myGallery').lightGallery({
             selector: '.img-item',
             // 启用字幕
             subHtmlSelectorRelative: true
@@ -108,7 +108,7 @@ $(function () {
 
         // progress bar init
         const progressElement = window.document.querySelector('.progress-bar');
-        if (progressElement) {
+        if (progressElement && typeof ScrollProgress === 'function') {
             new ScrollProgress((x, y) => {
                 progressElement.style.width = y * 100 + '%';
             });

@@ -1,3 +1,13 @@
 /* Here is your custom css styles. */
 /* Fall back to native MathML if the formula stylesheet is unavailable. */
 .katex-html { display: none; }
+
+/* Render the first slide before the deferred carousel code starts. */
+.bg-cover.about-cover {
+    background-color: #455a64;
+    background-image: var(--daily-cover);
+}
+
+.index-cover .about-cover {
+    visibility: visible;
+}
