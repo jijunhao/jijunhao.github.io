@@ -1,1 +1,3 @@
 /* Here is your custom css styles. */
+/* Fall back to native MathML if the formula stylesheet is unavailable. */
+.katex-html { display: none; }

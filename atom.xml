@@ -3,11 +3,11 @@
   <title>季俊豪的博客</title>
   
   <subtitle>感谢各位的来访，请在留言板上留下你的足迹</subtitle>
-  <link href="http://jijunhao.github.io/atom.xml" rel="self"/>
+  <link href="https://jijunhao.github.io/atom.xml" rel="self"/>
   
-  <link href="http://jijunhao.github.io/"/>
+  <link href="https://jijunhao.github.io/"/>
   <updated>2024-04-15T03:25:37.560Z</updated>
-  <id>http://jijunhao.github.io/</id>
+  <id>https://jijunhao.github.io/</id>
   
   <author>
     <name>JiJunhao</name>
@@ -18,8 +18,8 @@
   
   <entry>
     <title>机器学习论文中公式规范</title>
-    <link href="http://jijunhao.github.io/2024/04/01/article20240401/"/>
-    <id>http://jijunhao.github.io/2024/04/01/article20240401/</id>
+    <link href="https://jijunhao.github.io/2024/04/01/article20240401/"/>
+    <id>https://jijunhao.github.io/2024/04/01/article20240401/</id>
     <published>2024-04-01T15:23:23.000Z</published>
     <updated>2024-04-15T03:25:37.560Z</updated>
     
@@ -39,19 +39,19 @@
     
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
     
     
-    <category term="机器学习" scheme="http://jijunhao.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
+    <category term="机器学习" scheme="https://jijunhao.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>EfficientViT Memory Efficient Vision Transformer with Cascaded Group Attention</title>
-    <link href="http://jijunhao.github.io/2023/11/06/article20231106/"/>
-    <id>http://jijunhao.github.io/2023/11/06/article20231106/</id>
+    <link href="https://jijunhao.github.io/2023/11/06/article20231106/"/>
+    <id>https://jijunhao.github.io/2023/11/06/article20231106/</id>
     <published>2023-11-06T15:23:23.000Z</published>
     <updated>2024-04-15T02:44:08.381Z</updated>
     
@@ -72,19 +72,19 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="CV" scheme="http://jijunhao.github.io/tags/CV/"/>
+    <category term="CV" scheme="https://jijunhao.github.io/tags/CV/"/>
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>SCI写作-Abstract</title>
-    <link href="http://jijunhao.github.io/2023/11/05/article20231105/"/>
-    <id>http://jijunhao.github.io/2023/11/05/article20231105/</id>
+    <link href="https://jijunhao.github.io/2023/11/05/article20231105/"/>
+    <id>https://jijunhao.github.io/2023/11/05/article20231105/</id>
     <published>2023-11-05T15:23:23.000Z</published>
     <updated>2023-12-11T06:51:12.108Z</updated>
     
@@ -99,17 +99,17 @@
     
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>SCI写作-Conclusion</title>
-    <link href="http://jijunhao.github.io/2023/11/04/article20231104/"/>
-    <id>http://jijunhao.github.io/2023/11/04/article20231104/</id>
+    <link href="https://jijunhao.github.io/2023/11/04/article20231104/"/>
+    <id>https://jijunhao.github.io/2023/11/04/article20231104/</id>
     <published>2023-11-04T15:23:23.000Z</published>
     <updated>2023-12-11T06:51:12.108Z</updated>
     
@@ -124,17 +124,17 @@
     
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>SCI写作-Experiments</title>
-    <link href="http://jijunhao.github.io/2023/11/03/article20231103/"/>
-    <id>http://jijunhao.github.io/2023/11/03/article20231103/</id>
+    <link href="https://jijunhao.github.io/2023/11/03/article20231103/"/>
+    <id>https://jijunhao.github.io/2023/11/03/article20231103/</id>
     <published>2023-11-03T15:23:23.000Z</published>
     <updated>2023-12-10T12:56:28.227Z</updated>
     
@@ -149,17 +149,17 @@
     
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>SCI写作-Method</title>
-    <link href="http://jijunhao.github.io/2023/11/02/article20231102/"/>
-    <id>http://jijunhao.github.io/2023/11/02/article20231102/</id>
+    <link href="https://jijunhao.github.io/2023/11/02/article20231102/"/>
+    <id>https://jijunhao.github.io/2023/11/02/article20231102/</id>
     <published>2023-11-02T12:07:03.000Z</published>
     <updated>2023-12-10T08:43:17.000Z</updated>
     
@@ -174,17 +174,17 @@
     
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>SCI写作-Introduction</title>
-    <link href="http://jijunhao.github.io/2023/11/01/article20231101/"/>
-    <id>http://jijunhao.github.io/2023/11/01/article20231101/</id>
+    <link href="https://jijunhao.github.io/2023/11/01/article20231101/"/>
+    <id>https://jijunhao.github.io/2023/11/01/article20231101/</id>
     <published>2023-11-01T12:07:03.000Z</published>
     <updated>2023-12-10T13:31:18.813Z</updated>
     
@@ -199,17 +199,17 @@
     
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
     
     
-    <category term="写作" scheme="http://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     
   </entry>
   
   <entry>
     <title>时间序列预测</title>
-    <link href="http://jijunhao.github.io/2023/09/02/article20230902/"/>
-    <id>http://jijunhao.github.io/2023/09/02/article20230902/</id>
+    <link href="https://jijunhao.github.io/2023/09/02/article20230902/"/>
+    <id>https://jijunhao.github.io/2023/09/02/article20230902/</id>
     <published>2023-09-02T12:07:03.000Z</published>
     <updated>2023-11-15T15:08:47.814Z</updated>
     
@@ -224,17 +224,17 @@
     
     
     
-    <category term="数学建模" scheme="http://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
+    <category term="数学建模" scheme="https://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
     
     
-    <category term="数学建模" scheme="http://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
+    <category term="数学建模" scheme="https://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
     
   </entry>
   
   <entry>
     <title>灰色预测</title>
-    <link href="http://jijunhao.github.io/2023/09/01/article20230901/"/>
-    <id>http://jijunhao.github.io/2023/09/01/article20230901/</id>
+    <link href="https://jijunhao.github.io/2023/09/01/article20230901/"/>
+    <id>https://jijunhao.github.io/2023/09/01/article20230901/</id>
     <published>2023-09-01T12:07:03.000Z</published>
     <updated>2024-04-15T02:54:25.355Z</updated>
     
@@ -250,17 +250,17 @@
     
     
     
-    <category term="数学建模" scheme="http://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
+    <category term="数学建模" scheme="https://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
     
     
-    <category term="数学建模" scheme="http://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
+    <category term="数学建模" scheme="https://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
     
   </entry>
   
   <entry>
     <title>3D-Aware Adversarial Makeup Generation for Facial Privacy Protection</title>
-    <link href="http://jijunhao.github.io/2023/07/03/article20230703/"/>
-    <id>http://jijunhao.github.io/2023/07/03/article20230703/</id>
+    <link href="https://jijunhao.github.io/2023/07/03/article20230703/"/>
+    <id>https://jijunhao.github.io/2023/07/03/article20230703/</id>
     <published>2023-07-03T12:07:03.000Z</published>
     <updated>2023-10-23T15:11:52.996Z</updated>
     
@@ -275,17 +275,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Privacy Protection" scheme="http://jijunhao.github.io/tags/Privacy-Protection/"/>
+    <category term="Privacy Protection" scheme="https://jijunhao.github.io/tags/Privacy-Protection/"/>
     
   </entry>
   
   <entry>
     <title>A Survey on Differential Privacy for Unstructured Data Content</title>
-    <link href="http://jijunhao.github.io/2023/06/01/article20230601/"/>
-    <id>http://jijunhao.github.io/2023/06/01/article20230601/</id>
+    <link href="https://jijunhao.github.io/2023/06/01/article20230601/"/>
+    <id>https://jijunhao.github.io/2023/06/01/article20230601/</id>
     <published>2023-06-01T12:07:03.000Z</published>
     <updated>2023-11-13T13:24:26.935Z</updated>
     
@@ -300,19 +300,19 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Differential Privacy" scheme="http://jijunhao.github.io/tags/Differential-Privacy/"/>
+    <category term="Differential Privacy" scheme="https://jijunhao.github.io/tags/Differential-Privacy/"/>
     
-    <category term="Privacy Protection" scheme="http://jijunhao.github.io/tags/Privacy-Protection/"/>
+    <category term="Privacy Protection" scheme="https://jijunhao.github.io/tags/Privacy-Protection/"/>
     
   </entry>
   
   <entry>
     <title>Conditional Identity Anonymization Generative Adversarial Networks</title>
-    <link href="http://jijunhao.github.io/2023/05/01/article20230501/"/>
-    <id>http://jijunhao.github.io/2023/05/01/article20230501/</id>
+    <link href="https://jijunhao.github.io/2023/05/01/article20230501/"/>
+    <id>https://jijunhao.github.io/2023/05/01/article20230501/</id>
     <published>2023-05-01T12:07:03.000Z</published>
     <updated>2024-04-30T10:30:27.268Z</updated>
     
@@ -327,19 +327,19 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Privacy Protection" scheme="http://jijunhao.github.io/tags/Privacy-Protection/"/>
+    <category term="Privacy Protection" scheme="https://jijunhao.github.io/tags/Privacy-Protection/"/>
     
-    <category term="人脸生成" scheme="http://jijunhao.github.io/tags/%E4%BA%BA%E8%84%B8%E7%94%9F%E6%88%90/"/>
+    <category term="人脸生成" scheme="https://jijunhao.github.io/tags/%E4%BA%BA%E8%84%B8%E7%94%9F%E6%88%90/"/>
     
   </entry>
   
   <entry>
     <title>人脸识别任务</title>
-    <link href="http://jijunhao.github.io/2023/04/30/article20230430/"/>
-    <id>http://jijunhao.github.io/2023/04/30/article20230430/</id>
+    <link href="https://jijunhao.github.io/2023/04/30/article20230430/"/>
+    <id>https://jijunhao.github.io/2023/04/30/article20230430/</id>
     <published>2023-04-30T02:07:56.000Z</published>
     <updated>2023-05-11T08:47:22.047Z</updated>
     
@@ -354,17 +354,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Face" scheme="http://jijunhao.github.io/tags/Face/"/>
+    <category term="Face" scheme="https://jijunhao.github.io/tags/Face/"/>
     
   </entry>
   
   <entry>
     <title>Diffusion公式推导和理解</title>
-    <link href="http://jijunhao.github.io/2023/04/28/article20230428/"/>
-    <id>http://jijunhao.github.io/2023/04/28/article20230428/</id>
+    <link href="https://jijunhao.github.io/2023/04/28/article20230428/"/>
+    <id>https://jijunhao.github.io/2023/04/28/article20230428/</id>
     <published>2023-04-28T02:07:56.000Z</published>
     <updated>2024-04-15T02:28:31.109Z</updated>
     
@@ -382,17 +382,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Diffusion" scheme="http://jijunhao.github.io/tags/Diffusion/"/>
+    <category term="Diffusion" scheme="https://jijunhao.github.io/tags/Diffusion/"/>
     
   </entry>
   
   <entry>
     <title>AI Generated Content(AIGC)</title>
-    <link href="http://jijunhao.github.io/2023/04/24/article20230424/"/>
-    <id>http://jijunhao.github.io/2023/04/24/article20230424/</id>
+    <link href="https://jijunhao.github.io/2023/04/24/article20230424/"/>
+    <id>https://jijunhao.github.io/2023/04/24/article20230424/</id>
     <published>2023-04-24T04:07:56.000Z</published>
     <updated>2023-04-29T13:26:30.377Z</updated>
     
@@ -408,17 +408,17 @@
     
     
     
-    <category term="人工智能" scheme="http://jijunhao.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
+    <category term="人工智能" scheme="https://jijunhao.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
     
     
-    <category term="AIGC" scheme="http://jijunhao.github.io/tags/AIGC/"/>
+    <category term="AIGC" scheme="https://jijunhao.github.io/tags/AIGC/"/>
     
   </entry>
   
   <entry>
     <title>Transformer and MLP 论文阅读</title>
-    <link href="http://jijunhao.github.io/2023/04/23/article20230423/"/>
-    <id>http://jijunhao.github.io/2023/04/23/article20230423/</id>
+    <link href="https://jijunhao.github.io/2023/04/23/article20230423/"/>
+    <id>https://jijunhao.github.io/2023/04/23/article20230423/</id>
     <published>2023-04-23T04:07:56.000Z</published>
     <updated>2023-04-29T08:40:18.512Z</updated>
     
@@ -433,17 +433,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Transformer" scheme="http://jijunhao.github.io/tags/Transformer/"/>
+    <category term="Transformer" scheme="https://jijunhao.github.io/tags/Transformer/"/>
     
   </entry>
   
   <entry>
     <title>Attention 论文阅读</title>
-    <link href="http://jijunhao.github.io/2023/04/22/article20230422/"/>
-    <id>http://jijunhao.github.io/2023/04/22/article20230422/</id>
+    <link href="https://jijunhao.github.io/2023/04/22/article20230422/"/>
+    <id>https://jijunhao.github.io/2023/04/22/article20230422/</id>
     <published>2023-04-22T04:07:56.000Z</published>
     <updated>2023-04-29T08:40:15.544Z</updated>
     
@@ -459,17 +459,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Attention" scheme="http://jijunhao.github.io/tags/Attention/"/>
+    <category term="Attention" scheme="https://jijunhao.github.io/tags/Attention/"/>
     
   </entry>
   
   <entry>
     <title>Differential Privacy 论文阅读</title>
-    <link href="http://jijunhao.github.io/2023/04/21/article20230421/"/>
-    <id>http://jijunhao.github.io/2023/04/21/article20230421/</id>
+    <link href="https://jijunhao.github.io/2023/04/21/article20230421/"/>
+    <id>https://jijunhao.github.io/2023/04/21/article20230421/</id>
     <published>2023-04-21T04:07:56.000Z</published>
     <updated>2023-04-29T08:40:12.741Z</updated>
     
@@ -485,17 +485,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Differential Privacy" scheme="http://jijunhao.github.io/tags/Differential-Privacy/"/>
+    <category term="Differential Privacy" scheme="https://jijunhao.github.io/tags/Differential-Privacy/"/>
     
   </entry>
   
   <entry>
     <title>Diffusion Model 论文阅读</title>
-    <link href="http://jijunhao.github.io/2023/04/20/article20230420/"/>
-    <id>http://jijunhao.github.io/2023/04/20/article20230420/</id>
+    <link href="https://jijunhao.github.io/2023/04/20/article20230420/"/>
+    <id>https://jijunhao.github.io/2023/04/20/article20230420/</id>
     <published>2023-04-20T02:07:56.000Z</published>
     <updated>2023-04-29T08:40:09.013Z</updated>
     
@@ -514,17 +514,17 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="Diffusion" scheme="http://jijunhao.github.io/tags/Diffusion/"/>
+    <category term="Diffusion" scheme="https://jijunhao.github.io/tags/Diffusion/"/>
     
   </entry>
   
   <entry>
     <title>GAN 论文阅读</title>
-    <link href="http://jijunhao.github.io/2023/04/19/article20230419/"/>
-    <id>http://jijunhao.github.io/2023/04/19/article20230419/</id>
+    <link href="https://jijunhao.github.io/2023/04/19/article20230419/"/>
+    <id>https://jijunhao.github.io/2023/04/19/article20230419/</id>
     <published>2023-04-19T04:07:56.000Z</published>
     <updated>2023-04-29T08:40:05.797Z</updated>
     
@@ -543,10 +543,10 @@
     
     
     
-    <category term="论文阅读" scheme="http://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
     
     
-    <category term="GAN" scheme="http://jijunhao.github.io/tags/GAN/"/>
+    <category term="GAN" scheme="https://jijunhao.github.io/tags/GAN/"/>
     
   </entry>
   

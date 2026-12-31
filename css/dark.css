@@ -106,10 +106,6 @@ body.DarkMode span.bg-color {
 }
 
 /* 背景颜色变黑色 */
-/* body.DarkMode #rewardModal .modal-content, */
-body.DarkMode #reward .reward-link,
-body.DarkMode #rewardModal .fa-times,
-body.DarkMode #rewardModal .reward-title,
 body.DarkMode #vcomments ::placeholder,
 body.DarkMode #vcomments .vbtn,
 body.DarkMode #waline ::placeholder,
@@ -135,10 +131,6 @@ body.DarkMode .waline-card .comment_headling span {
 body.DarkMode #waline .wl-card .wl-meta span{
     color: rgba(255, 255, 255, 0.6);
     background: #666666;
-}
-
-body.DarkMode .reward-tabs img {
-    filter: invert(0.9) !important;
 }
 
 body.DarkMode .tabs .tab a,
