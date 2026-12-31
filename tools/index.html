@@ -38,7 +38,7 @@
 
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
-    <link rel="stylesheet" href="/css/tools.css?v=4">
+    <link rel="stylesheet" href="/css/tools.css?v=5">
     <link rel="modulepreload" href="/js/tools-core.js">
     
     
@@ -329,7 +329,18 @@
     
 <main id="workbench" aria-label="常用工具">
     <h1 class="sr-only">常用工具</h1>
-    <aside id="tool-rail" aria-label="工具分类">
+    <div id="tool-bar">
+        <button id="tool-switch" type="button" slot="tool-switch" aria-haspopup="dialog"
+                aria-controls="tool-chooser" aria-expanded="false" aria-label="切换工具">
+            <span id="active-tool"></span>
+            <span class="switch-label"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>切换工具<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+    </div>
+    <dialog id="tool-chooser" aria-labelledby="chooser-title">
+        <div class="split">
+            <h2 id="chooser-title">切换工具</h2>
+            <button type="button" class="icon-btn" aria-label="关闭" id="close-chooser"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+        </div>
         <div id="tool-directory" role="tablist" aria-label="选择工具" aria-orientation="vertical">
             
             <div class="tool-group" role="presentation">
@@ -407,18 +418,6 @@
                 
             </div>
             
-        </div>
-    </aside>
-    <div id="tool-bar">
-        <button id="tool-switch" type="button" slot="tool-switch" aria-haspopup="dialog"
-                aria-controls="tool-chooser" aria-expanded="false" aria-label="切换工具">
-            <span id="active-tool"></span><span class="switch-label">切换工具</span><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-    </div>
-    <dialog id="tool-chooser" aria-labelledby="chooser-title">
-        <div class="split">
-            <h2 id="chooser-title">切换工具</h2>
-            <button type="button" class="icon-btn" aria-label="关闭" id="close-chooser"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
         </div>
     </dialog>
     <noscript>请启用 JavaScript 使用这些工具。</noscript>
@@ -653,7 +652,7 @@
     <script defer src="/js/matery.js?v=4"></script>
 
     
-    <script type="module" src="/js/tools.js?v=4"></script>
+    <script type="module" src="/js/tools.js?v=5"></script>
     
 </body>
 

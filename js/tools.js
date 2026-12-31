@@ -521,30 +521,107 @@ for (const button of bench.querySelectorAll('[data-clear]')) button.onclick = ()
     resetDiff();
 };
 
+// The PDF preview uses the same grip in a slot, leaving one set of resize controls to maintain.
+const desktop = matchMedia('(min-width: 993px)');
+function resizableColumns(container, host) {
+    const grip = node('div', 'column-grip');
+    grip.setAttribute('role', 'separator');
+    grip.setAttribute('aria-orientation', 'vertical');
+    grip.setAttribute('aria-label', '调整左右栏宽度');
+    grip.title = '拖动调整宽度，双击恢复等宽';
+    grip.tabIndex = 0;
+    grip.hidden = true;
+    if (host) {
+        grip.slot = 'divider';
+        host.append(grip);
+    } else {
+        container.children[1].before(grip);
+    }
+    const gap = 20;
+    const minimum = container.id === 'panel-json' ? 410 : 360;
+    let preferred = 50, actual = 50, limit = 50;
+    let pointer = null;
+    function layout() {
+        const width = container.clientWidth - gap;
+        const on = desktop.matches && width > 2 * minimum;
+        grip.hidden = !on;
+        if (!on) {
+            container.style.removeProperty('grid-template-columns');
+            container.style.removeProperty('column-gap');
+            return;
+        }
+        limit = Math.max(22, Math.ceil(100 * minimum / width));
+        actual = Math.max(limit, Math.min(100 - limit, preferred));
+        container.style.columnGap = '0';
+        container.style.gridTemplateColumns = `minmax(0, ${actual}fr) ${gap}px minmax(0, ${100 - actual}fr)`;
+        grip.setAttribute('aria-valuemin', limit);
+        grip.setAttribute('aria-valuemax', 100 - limit);
+        grip.setAttribute('aria-valuenow', actual);
+        grip.setAttribute('aria-valuetext', '左栏 ' + actual + '%，右栏 ' + (100 - actual) + '%');
+    }
+    function change(value) {
+        preferred = Math.max(limit, Math.min(100 - limit, value));
+        layout();
+    }
+    grip.onpointerdown = event => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        pointer = event.pointerId;
+        grip.setPointerCapture(pointer);
+    };
+    grip.onpointermove = event => {
+        if (event.pointerId !== pointer) return;
+        const box = container.getBoundingClientRect();
+        change(Math.round(100 * (event.clientX - box.left - gap / 2) / (box.width - gap)));
+    };
+    grip.onlostpointercapture = grip.onpointercancel = () => { pointer = null; };
+    grip.ondblclick = () => change(50);
+    grip.onkeydown = event => {
+        const keys = { ArrowLeft: actual - 2, ArrowRight: actual + 2, Home: limit, End: 100 - limit, Enter: 50 };
+        if (!Object.hasOwn(keys, event.key)) return;
+        event.preventDefault();
+        change(keys[event.key]);
+    };
+    new ResizeObserver(layout).observe(container);
+    desktop.addEventListener('change', layout);
+    layout();
+}
+for (const container of bench.querySelectorAll('#panel-json, #panel-codec, #panel-diff .duo')) {
+    resizableColumns(container);
+}
+
+
 // Only the selected tool's name goes in the address bar.
 const directory = byId('tool-directory');
 const tabs = Array.from(directory.querySelectorAll('[role="tab"]'));
 const chooser = byId('tool-chooser');
 const switcher = byId('tool-switch');
-const narrowScreen = matchMedia('(max-width: 992px)');
 const activeTab = () => tabs.find(tab => tab.hash === location.hash) || tabs[0];
 
 function positionSwitcher() {
     const current = activeTab();
     const host = byId(current.getAttribute('aria-controls')).querySelector('[data-file-tool][data-ready]');
-    const target = narrowScreen.matches && host ? host : byId('tool-bar');
-    if (switcher.parentNode !== target) target.append(switcher);
+    const target = host || byId('tool-bar');
+    if (switcher.parentNode !== target) {
+        const focused = document.activeElement === switcher;
+        target.append(switcher);
+        if (focused) switcher.focus({ preventScroll: true });
+    }
     byId('active-tool').replaceChildren(current.querySelector('svg').cloneNode(true), current.textContent.trim());
     switcher.setAttribute('aria-label', '切换工具，当前为' + current.textContent.trim());
 }
-function layoutDirectory() {
-    if (chooser.open) chooser.close();
-    (narrowScreen.matches ? chooser : byId('tool-rail')).append(directory);
-    positionSwitcher();
+function placeMenu() {
+    if (!chooser.open || !desktop.matches) return;
+    const trigger = switcher.getBoundingClientRect();
+    const x = Math.max(12, Math.min(trigger.left, innerWidth - chooser.offsetWidth - 12));
+    const y = Math.max(12, Math.min(trigger.bottom + 6, innerHeight - chooser.offsetHeight - 12));
+    chooser.style.setProperty('--menu-left', x + 'px');
+    chooser.style.setProperty('--menu-top', y + 'px');
 }
-narrowScreen.addEventListener('change', layoutDirectory);
+window.addEventListener('resize', placeMenu);
+desktop.addEventListener('change', () => { if (chooser.open) chooser.close(); });
 switcher.onclick = () => {
     chooser.showModal();
+    placeMenu();
     switcher.setAttribute('aria-expanded', 'true');
     activeTab().focus();
 };
@@ -569,9 +646,10 @@ async function showFileTool(host) {
     const key = host.dataset.fileTool;
     try {
         const module = key === 'ocr'
-            ? await import('/libs/workbench/v1/reader.js')
-            : await import('/libs/workbench/v1/files.js');
+            ? await import('/libs/workbench/v1/reader.js?v=2')
+            : await import('/libs/workbench/v1/files.js?v=2');
         module.mount(host, key);
+        if (key === 'ocr') resizableColumns(host.shadowRoot.getElementById('desk'), host);
         host.dataset.ready = '1';
         if (!host.closest('[hidden]')) positionSwitcher();
     } catch {
@@ -611,6 +689,21 @@ directory.onkeydown = e => {
     const prev = (i + tabs.length - 1) % tabs.length;
     const next = (i + 1) % tabs.length;
     const keys = { Home: 0, End: tabs.length - 1, ArrowLeft: prev, ArrowRight: next, ArrowUp: prev, ArrowDown: next };
+    if (desktop.matches) {
+        const groups = Array.from(directory.children);
+        const group = e.target.closest('.tool-group');
+        const groupIndex = groups.indexOf(group);
+        const column = Array.from(group.querySelectorAll('[role="tab"]'));
+        const row = column.indexOf(e.target);
+        const adjacent = offset => {
+            const other = groups[(groupIndex + offset + groups.length) % groups.length].querySelectorAll('[role="tab"]');
+            return tabs.indexOf(other[Math.min(row, other.length - 1)]);
+        };
+        keys.ArrowUp = tabs.indexOf(column[(row + column.length - 1) % column.length]);
+        keys.ArrowDown = tabs.indexOf(column[(row + 1) % column.length]);
+        keys.ArrowLeft = adjacent(-1);
+        keys.ArrowRight = adjacent(1);
+    }
     if (e.key === ' ') {
         e.preventDefault();
         tabs[i].click();
@@ -618,9 +711,7 @@ directory.onkeydown = e => {
     }
     if (!Object.hasOwn(keys, e.key)) return;
     e.preventDefault();
-    const tab = tabs[keys[e.key]];
-    tab.focus();
-    if (!chooser.open) tab.click();
+    tabs[keys[e.key]].focus();
 };
 // A drop outside a target must not navigate away from work in progress.
 for (const type of ['dragover', 'drop']) {
@@ -629,6 +720,5 @@ for (const type of ['dragover', 'drop']) {
     });
 }
 window.addEventListener('hashchange', selectTool);
-layoutDirectory();
 loadJson(example, true);
 selectTool();

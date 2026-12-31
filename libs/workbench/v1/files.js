@@ -1,8 +1,7 @@
 /*! Component versions and licenses: ./NOTICE.txt */
 var S=`<section id="workspace" aria-labelledby="title">
   <div class="row head">
-    <slot name="tool-switch"></slot>
-    <h2 id="title">PDF \u538B\u7F29</h2>
+    <slot name="tool-switch"><h2 id="title">PDF \u538B\u7F29</h2></slot>
     <div class="links">
       <button id="example" class="quiet">\u793A\u4F8B</button
       ><button id="help" class="icon" title="\u4F7F\u7528\u8BF4\u660E" aria-label="\u4F7F\u7528\u8BF4\u660E">
@@ -286,9 +285,6 @@ h3 {
   display: contents;
 }
 @media (max-width: 992px) {
-  :host([data-ready]) #title {
-    display: none;
-  }
   .row.head {
     margin: -4px 0 10px;
   }
@@ -708,16 +704,21 @@ dialog {
     min-height: 44px;
   }
 }
+@media (max-width: 355px) {
+  .choices label {
+    flex-direction: column;
+  }
+}
 @media (max-width: 370px) {
   #help svg {
     display: block;
   }
 }
 
-@media (max-width: 992px) and (min-height: 510px) {
+@media (min-height: 510px) {
   .row.head {
     position: sticky;
-    top: var(--header, 56px);
+    top: var(--header, 64px);
     z-index: 3;
     background: var(--paper);
     box-shadow:
@@ -732,7 +733,7 @@ dialog {
   select,
   button,
   textarea {
-    scroll-margin-top: calc(var(--header, 56px) + 60px);
+    scroll-margin-top: calc(var(--header, 64px) + 60px);
   }
 }
 `;var U=`<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
