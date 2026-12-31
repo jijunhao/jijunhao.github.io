@@ -45,7 +45,11 @@ body.DarkMode {
 #headNav a[href="/tools/"], #headNav a[href="/tools/"] i { color: var(--green) !important; }
 
 #workbench {
-    width: min(1125px, 90%);
+    width: min(1125px, 92%);
+    display: grid;
+    grid-template-columns: clamp(162px, 15vw, 184px) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(18px, 2vw, 28px);
     margin: 0 auto;
     padding: 24px 0 calc(40px + env(safe-area-inset-bottom, 0px));
     color: var(--ink);
@@ -67,29 +71,85 @@ body.DarkMode {
     gap: 8px;
 }
 #workbench :is(.subtle, .note) { font-size: 13px; color: var(--muted); }
-#workbench .tool-tabs {
-    display: flex;
-    gap: clamp(18px, 3vw, 40px);
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--rule);
+#workbench .tool-panel { min-width: 0; }
+#tool-rail {
+    position: sticky;
+    top: 86px;
+    padding-right: 16px;
+    border-right: 1px solid var(--rule);
+    max-height: calc(100dvh - 106px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
-#workbench .tool-tabs a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 52px;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-    padding: 2px 3px 0;
+#tool-directory .tool-group + .tool-group { margin-top: 22px; }
+#workbench #tool-directory h2 {
     color: var(--muted);
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 500;
+    padding: 0 12px 7px;
+    line-height: 22px;
+}
+#tool-directory a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    border-radius: 9px;
+    padding: 4px 12px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.4;
     white-space: nowrap;
 }
-#workbench .tool-tabs a:hover { color: var(--ink); }
-#workbench .tool-tabs [aria-selected="true"] { color: var(--green); border-color: currentColor; font-weight: 600; }
-#workbench .short-label { display: none; }
+#tool-directory a + a { margin-top: 2px; }
+#tool-directory a svg { color: var(--muted); }
+#tool-directory a:hover { background: var(--surface); }
+#tool-directory a[aria-selected="true"] { color: var(--green); background: var(--soft); font-weight: 600; }
+#tool-directory :is(a:hover, a[aria-selected="true"]) svg { color: var(--green); }
+#tool-bar, #tool-chooser:not([open]) { display: none; }
+#workbench #tool-switch {
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 600;
+    gap: 4px;
+    padding: 0 8px;
+    min-height: 44px;
+    margin-left: -7px;
+}
+#active-tool { display: inline-flex; gap: 8px; align-items: center; }
+#workbench #active-tool svg { width: 18px; height: 18px; }
+#workbench #tool-switch .switch-label { display: none; }
+#workbench #tool-bar #tool-switch { width: 100%; color: var(--ink); padding: 0 2px; margin: 0; }
+#workbench #tool-bar #tool-switch :is(svg, .switch-label) { color: var(--green); }
+#workbench #tool-bar #tool-switch .switch-label { display: block; margin-left: auto; font-size: 14px; font-weight: 500; }
+#tool-chooser {
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 28px));
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 12px 18px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 10px 48px #0818212b;
+}
+#tool-chooser::backdrop { background: rgba(11, 25, 38, .34); }
+#tool-chooser .split { margin-bottom: 8px; }
+#workbench #tool-chooser .split h2 { font-size: 17px; }
+#workbench #close-chooser { margin-right: -10px; width: 44px; height: 44px; }
+#workbench #close-chooser svg { width: 20px; height: 20px; }
+#tool-chooser .tool-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#tool-chooser #tool-directory .tool-group + .tool-group { margin-top: 16px; }
+#workbench #tool-chooser #tool-directory h2 { grid-column: 1 / -1; padding: 0; }
+#tool-chooser #tool-directory a { margin: 0; gap: 8px; padding: 5px 10px; font-size: 14px; }
+#tool-chooser #tool-directory a:not([aria-selected="true"]) { background: var(--surface); }
+#tool-chooser #tool-directory a:focus:not(:focus-visible) { outline: none; }
+html:has(#tool-chooser[open]) { overflow: hidden; }
 #workbench .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 #workbench .sheet {
     min-width: 0;
@@ -300,11 +360,17 @@ body.DarkMode {
 }
 body > textarea.clipboard { position: fixed; top: 0; left: -200vw; opacity: 0; }
 
+@media (max-width: 1250px) {
+    /* The floating arrow would cover downloads and text controls on small screens. */
+    #backTop { display: none !important; }
+}
 @media (max-width: 992px) {
-    #workbench { width: calc(100% - 2 * var(--side) - 36px); padding-top: 14px; }
+    #workbench { display: block; width: calc(100% - 2 * var(--side) - 36px); padding-top: 14px; }
+    #tool-rail { display: none; }
+    #tool-bar:has(> button) { display: block; margin-bottom: 12px; }
+}
+@media (max-width: 1120px) {
     #workbench .duo { gap: 14px; }
-    #workbench .tool-tabs { justify-content: space-between; gap: 6px; margin-bottom: 18px; }
-    #workbench .tool-tabs a { font-size: 15px; gap: 6px; }
     #workbench .bar { padding-inline: 10px; }
     #workbench .actions { gap: 4px; }
     #workbench .sheet.padded { padding: 18px; }
@@ -331,10 +397,6 @@ body > textarea.clipboard { position: fixed; top: 0; left: -200vw; opacity: 0; }
 }
 @media (max-width: 600px) {
     #workbench { width: calc(100% - 2 * var(--side) - 24px); padding-top: 10px; }
-    #workbench .tool-tabs { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 16px; gap: 0; }
-    #workbench .tool-tabs a { flex-direction: column; font-size: 13px; gap: 3px; min-height: 59px; padding: 3px 0 6px; }
-    #workbench .short-label { display: inline; }
-    #workbench .full-label { display: none; }
     #workbench .sheet { border-radius: 12px; }
     #workbench .sheet.padded { padding: 15px; }
     #workbench .bar, #workbench .bar.bottom { min-height: 54px; padding: 6px 8px 6px 12px; }
@@ -358,15 +420,39 @@ body > textarea.clipboard { position: fixed; top: 0; left: -200vw; opacity: 0; }
     #workbench .diff-line span:nth-child(-n+2) { font-size: 11px; padding-right: 4px; }
     #workbench .tree-row { padding-block: 5px; }
 }
+@media (min-width: 993px) and (max-width: 1120px) {
+    #workbench .actions { gap: 2px; }
+    #workbench button { padding-inline: 6px; }
+    #workbench #json-size { display: none; }
+    #tool-rail { padding-right: 12px; }
+}
 @media (max-width: 390px) {
+    #tool-chooser { padding-inline: 13px; }
+    #tool-chooser #tool-directory a { padding-inline: 8px; gap: 6px; }
     #workbench .switch svg, #workbench #json-format svg { display: none; }
     #workbench .bar, #workbench .actions { gap: 2px; }
     #workbench .bar.bottom { flex-wrap: wrap; }
     #workbench .values dd { font-size: 13px; }
     #workbench #json-foot { padding-right: 12px; }
 }
+@media (max-width: 992px) and (min-height: 510px) {
+    #tool-bar {
+        position: sticky;
+        top: var(--header, 56px);
+        z-index: 3;
+        background: var(--paper);
+        box-shadow: 0 -4px var(--paper), 0 4px var(--paper);
+    }
+    #workbench .tool-panel :is(input, select, textarea, button) {
+        scroll-margin-top: calc(var(--header, 56px) + 60px);
+    }
+}
+@media (min-width: 993px) and (max-height: 715px) {
+    #tool-directory a { min-height: 38px; }
+    #tool-directory .tool-group + .tool-group { margin-top: 13px; }
+    #workbench #tool-directory h2 { padding-bottom: 4px; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
     #workbench { padding-top: 6px; }
-    #workbench .tool-tabs { margin-bottom: 12px; }
     #workbench .editor, #workbench .preview { height: 240px; max-height: none; }
 }

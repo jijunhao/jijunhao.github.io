@@ -3,7 +3,12 @@ const shortcuts = [
     ['time', '时间戳转换', '时间转换 日期转换 时间戳转换器 timestamp unix'],
     ['ip', 'IP 查询', 'ip地址查询 公网ip ip归属地 ipv4 ipv6'],
     ['codec', '编解码', '编码 解码 url编码 url解码 base64'],
-    ['diff', '文本对比', '文本比较 差异对比 文本差异 diff']
+    ['diff', '文本对比', '文本比较 差异对比 文本差异 diff'],
+    ['pdf', 'PDF 压缩', '压缩pdf pdf瘦身 pdf文件压缩 压缩文件 减小pdf 缩小pdf'],
+    ['merge', 'PDF 合并与提取', '合并pdf pdf合并 pdf拆分 拆分pdf pdf分割 pdf提取页面 pdf重排 页面提取 提取pdf页面'],
+    ['album', '图片转 PDF', '图片合成pdf 图片转pdf 照片转pdf jpg转pdf jpeg转pdf png转pdf webp转pdf'],
+    ['image', '图片转换', '图片格式转换 图片压缩 图片缩放 压缩图片 jpg png webp jpeg 格式互转 图片转jpg 图片转png 图片转webp jpg转png png转jpg webp转jpg jpg转webp webp转png png转webp jpeg转png png转jpeg'],
+    ['ocr', '文字识别', 'ocr pp-ocrv6 paddleocr paddleocrv6 图片文字识别 图片转文字 识别文字 提取文字 文字提取 图片识别 pdf文字提取 pdf转文字 pdf转图片 pdf转图 pdf转png 导出png pdf图片导出 扫描件识别 扫描件转文字 识别图片']
 ];
 
 // Prefer standalone English words but allow prefixes such as Git in GitHub.
@@ -37,10 +42,16 @@ export function rank(post, words) {
 
 export function matchTools(words) {
     if (!words.length) return [];
-    return shortcuts.filter(([, name, aliases]) => {
+    // Word order matters when searching for a conversion, e.g. PDF 转 图片.
+    const phrase = words.join('');
+    const exact = [], partial = [];
+    for (const tool of shortcuts) {
+        const [, name, aliases] = tool;
         const labels = [name.replace(/\s+/g, '').toLowerCase(), ...aliases.split(' ')];
-        return words.every(word => labels.some(label => bestMatch(label, word)));
-    });
+        if (labels.includes(phrase)) exact.push(tool);
+        else if (words.every(word => labels.some(label => bestMatch(label, word)))) partial.push(tool);
+    }
+    return exact.length ? exact : partial;
 }
 
 if (typeof document !== 'undefined') setupSearch();

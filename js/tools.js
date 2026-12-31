@@ -522,16 +522,80 @@ for (const button of bench.querySelectorAll('[data-clear]')) button.onclick = ()
 };
 
 // Only the selected tool's name goes in the address bar.
-const tabs = Array.from(bench.querySelectorAll('[role="tab"]'));
+const directory = byId('tool-directory');
+const tabs = Array.from(directory.querySelectorAll('[role="tab"]'));
+const chooser = byId('tool-chooser');
+const switcher = byId('tool-switch');
+const narrowScreen = matchMedia('(max-width: 992px)');
+const activeTab = () => tabs.find(tab => tab.hash === location.hash) || tabs[0];
+
+function positionSwitcher() {
+    const current = activeTab();
+    const host = byId(current.getAttribute('aria-controls')).querySelector('[data-file-tool][data-ready]');
+    const target = narrowScreen.matches && host ? host : byId('tool-bar');
+    if (switcher.parentNode !== target) target.append(switcher);
+    byId('active-tool').replaceChildren(current.querySelector('svg').cloneNode(true), current.textContent.trim());
+    switcher.setAttribute('aria-label', '切换工具，当前为' + current.textContent.trim());
+}
+function layoutDirectory() {
+    if (chooser.open) chooser.close();
+    (narrowScreen.matches ? chooser : byId('tool-rail')).append(directory);
+    positionSwitcher();
+}
+narrowScreen.addEventListener('change', layoutDirectory);
+switcher.onclick = () => {
+    chooser.showModal();
+    switcher.setAttribute('aria-expanded', 'true');
+    activeTab().focus();
+};
+byId('close-chooser').onclick = () => chooser.close();
+chooser.addEventListener('close', () => switcher.setAttribute('aria-expanded', 'false'));
+chooser.addEventListener('click', event => {
+    if (event.target !== chooser) return;
+    const r = chooser.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right ||
+        event.clientY < r.top || event.clientY > r.bottom) chooser.close();
+});
+directory.addEventListener('click', event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (!tab || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (chooser.open) chooser.close();
+    if (tab !== activeTab()) window.scrollTo({ top: 0, behavior: 'instant' });
+});
+// Keep file processing code, PDF libraries and recognition models off the initial page.
+async function showFileTool(host) {
+    if (!host || host.dataset.loading || host.dataset.ready) return;
+    host.dataset.loading = '1';
+    const key = host.dataset.fileTool;
+    try {
+        const module = key === 'ocr'
+            ? await import('/libs/workbench/v1/reader.js')
+            : await import('/libs/workbench/v1/files.js');
+        module.mount(host, key);
+        host.dataset.ready = '1';
+        if (!host.closest('[hidden]')) positionSwitcher();
+    } catch {
+        const retry = node('button', 'outline', '工具加载失败，点击重试');
+        retry.type = 'button';
+        retry.onclick = () => showFileTool(host);
+        (host.shadowRoot || host).replaceChildren(retry);
+    } finally {
+        delete host.dataset.loading;
+    }
+}
+
 let timeInitialized = false;
 function selectTool() {
-    const current = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+    if (chooser.open) chooser.close();
+    const current = activeTab();
     for (const tab of tabs) {
         const active = tab === current;
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
         byId(tab.getAttribute('aria-controls')).hidden = !active;
     }
+    positionSwitcher();
+    showFileTool(byId(current.getAttribute('aria-controls')).querySelector('[data-file-tool]'));
     if (current.hash !== '#ip' && activeLookup) resetIP();
     clearInterval(clockTimer);
     if (current.hash === '#time') {
@@ -541,15 +605,30 @@ function selectTool() {
     }
     if (current.hash === '#json') updateGutter();
 }
-bench.querySelector('[role="tablist"]').onkeydown = e => {
+directory.onkeydown = e => {
     const i = tabs.indexOf(e.target);
-    if (i < 0) return;
-    const index = { Home: 0, End: tabs.length - 1, ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length }[e.key];
-    if (index === undefined) return;
+    if (i < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+    const prev = (i + tabs.length - 1) % tabs.length;
+    const next = (i + 1) % tabs.length;
+    const keys = { Home: 0, End: tabs.length - 1, ArrowLeft: prev, ArrowRight: next, ArrowUp: prev, ArrowDown: next };
+    if (e.key === ' ') {
+        e.preventDefault();
+        tabs[i].click();
+        return;
+    }
+    if (!Object.hasOwn(keys, e.key)) return;
     e.preventDefault();
-    tabs[index].focus();
-    tabs[index].click();
+    const tab = tabs[keys[e.key]];
+    tab.focus();
+    if (!chooser.open) tab.click();
 };
+// A drop outside a target must not navigate away from work in progress.
+for (const type of ['dragover', 'drop']) {
+    document.addEventListener(type, event => {
+        if (event.dataTransfer?.types.includes('Files')) event.preventDefault();
+    });
+}
 window.addEventListener('hashchange', selectTool);
+layoutDirectory();
 loadJson(example, true);
 selectTool();
