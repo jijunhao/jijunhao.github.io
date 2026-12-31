@@ -526,7 +526,6 @@ function selectTool() {
         tab.tabIndex = active ? 0 : -1;
         byId(tab.getAttribute('aria-controls')).hidden = !active;
     }
-    byId('privacy-text').textContent = current.hash === '#ip' ? '仅在点击查询时联网' : '本地处理，无需上传';
     if (current.hash !== '#ip' && activeLookup) resetIP();
     clearInterval(clockTimer);
     if (current.hash === '#time') {
