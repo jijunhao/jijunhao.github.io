@@ -278,32 +278,6 @@
   </entry>
   
   <entry>
-    <title>AI Generated Content(AIGC)</title>
-    <link href="https://jijunhao.github.io/2023/04/24/article20230424/"/>
-    <id>https://jijunhao.github.io/2023/04/24/article20230424/</id>
-    <published>2023-04-24T04:07:56.000Z</published>
-    <updated>2023-04-29T13:26:30.377Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;大模型是什么&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#大模型是什么&quot;&gt;&lt;/a&gt; 大模型是什么？&lt;/h2&gt;
-&lt;p&gt;大规模预训练模型(large pretrained language</summary>
-        
-      
-    
-    
-    
-    <category term="人工智能" scheme="https://jijunhao.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
-    
-    
-    <category term="AIGC" scheme="https://jijunhao.github.io/tags/AIGC/"/>
-    
-  </entry>
-  
-  <entry>
     <title>概率估计方法</title>
     <link href="https://jijunhao.github.io/2023/04/18/article20230418/"/>
     <id>https://jijunhao.github.io/2023/04/18/article20230418/</id>
@@ -550,6 +524,31 @@
     
     
     <category term="Git" scheme="https://jijunhao.github.io/tags/Git/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Hexo博客搭建进阶版</title>
+    <link href="https://jijunhao.github.io/2023/03/18/article20230318/"/>
+    <id>https://jijunhao.github.io/2023/03/18/article20230318/</id>
+    <published>2023-03-18T12:03:17.000Z</published>
+    <updated>2023-04-09T04:00:00.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;为什么选择-gitlab&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#为什么选择-gitlab&quot;&gt;&lt;/a&gt; 为什么选择</summary>
+        
+      
+    
+    
+    
+    <category term="博客" scheme="https://jijunhao.github.io/categories/%E5%8D%9A%E5%AE%A2/"/>
+    
+    
+    <category term="Hexo" scheme="https://jijunhao.github.io/tags/Hexo/"/>
     
   </entry>
   
