@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="Word论文排版, Ubuntu,ML,DL,Math,CV等">
-    <meta name="description" content="Word论文排版">
+    <meta name="description" content="论文分节、奇偶页眉、目录和图表编号的设置笔记">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -48,9 +48,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -392,14 +392,14 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-09">2023-04-09</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    319
+                    354
                 </div>
                 
 
@@ -448,29 +448,29 @@
 <p>设置论文摘要</p>
 </li>
 <li>
-<p>设置一级、二级、三级标题样式，并应用，ctrl+f查看导航标题</p>
+<p>给各级标题应用“标题 1、标题 2、标题 3”样式。打开导航窗格，检查标题层级。</p>
 </li>
 <li>
-<p>双击文档页眉处，设置页眉和页脚，插入页码。</p>
+<p>封面、摘要、正文需要不同页眉或页码格式时，先在交界处插入“下一页”分节符，再双击页眉或页脚。</p>
 <ul>
-<li>链接到前一节：是否与前一页的页眉页脚一样</li>
-<li>奇偶页不同：关闭链接到前一页（页眉页脚都要设置一次），在奇数页中输入指定页眉页脚。转偶数页，关闭链接到前一页（页眉页脚都要设置一次），在偶数页中输入指定页眉页脚。最后关闭页眉和页脚。</li>
+<li>“链接到前一节”控制的是两节中同一类型的页眉或页脚。需要独立设置哪一项，就断开哪一项的链接。</li>
+<li>勾选“奇偶页不同”后分别编辑奇数页和偶数页。页码要重新从 1 开始时，另到“设置页码格式”里改起始页码。</li>
 </ul>
 </li>
 <li>
-<p>引用–创建目录，设置目录文字格式和段落格式，需要设置好标题样式。</p>
+<p>从“引用 → 目录”插入自动目录。修改标题或页码后，记得更新整个目录。</p>
 </li>
 <li>
 <p>插入域</p>
 </li>
 <li>
-<p>插入题注，新建标签图，修改编号，图1-1这种随一级标题变化的，需要设置好一级标题样式。设置交叉引用。</p>
+<p>需要“图 1-1”这样的编号时，先把多级列表的章号与“标题 1”关联。插入题注，点“编号”并勾选“包含章节号”。正文里用交叉引用插入图号。</p>
 </li>
 <li>
 <p>插入脚注和尾注。</p>
 </li>
 <li>
-<p>参考文献。文献处自定义编号[1]，一条条插入。交叉引用在句号前面。</p>
+<p>参考文献按学校或期刊要求选择编号格式和引文位置。手动管理时，可用自动编号配合交叉引用。</p>
 </li>
 </ol>
 <h2 id="word论文审阅"><a class="markdownIt-Anchor" href="#word论文审阅"></a> Word论文审阅</h2>
@@ -590,7 +590,7 @@
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            显卡驱动+cuda+cudnn+深度学习框架
+                            记录 NVIDIA 驱动、CUDA Toolkit、cuDNN 和深度学习框架的版本选择与验证方法
                         
                     </div>
                     <div class="publish-info">
@@ -643,7 +643,7 @@
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            这是一个Git操作指南，包含常用命令和概念
+                            从配置 Git、建立分支到撤销提交，记下常用命令和容易混淆的操作
                         
                     </div>
                     <div class="publish-info">
@@ -752,7 +752,7 @@
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

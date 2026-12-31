@@ -48,9 +48,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -392,14 +392,14 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-09">2023-04-09</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    260
+                    347
                 </div>
                 
 
@@ -433,50 +433,37 @@
             
             <div id="articleContent">
                 
-                <h3 id="tar-文件"><a class="markdownIt-Anchor" href="#tar-文件"></a> .tar 文件</h3>
+                <h2 id="tar-文件"><a class="markdownIt-Anchor" href="#tar-文件"></a> .tar 文件</h2>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 仅打包，并非压缩</span>
 <span class="token function">tar</span> <span class="token parameter variable">-xvf</span> FileName.tar         <span class="token comment"># 解包</span>
-<span class="token function">tar</span> <span class="token parameter variable">-cvf</span> FileName.tar DirName <span class="token comment"># 将DirName和其下所有文件（夹）打包123</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
-<h3 id="gz文件"><a class="markdownIt-Anchor" href="#gz文件"></a> .gz文件</h3>
+<span class="token function">tar</span> <span class="token parameter variable">-cvf</span> FileName.tar DirName <span class="token comment"># 打包目录及其内容</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<h2 id="gz-文件"><a class="markdownIt-Anchor" href="#gz-文件"></a> .gz 文件</h2>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># .gz</span>
-gunzip FileName.gz  <span class="token comment"># 解压1</span>
-<span class="token function">gzip</span> <span class="token parameter variable">-d</span> FileName.gz <span class="token comment"># 解压2</span>
-<span class="token function">gzip</span> FileName       <span class="token comment"># 压缩，只能压缩文件1234</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-<h2 id="targz文件-tgz文件"><a class="markdownIt-Anchor" href="#targz文件-tgz文件"></a> .tar.gz文件、 .tgz文件</h2>
+gunzip FileName.gz  <span class="token comment"># 解压，和下一条二选一</span>
+<span class="token function">gzip</span> <span class="token parameter variable">-d</span> FileName.gz <span class="token comment"># 解压</span>
+<span class="token function">gzip</span> FileName       <span class="token comment"># 压缩单个文件，默认用 .gz 文件替换原文件</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="targz-和-tgz-文件"><a class="markdownIt-Anchor" href="#targz-和-tgz-文件"></a> .tar.gz 和 .tgz 文件</h2>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># .tar.gz 和 .tgz</span>
 <span class="token function">tar</span> <span class="token parameter variable">-zxvf</span> FileName.tar.gz               <span class="token comment"># 解压</span>
 <span class="token function">tar</span> <span class="token parameter variable">-zcvf</span> FileName.tar.gz DirName       <span class="token comment"># 将DirName和其下所有文件（夹）压缩</span>
-<span class="token function">tar</span> <span class="token parameter variable">-C</span> DesDirName <span class="token parameter variable">-zxvf</span> FileName.tar.gz <span class="token comment"># 解压到目标路径1234</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-<h3 id="zip文件"><a class="markdownIt-Anchor" href="#zip文件"></a> .zip文件</h3>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 感觉.zip占用空间比.tar.gz大</span>
+<span class="token function">mkdir</span> <span class="token parameter variable">-p</span> DesDirName
+<span class="token function">tar</span> <span class="token parameter variable">-zxvf</span> FileName.tar.gz <span class="token parameter variable">-C</span> DesDirName <span class="token comment"># 解压到已有的目标目录</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="zip-文件"><a class="markdownIt-Anchor" href="#zip-文件"></a> .zip 文件</h2>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 压缩率取决于文件内容和压缩参数</span>
 <span class="token function">unzip</span> FileName.zip          <span class="token comment"># 解压</span>
-<span class="token function">zip</span> FileName.zip DirName    <span class="token comment"># 将DirName本身压缩</span>
-<span class="token function">zip</span> <span class="token parameter variable">-r</span> FileName.zip DirName <span class="token comment"># 压缩，递归处理，将指定目录下的所有文件和子目录一并压缩1234</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-<h3 id="rar文件"><a class="markdownIt-Anchor" href="#rar文件"></a> .rar文件</h3>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># macOS和linux并没有自带rar，需要去下载</span>
+<span class="token function">zip</span> FileName.zip FileName   <span class="token comment"># 压缩单个文件</span>
+<span class="token function">zip</span> <span class="token parameter variable">-r</span> FileName.zip DirName <span class="token comment"># 递归压缩整个目录</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="rar-文件"><a class="markdownIt-Anchor" href="#rar-文件"></a> .rar 文件</h2>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># rar 和 unrar 可能需要分别安装</span>
 <span class="token function">unrar</span> x FileName.rar      <span class="token comment"># 解压</span>
 <span class="token function">rar</span> a FileName.rar DirName <span class="token comment"># 压缩</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
-<h3 id="7z文件"><a class="markdownIt-Anchor" href="#7z文件"></a> .7z文件</h3>
+<h2 id="7z-文件"><a class="markdownIt-Anchor" href="#7z-文件"></a> .7z 文件</h2>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">7z x filename.7z           <span class="token comment"># 解压</span>
 7z a filename.7z DirName   <span class="token comment"># 压缩</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
-<h3 id="安装rar命令"><a class="markdownIt-Anchor" href="#安装rar命令"></a> 安装rar命令：</h3>
-<ul>
-<li>Debian/Ubuntu系统：</li>
-</ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token function">rar</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<ul>
-<li>CentOS/RHEL系统：</li>
-</ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> yum <span class="token function">install</span> <span class="token function">rar</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<h3 id="安装7z命令"><a class="markdownIt-Anchor" href="#安装7z命令"></a> 安装7z命令：</h3>
-<ul>
-<li>Debian/Ubuntu系统：</li>
-</ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> p7zip-full<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<ul>
-<li>CentOS/RHEL系统：</li>
-</ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> yum <span class="token function">install</span> p7zip<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<h2 id="找不到命令时"><a class="markdownIt-Anchor" href="#找不到命令时"></a> 找不到命令时</h2>
+<p>不同发行版的包名和命令名可能不同。先用 <code>command -v 7z</code> 或 <code>command -v 7zz</code> 查看本机安装的是哪一个。如果是 <code>7zz</code>，把上面的 <code>7z</code> 换成 <code>7zz</code>。</p>
+<p>Debian / Ubuntu 可以用 <code>apt search 7zip</code> 和 <code>apt search unrar</code> 查询当前软件源。RHEL 系列可用 <code>dnf provides '*/7z'</code> 查询哪个包提供该命令。</p>
+<p>解压不熟悉的压缩包之前，先用 <code>tar -tf FileName.tar.gz</code> 或 <code>unzip -l FileName.zip</code> 看文件列表，确认目录结构后再解压到空目录。</p>
 
                 
             </div>
@@ -773,7 +760,7 @@ gunzip FileName.gz  <span class="token comment"># 解压1</span>
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

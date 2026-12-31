@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="win10+ubuntu双系统安装, Ubuntu,ML,DL,Math,CV等">
-    <meta name="description" content="win10+ubuntu双系统的安装步骤">
+    <meta name="description" content="Windows 10 与 Ubuntu 双系统安装记录，重点看启动模式、磁盘分区和显卡驱动">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -52,9 +52,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -405,14 +405,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    897
+                    1.3k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    3 分
+                    4 分
                 </div>
                 
 
@@ -444,55 +444,36 @@
             
             <div id="articleContent">
                 
-                <h2 id="安装win10-ubuntu双系统"><a class="markdownIt-Anchor" href="#安装win10-ubuntu双系统"></a> 安装win10 + ubuntu双系统</h2>
+                <h2 id="安装-windows-10-ubuntu-双系统"><a class="markdownIt-Anchor" href="#安装-windows-10-ubuntu-双系统"></a> 安装 Windows 10 + Ubuntu 双系统</h2>
 <h3 id="安装前准备"><a class="markdownIt-Anchor" href="#安装前准备"></a> 安装前准备</h3>
+<p>这是我当年在华硕电脑上装双系统的记录。截图对应旧版安装器，菜单位置可能已经变了，动手前要以自己电脑上显示的盘符、型号和容量为准。</p>
 <ol>
-<li>一个4G以上的空U盘</li>
-<li>确定自己电脑的类型<br>
-A 类: MBR的bios + 单硬盘<br>
-B 类: MBR的bios + 双硬盘（SSD固态 + 机械硬盘）<br>
-C 类: UEFI的bios + 单硬盘<br>
-D 类: UEFI的bios + 双硬盘（SSD固态 + 机械硬盘）</li>
-<li>安装<a target="_blank" rel="noopener" href="http://rufus.ie/zh/">rufus</a>，下载 <a target="_blank" rel="noopener" href="https://cn.ubuntu.com/download">ubuntu</a> 的镜像</li>
+<li>把重要文件备份到另一块盘，确认备份能打开。若 Windows 启用了 BitLocker，先在安全的地方保存恢复密钥，并查看 <a target="_blank" rel="noopener" href="https://ubuntu.com/tutorials/install-ubuntu-desktop">Ubuntu 的双系统安装说明</a>。安装器若无法识别加密分区，先停下来。</li>
+<li>准备一个容量大于镜像的空 U 盘，我建议至少 8 GB。</li>
+<li>下载 <a target="_blank" rel="noopener" href="https://rufus.ie/zh/">Rufus</a> 和适合自己电脑的 <a target="_blank" rel="noopener" href="https://cn.ubuntu.com/download">Ubuntu 镜像</a>。</li>
 </ol>
 <h3 id="第一步准备u盘"><a class="markdownIt-Anchor" href="#第一步准备u盘"></a> 第一步：准备U盘</h3>
-<p>U盘最好是一个空U盘， 因为<strong>在安装过程中U盘会被格式化</strong></p>
+<p><strong>写入镜像会清空选中的 U 盘。</strong> 先确认设备名称和容量，可以先拔掉其他移动硬盘。</p>
 <h3 id="第二步查看电脑的信息"><a class="markdownIt-Anchor" href="#第二步查看电脑的信息"></a> 第二步：查看电脑的信息</h3>
 <h4 id="1-查看bios模式"><a class="markdownIt-Anchor" href="#1-查看bios模式"></a> 1. 查看BIOS模式</h4>
 <p><strong>win+r</strong>快捷键进入运行，输入<strong>msinfo32</strong>回车，出现以下界面，可查看BIOS模式：</p>
 <p><img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051318732.png" alt=""></p>
-<p>BIOS模式有传统的MBR模式和新式UEFI模式，这将对安装双系统的方法产生直接影响。目前来看，大部分电脑都属于新式UEFI模式，不过也存在一些老机子仍然属于传统MBR模式。如果你的电脑属于传统MBR模式，强烈建议你重装windows系统来更新BIOS模式到UEFI。</p>
+<p>这里看 Windows 是按 UEFI 还是传统 BIOS 方式启动的。MBR 和 GPT 是磁盘分区表格式，可以在“磁盘管理”里右击磁盘左侧的编号，查看“属性 → 卷”。安装 U 盘尽量按 Windows 现有的启动方式引导，不要为了装双系统直接重装 Windows 或改分区表。</p>
 <h4 id="2-查看电脑的硬盘数和类型"><a class="markdownIt-Anchor" href="#2-查看电脑的硬盘数和类型"></a> 2. 查看电脑的硬盘数和类型</h4>
 <p><strong>此电脑</strong>点击右键，点击<strong>管理</strong>，点击<strong>磁盘管理</strong>：</p>
 <p><img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051318262.png" alt=""></p>
 <p>要确定是安装在SSD还是机械硬盘上，还剩下多少空间。</p>
 <h3 id="第三步硬盘分区"><a class="markdownIt-Anchor" href="#第三步硬盘分区"></a> 第三步：硬盘分区</h3>
-<p>在想要分区的硬盘上压缩卷，最好超过50GB，我装在了机械硬盘上，选择了200GB，即204800MB<br>
-<strong>！！注意不要新建卷，保持空白分区就好，即显示是黑条</strong></p>
+<p>我在机械硬盘上给 Ubuntu 留了约 200 GiB，在 Windows 的“压缩卷”里填了 204800 MB。实际压缩多少要看剩余容量，同时给 Windows 留出足够的运行空间。<br>
+<strong>压缩出来的空间保持“未分配”即可，不用新建卷。不要删除 Windows、EFI 或恢复分区。</strong></p>
 <p><img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051318532.png" alt=""></p>
 <h3 id="第四步用rufus写入ubuntu镜像"><a class="markdownIt-Anchor" href="#第四步用rufus写入ubuntu镜像"></a> 第四步：用rufus写入ubuntu镜像</h3>
-<ul>
-<li>
-<p>【设备】选择u盘（u盘会被格式化，最好用4G以上或者8G）</p>
-</li>
-<li>
-<p>【引导类型选择】选择下载好的ubuntu*.iso</p>
-</li>
-<li>
-<p>【分区类型】一般MBR，适合BIOS和UEFI安装</p>
-</li>
-<li>
-<p>【卷标】是格式化之后的u盘名称</p>
-</li>
-<li>
-<p>【文件系统】选择默认的FAT32，此文件格式适合4G以下的文件，且最大只支持4G</p>
-</li>
-<li>
-<p>【簇大小】选择默认，表示最小单位文件大小</p>
-<p>选择开始，之后耐心等待6-10分钟，直到显示<strong>绿色的准备就绪</strong>，点击关闭<br>
-期间可能需要联网，自动下载syslinux，选择<strong>是</strong>，并选择以iso镜像模式写入，选择<strong>是</strong></p>
-</li>
-</ul>
+<ol>
+<li>“设备”选刚刚确认过的 U 盘，“引导类型”选下载好的 <code>.iso</code> 文件。</li>
+<li>结合目标电脑的启动模式检查 Rufus 的“目标系统”。常见的 UEFI 机器可选 GPT 和 UEFI。传统 BIOS 机器则选适配 BIOS 的设置。</li>
+<li>文件系统和簇大小先用 Rufus 给这份镜像推荐的值。FAT32 的单文件大小上限略小于 4 GiB，这和 U 盘的总容量是两回事。</li>
+<li>再看一次目标设备，点“开始”。遇到写入方式选择时可先用推荐的 ISO 模式，等状态回到“准备就绪”再退出。</li>
+</ol>
 <p><img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051318060.jpg" alt=""></p>
 <h3 id="第五步安装"><a class="markdownIt-Anchor" href="#第五步安装"></a> 第五步：安装</h3>
 <h4 id="1-关机后开机选择以u盘启动u盘需一直插着"><a class="markdownIt-Anchor" href="#1-关机后开机选择以u盘启动u盘需一直插着"></a> 1. 关机后开机，选择以U盘启动（U盘需一直插着）</h4>
@@ -501,35 +482,35 @@ D 类: UEFI的bios + 双硬盘（SSD固态 + 机械硬盘）</li>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051318188.jpg" alt=""></p>
 <h4 id="方法2"><a class="markdownIt-Anchor" href="#方法2"></a> 方法2</h4>
 <p>进入BIOS，以华硕系列为例，开机快速按F2，把右侧u盘移到至首位（下图为移动）</p>
-<p><strong>！！ 注意两种方法都要禁用FAST boot，即disabled，f7配置，f10保存退出</strong><br>
+<p>启动菜单的按键因机型而异。若看不到 U 盘，先检查启动模式和介质。只有固件的 Fast Boot 跳过 USB 检测时，才需要考虑临时关闭它。它与 Windows 的“快速启动”是两个设置。<br>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051318725.jpg" alt=""></p>
 <h4 id="错误分析"><a class="markdownIt-Anchor" href="#错误分析"></a> 错误分析</h4>
-<p>出现以下界面的原因：<strong>使用ubuntu20.04镜像</strong></p>
-<p>解决方案：<strong>选择使用ubuntu18.04镜像</strong></p>
+<p>我用 Ubuntu 20.04 镜像时遇到过下面的 <code>grub&gt;</code> 提示符。后来换镜像才装上。仅凭这一屏无法判断是 Ubuntu 的版本问题。</p>
+<p>建议先校验镜像、重新制作启动盘，再检查是否选对了启动项。不要在没确认磁盘内容时执行格式化操作。</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">GNU Grub Version <span class="token number">2.04</span>
 Minimal <span class="token environment constant">BASH</span>-like line editing is supported. For the first word, TAB lists possible <span class="token builtin class-name">command</span> completions. Anywhere <span class="token keyword">else</span> TAB lists 
 possible device or <span class="token function">file</span> completions.
 grub<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-<h4 id="2-禁用显卡如果有显卡的话我是gtx1050显卡"><a class="markdownIt-Anchor" href="#2-禁用显卡如果有显卡的话我是gtx1050显卡"></a> 2. 禁用显卡（如果有显卡的话，我是GTX1050显卡）</h4>
+<h4 id="2-安装界面黑屏时的临时处理"><a class="markdownIt-Anchor" href="#2-安装界面黑屏时的临时处理"></a> 2. 安装界面黑屏时的临时处理</h4>
 <ul>
-<li>选择第二个<strong>install ubuntu</strong>，按e进入<br>
+<li>我当时用的是 GTX 1050。如果能正常进安装界面，跳过这一步。若遇到黑屏，优先尝试安装菜单中的安全图形模式。旧版 GRUB 可以选中安装项后按 <code>e</code>。<br>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051319606.jpg" alt=""></li>
-<li>在 <strong>quiet</strong> 前面加入 <strong>nomodeset</strong>，按 <strong>f10</strong> ，开始安装<br>
+<li>在以 <code>linux</code> 开头的那一行，把 <code>nomodeset</code> 加到 <code>quiet</code> 前，用空格分隔，按 <code>F10</code> 启动。这只是临时关闭内核显示模式设置。<br>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051319845.jpg" alt=""></li>
 </ul>
 <h4 id="3-安装"><a class="markdownIt-Anchor" href="#3-安装"></a> 3. 安装</h4>
 <p>仅给出几张关键的图</p>
 <ul>
-<li>默认字体（可以选择简体中文）</li>
-<li>安装选项（选择最下面的）<br>
+<li>先选择安装语言。</li>
+<li>需要保留 Windows 时，优先检查有没有“与 Windows 共存”的选项。手动分区时只使用前面留出的未分配空间。<strong>不要选择擦除磁盘。</strong><br>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051320133.jpg" alt=""></li>
-<li>安装位置（默认第一个）<br>
+<li>安装前逐项核对磁盘型号、容量、分区和即将执行的格式化操作。遇到不认识的分区或没有识别到原系统时，先退出检查。<br>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051320444.jpg" alt=""></li>
 </ul>
-<h4 id="4-进入高级模式安装显卡"><a class="markdownIt-Anchor" href="#4-进入高级模式安装显卡"></a> 4. 进入高级模式安装显卡</h4>
+<h4 id="4-安装显卡驱动"><a class="markdownIt-Anchor" href="#4-安装显卡驱动"></a> 4. 安装显卡驱动</h4>
 <ul>
 <li>
-<p>安装结束后重启，进入高级选项<br>
+<p>能正常进入桌面时，直接到“软件和更新 → 附加驱动”选择推荐驱动。下面几张图是我当时无法正常进入桌面，借助高级选项临时启动的过程。<br>
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051320799.jpg" alt=""></p>
 </li>
 <li>
@@ -541,15 +522,15 @@ grub<span class="token operator">&gt;</span><span aria-hidden="true" class="line
 <img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051320652.jpg" alt=""></p>
 </li>
 <li>
-<p>换源<br>
-找到softwore&amp;updates ，Downloads from选择other，找到china下的清华源,close</p>
+<p>联网后也可以用下面的命令查看和安装推荐的 NVIDIA 驱动。</p>
 </li>
 </ul>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> update
-<span class="token function">sudo</span> ubuntu-drivers autoinstall<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<span class="token function">sudo</span> ubuntu-drivers list
+<span class="token function">sudo</span> ubuntu-drivers <span class="token function">install</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <p><img loading="lazy" decoding="async" src="https://blog-1314109265.cos.ap-nanjing.myqcloud.com/202210051320260.jpg" alt=""></p>
 <blockquote>
-<p><strong>注意可能会内核更新，要等内核更新完毕才能安装显卡，否则会出现dpkg锁住</strong></p>
+<p>如果系统正在自动更新，等包管理器完成后再安装驱动，不要直接删除锁文件。安装完成后重启。详见 <a target="_blank" rel="noopener" href="https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/">Ubuntu 的驱动安装说明</a>。</p>
 </blockquote>
 
                 
@@ -661,7 +642,7 @@ grub<span class="token operator">&gt;</span><span aria-hidden="true" class="line
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            统计机器学习大框架
+                            监督学习和无监督学习、判别模型和生成模型，以及常见的损失函数与评价指标
                         
                     </div>
                     <div class="publish-info">
@@ -710,7 +691,7 @@ grub<span class="token operator">&gt;</span><span aria-hidden="true" class="line
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            记录的配置Matery主题的流程，仅供后来的师傅们参考
+                            记录 Hexo 6 下配置 Matery 主题、导航、代码高亮和公式渲染的过程
                         
                     </div>
                     <div class="publish-info">
@@ -924,7 +905,7 @@ grub<span class="token operator">&gt;</span><span aria-hidden="true" class="line
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

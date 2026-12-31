@@ -50,9 +50,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -404,21 +404,21 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-29">2023-04-29</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    7.8k
+                    6.2k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    28 分
+                    23 分
                 </div>
                 
 
@@ -460,14 +460,11 @@
 <li><code>训练集（Training Set）</code>：训练集是用于训练图像分类器的数据集。通常包含大量的图像和对应的类别标签。</li>
 <li><code>验证集（Validation Set）</code>：验证集是用于调整图像分类器超参数的数据集。通常包含与训练集不同的图像和对应的类别标签。</li>
 <li><code>测试集（Test Set）</code>：测试集是用于评估图像分类器性能的数据集。通常包含与训练集和验证集不同的图像和对应的类别标签。</li>
-<li><code>Top-k 准确率（Top-k Accuracy）</code>：Top-k 准确率是指预测的类别在前 k 个中是否包含了正确的类别。通常用来评估图像分类器的性能。</li>
+<li><code>Top-k 准确率</code> 指真实类别出现在模型得分最高的 k 个类别中的样本比例。</li>
 <li><code>损失函数（Loss Function）</code>：损失函数是用于衡量分类器输出和真实标签之间的差异的函数。通常使用交叉熵损失函数来训练图像分类器。</li>
 <li><code>预处理（Preprocessing）</code>：预处理是指在输入图像被送入分类器之前，对其进行一些必要的预处理操作，如缩放、裁剪、归一化等。</li>
 </ol>
 <h3 id="12-常用数据集"><a class="markdownIt-Anchor" href="#12-常用数据集"></a> 1.2 常用数据集</h3>
-<blockquote>
-<p><a target="_blank" rel="noopener" href="https://paperswithcode.com/datasets?task=image-classification&amp;page=1">https://paperswithcode.com/datasets?task=image-classification&amp;page=1</a></p>
-</blockquote>
 <p>以下是几种常用分类数据集：</p>
 <ul>
 <li>
@@ -477,30 +474,27 @@
 <p><strong>CIFAR-10</strong> 和 <strong>CIFAR-100</strong>：分别包含10和100个类别的彩色图像。训练图像：50k、测试图像：10k、图像大小3×32×32。</p>
 </li>
 <li>
-<p><strong>ImageNet</strong>：1k个类别，最大的图像分类数据集之一。训练图像：1.2M、测试图像：50k、验证图像：50k、图像大小一般在256x256或224x224。</p>
-</li>
-<li>
-<p>…</p>
+<p><strong>ImageNet-1K</strong> 用于 ILSVRC 的分类子集有 1000 类，训练集 1,281,167 张、验证集 50,000 张、测试集 100,000 张。224 × 224 常指预处理后送进网络的大小，原图尺寸并不统一。</p>
 </li>
 </ul>
 <h3 id="13-卷积神经网络"><a class="markdownIt-Anchor" href="#13-卷积神经网络"></a> 1.3 卷积神经网络</h3>
-<p>将图像拉直成向量传入全连接层存在一些问题：参数量过大（224×224的神经元）；图像的局部不变性无法提取（伸缩、平移等）</p>
+<p>一张 224 × 224 的 RGB 图片拉直后有 150,528 个数。接一个 1000 单元的全连接层，仅权重就有 150,528,000 个。卷积通过局部连接与权重共享减少参数，同时保留二维邻域关系。</p>
 <p><code>卷积神经网络（Convolutional Neural Network, CNN）</code>是一种深度学习模型，以下是卷积神经网络的相关概念：</p>
 <ol>
 <li><code>卷积层</code>：卷积层是卷积神经网络中最重要的组成部分，其通过滑动卷积核在输入图像上进行卷积操作，提取不同尺度的特征。卷积层通常包括多个卷积核和偏置项，每个卷积核对应一个输出通道。<strong>可调整的地方：卷积核大小(kernel_size)、步长(stride)、填充(padding)</strong></li>
-<li><code>池化层</code>：池化层是用于降低特征图尺寸和提高特征的鲁棒性的一种操作。常见的池化操作包括<strong>最大池化</strong>和<strong>平均池化</strong>，其分别在输入图像的每个子区域中取最大或平均值作为输出。（一般来说可有可无，只是为了减少特征，防止过拟合）</li>
+<li><code>池化层</code> 在局部窗口里取最大值或均值，常用于下采样。也可以用步长大于 1 的卷积来缩小特征图。</li>
 <li><code>激活函数</code>：激活函数是用于引入非线性表达能力的一种操作，常见的激活函数包括ReLU、Sigmoid和Tanh等。<strong>ReLU</strong>是目前最常用的激活函数，其可以有效地缓解梯度消失问题和加速收敛速度。</li>
-<li><code>全连接层</code>：全连接层是用于将卷积层和池化层提取的特征进行分类的一种操作。全连接层通常包括多个神经元和偏置项，其通过权重矩阵将输入图像映射到不同类别的概率分布。</li>
+<li><code>全连接层</code> 将特征映射到各类别的得分。单标签多分类做推理时，可以再用 softmax 转成概率。</li>
 </ol>
-<p>卷积神经网络的特性：<code>局部连接</code>、<code>权重共享</code>、<code>池化</code>、<code>迁移学习</code></p>
+<p>卷积的两个关键特点是局部连接和权重共享。池化是可选操作，迁移学习则是一种训练方法。</p>
 <h3 id="14-经典网络结构"><a class="markdownIt-Anchor" href="#14-经典网络结构"></a> 1.4 经典网络结构</h3>
-<p><strong>Fine-tuning</strong>：针对类似图像分类、目标检测等视觉任务，可以采用已有的经典网络结构，如AlexNet、VGG、ResNet等，进行微调以适应具体任务需求。在微调时，可以通过去掉最后一个全连接层和对应softmax，加上适合任务的全连接层和softmax，再固定住前面的层，只训练加入的部分。如果训练数据比较丰富，也可以考虑微调所有层。此外，还可以使用预训练模型，如ImageNet预训练模型，将其用于特定任务的微调。这样可以避免从头开始训练网络，从而节省时间和计算资源，并提高模型的性能。</p>
+<p><strong>Fine-tuning</strong> 以分类为例，先加载预训练权重，再把分类头的输出数改成自己的类别数。可以先冻结骨干网络，只训练分类头，再用较小的学习率微调部分或全部骨干层。使用 PyTorch 的 <code>CrossEntropyLoss</code> 时直接传原始得分。</p>
 <h4 id="lenet-5"><a class="markdownIt-Anchor" href="#lenet-5"></a> LeNet-5</h4>
 <blockquote>
-<p>亮点：卷积、最大池化</p>
+<p>亮点是交替使用卷积和下采样。</p>
 </blockquote>
-<p>LeNet的输入层为32x32的图像，经过两个卷积层和两个池化层后，输出为5x5的特征图。然后将特征图展开，分别经过两个全连接层，最后输出10个神经元，对应10个数字类别。</p>
-<p>LeNet采用sigmoid作为激活函数，使用最小二乘法作为损失函数进行训练。在训练过程中，LeNet采用随机梯度下降法进行参数更新。</p>
+<p>这里写的是 LeNet-5 的简化版，用最大池化和线性分类头。输入按 <code>(N, 1, 32, 32)</code> 算，两次卷积、池化后边长依次为 28、14、10、5，因此第一层全连接的输入有 16 × 5 × 5 个元素。</p>
+<p>MNIST 原图是 28 × 28。要直接套下面的代码，先用 <code>transforms.Pad(2)</code> 给四边各补两个像素。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
 
 <span class="token keyword">class</span> <span class="token class-name">LeNet5</span><span class="token punctuation">(</span>nn<span class="token punctuation">.</span>Module<span class="token punctuation">)</span><span class="token punctuation">:</span>
@@ -510,7 +504,7 @@
         self<span class="token punctuation">.</span>pool1 <span class="token operator">=</span> nn<span class="token punctuation">.</span>MaxPool2d<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span>
         self<span class="token punctuation">.</span>conv2 <span class="token operator">=</span> nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">)</span>
         self<span class="token punctuation">.</span>pool2 <span class="token operator">=</span> nn<span class="token punctuation">.</span>MaxPool2d<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span>
-        self<span class="token punctuation">.</span>fc1 <span class="token operator">=</span> nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span><span class="token number">16</span><span class="token operator">*</span><span class="token number">4</span><span class="token operator">*</span><span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">120</span><span class="token punctuation">)</span>
+        self<span class="token punctuation">.</span>fc1 <span class="token operator">=</span> nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span><span class="token number">16</span> <span class="token operator">*</span> <span class="token number">5</span> <span class="token operator">*</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">120</span><span class="token punctuation">)</span>
         self<span class="token punctuation">.</span>fc2 <span class="token operator">=</span> nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span><span class="token number">120</span><span class="token punctuation">,</span> <span class="token number">84</span><span class="token punctuation">)</span>
         self<span class="token punctuation">.</span>fc3 <span class="token operator">=</span> nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span><span class="token number">84</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span>
         self<span class="token punctuation">.</span>act <span class="token operator">=</span> nn<span class="token punctuation">.</span>Sigmoid<span class="token punctuation">(</span><span class="token punctuation">)</span>
@@ -518,7 +512,7 @@
     <span class="token keyword">def</span> <span class="token function">forward</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span>x<span class="token punctuation">)</span><span class="token punctuation">:</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>pool1<span class="token punctuation">(</span>self<span class="token punctuation">.</span>act<span class="token punctuation">(</span>self<span class="token punctuation">.</span>conv1<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>pool2<span class="token punctuation">(</span>self<span class="token punctuation">.</span>act<span class="token punctuation">(</span>self<span class="token punctuation">.</span>conv2<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-        x <span class="token operator">=</span> x<span class="token punctuation">.</span>view<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token operator">*</span><span class="token number">4</span><span class="token operator">*</span><span class="token number">4</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> x<span class="token punctuation">.</span>flatten<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>act<span class="token punctuation">(</span>self<span class="token punctuation">.</span>fc1<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>act<span class="token punctuation">(</span>self<span class="token punctuation">.</span>fc2<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>fc3<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
@@ -527,7 +521,7 @@
 <blockquote>
 <p>亮点：不同大小的卷积核、ReLU激活函数、dropout正则化、交叉熵损失函数</p>
 </blockquote>
-<p>AlexNet的输入图像大小为224x224，经过五个卷积层和三个池化层后，输出大小为6x6x256的特征图。然后将特征图展开，分别经过两个全连接层，最后输出1000个神经元，对应1000个类别。</p>
+<p>下面是适配 224 × 224 RGB 输入的 AlexNet 简化版。第一层卷积设 <code>padding=2</code>，之后三次池化输出的空间尺寸分别是 27 × 27、13 × 13 和 6 × 6。最后接三个全连接层，输出 1000 个类别分数。</p>
 <p>AlexNet采用ReLU作为激活函数，使用dropout技术进行正则化，使用交叉熵损失函数进行训练。在训练过程中，AlexNet采用随机梯度下降法进行参数更新，并使用GPU加速训练。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
 
@@ -537,7 +531,7 @@
         
         <span class="token comment"># 卷积层1</span>
         self<span class="token punctuation">.</span>conv1 <span class="token operator">=</span> nn<span class="token punctuation">.</span>Sequential<span class="token punctuation">(</span>
-            nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span>in_channels<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">,</span> out_channels<span class="token operator">=</span><span class="token number">96</span><span class="token punctuation">,</span> kernel_size<span class="token operator">=</span><span class="token number">11</span><span class="token punctuation">,</span> stride<span class="token operator">=</span><span class="token number">4</span><span class="token punctuation">,</span> padding<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span>in_channels<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">,</span> out_channels<span class="token operator">=</span><span class="token number">96</span><span class="token punctuation">,</span> kernel_size<span class="token operator">=</span><span class="token number">11</span><span class="token punctuation">,</span> stride<span class="token operator">=</span><span class="token number">4</span><span class="token punctuation">,</span> padding<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
             nn<span class="token punctuation">.</span>ReLU<span class="token punctuation">(</span>inplace<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
             nn<span class="token punctuation">.</span>MaxPool2d<span class="token punctuation">(</span>kernel_size<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">,</span> stride<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">)</span>
         <span class="token punctuation">)</span>
@@ -571,11 +565,11 @@
     <span class="token keyword">def</span> <span class="token function">forward</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">:</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv1<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv2<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
-        x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv3<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
-        x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv4<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
-        x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv5<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+        x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv3<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">.</span>relu<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv4<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">.</span>relu<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> self<span class="token punctuation">.</span>conv5<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">.</span>relu<span class="token punctuation">(</span><span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>pool5<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
-        x <span class="token operator">=</span> x<span class="token punctuation">.</span>view<span class="token punctuation">(</span>x<span class="token punctuation">.</span>size<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">256</span><span class="token operator">*</span><span class="token number">6</span><span class="token operator">*</span><span class="token number">6</span><span class="token punctuation">)</span>
+        x <span class="token operator">=</span> x<span class="token punctuation">.</span>flatten<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>fc1<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>fc2<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
         x <span class="token operator">=</span> self<span class="token punctuation">.</span>fc3<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
@@ -584,7 +578,7 @@
 <blockquote>
 <p>亮点：使用3x3卷积核、多个卷积配一个池化的架构、ReLU激活函数、在全连接层引入dropout、优化算法改进</p>
 </blockquote>
-<p>VGG-16和VGG-19中的卷积层和全连接层都使用了ReLU激活函数，而且在全连接层之间使用了Dropout层来防止过拟合。此外，在训练过程中，使用了带动量的随机梯度下降算法来优化网络参数。</p>
+<p>VGG-16 和 VGG-19 的卷积及隐藏全连接层后使用 ReLU，隐藏全连接层还用到 Dropout。最后的分类层输出类别得分。</p>
 <h4 id="googlenet"><a class="markdownIt-Anchor" href="#googlenet"></a> GoogLeNet</h4>
 <blockquote>
 <p>亮点：Inception模块、平均池化层、1x1卷积核</p>
@@ -592,14 +586,12 @@
 <p>Inception模块是GoogLeNet网络的核心，它采用了多个不同大小的卷积核并行进行卷积操作，然后将不同大小的卷积结果在通道维度上进行拼接，从而获得更加丰富的特征表达。每个Inception模块包含了多个分支，每个分支采用不同大小的卷积核进行卷积操作，然后将不同的卷积结果在通道维度上进行拼接。具体来说，每个分支的卷积核大小分别为1x1、3x3、5x5和3x3的最大池化，其中，1x1卷积核用于降低通道数，减少计算量；3x3和5x5的卷积核用于提取不同大小的特征，增加网络的丰富性；3x3的最大池化层用于提取图像的空间特征。通过将不同分支的卷积结果在通道维度上进行拼接，可以获得更加丰富的特征表达，从而提高图像分类的准确率。</p>
 <h4 id="resnet"><a class="markdownIt-Anchor" href="#resnet"></a> ResNet</h4>
 <blockquote>
-<p>Residual Block、预激活（Pre-activation）、参数初始化（基于方差缩放的参数初始化）、学习率调整、批归一化（Batch Normalization）</p>
+<p>残差块让网络学习输入和目标映射之间的差值。</p>
 </blockquote>
-<p>Residual跳跃连接将输入直接添加到输出中，从而允许信息在网络中跳过若干层。此外ResNet采用了一些优化策略来提高网络的性能：</p>
 <ul>
-<li>批归一化（Batch Normalization）：在每个卷积层之后，ResNet都采用了批归一化，这可以提高网络的泛化能力和收敛速度。</li>
-<li>预激活（Pre-activation）：在每个残差模块中，ResNet采用了预激活，即在每个卷积层之前先进行BN和激活操作，这可以提高网络的泛化能力和收敛速度。</li>
-<li>参数初始化：ResNet中采用了Xavier初始化方法，这可以提高网络的收敛速度和泛化能力。</li>
-<li>学习率调整：在训练过程中，ResNet采用了学习率衰减和动量更新等方法，从而提高网络的收敛速度和泛化能力。</li>
+<li>当输入输出形状一致时，可以像下面这样做逐元素加法。通道数或空间尺寸变化时，常对捷径分支做投影。</li>
+<li>原始 ResNet 的典型残差块在相加后做 ReLU。把 BN 和激活放在卷积前的写法来自后续的<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1603.05027">预激活版本</a>。</li>
+<li>复现时还要看初始化和训练策略。原论文的卷积权重使用适合 ReLU 的 He 初始化。</li>
 </ul>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># 残差</span>
 <span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
@@ -633,35 +625,34 @@
 </blockquote>
 <h4 id="mobilenet"><a class="markdownIt-Anchor" href="#mobilenet"></a> MobileNet</h4>
 <blockquote>
-<p>深度可分离卷积（Depthwise Separable Convolution）和线性瓶颈（Linear Bottleneck）</p>
+<p>MobileNetV1 用深度可分离卷积，MobileNetV2 又引入倒残差和线性瓶颈。</p>
 </blockquote>
 <h2 id="2-目标定位object-localization"><a class="markdownIt-Anchor" href="#2-目标定位object-localization"></a> 2. 目标定位(Object localization)</h2>
-<p>目标定位（object localization）是计算机视觉中的一个任务，旨在从图像中定位和识别出特定物体的位置和范围。与图像分类任务不同，目标定位需要不仅需要识别出物体所属的类别，还需要预测物体所在的位置和大小，通常用矩形框（bounding box）来表示。</p>
-<p>目标定位通常包括两个子任务：物体检测（object detection）和物体定位（object localization）。物体检测是指在图像中检测出所有可能存在的物体，并对其进行分类和定位，常常采用滑动窗口或区域提议（region proposal）等方法。物体定位是指在已知物体存在的情况下，准确地定位并标注物体的位置和大小，常常采用回归（regression）或者分类回归（classification and regression）的方法。</p>
-<p>在目标定位的多任务学习中，可以将图像分类和关键点回归作为两个不同的任务，并在网络结构中引入两个输出分支，一个用于图像分类，一个用于关键点回归。具体地，分类分支可以采用全连接层加上softmax进行分类，回归分支可以采用全连接层或者卷积层进行参数回归。在训练过程中，可以同时对分类和回归任务进行优化，以提高整个网络的综合性能和泛化能力。</p>
+<p>先用单目标定位和多目标检测做个区分。前者关心主要目标在哪儿，通常用一个边界框表示。后者要在同一张图里找出多个目标，并为每个目标给出类别和位置。</p>
+<p>如果位置由眼角、鼻尖、关节等点来表示，对应的是关键点定位。它可以和分类共用特征，但回归目标和边界框不同。</p>
 <p>需要注意的是，在人体位姿定位和人脸定位等任务中，关键点的数量通常比较多，因此回归分支需要输出多个参数，例如人体姿态估计中需要输出多个关节点的横纵坐标等信息。同时，由于关键点之间存在一定的关联性，因此可以采用一些特殊的网络结构或者损失函数来加强关键点的相关性，以提高定位精度和鲁棒性。</p>
-<h3 id="21-常用数据集"><a class="markdownIt-Anchor" href="#21-常用数据集"></a> 2.1 常用数据集</h3>
+<h3 id="21-从定位到检测"><a class="markdownIt-Anchor" href="#21-从定位到检测"></a> 2.1 从定位到检测</h3>
 <ul>
-<li><strong>WIDER FACE</strong>：是一个用于人脸检测和定位的数据集，包含超过32,000张图像和40,000个人脸，是目前最为流行的人脸检测和定位数据集之一。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://mmlab.ie.cuhk.edu.hk/projects/WIDERFace/index.html">WIDER FACE</a></strong> 是人脸检测数据集。32,203 张图片中标注了 393,703 张人脸，一张图里可以有多个检测框。</li>
 </ul>
 <h2 id="3-目标检测object-detection"><a class="markdownIt-Anchor" href="#3-目标检测object-detection"></a> 3. 目标检测(Object detection)</h2>
 <p>目标检测（Object detection）是计算机视觉领域中的一个重要任务，旨在从图像或视频中识别出存在的物体，并确定它们的位置和大小。与传统的图像分类任务和目标定位任务不同，目标检测需要同时对图像中的多个物体进行检测和定位，图像中出现的目标种类和数目都不定。常用的目标检测算法包括<code>基于候选区域的方法</code>（如RCNN、Fast R-CNN、Faster R-CNN等）和<code>基于直接回滚的方法</code>（如YOLO、SSD等）。</p>
 <h3 id="31-相关概念"><a class="markdownIt-Anchor" href="#31-相关概念"></a> 3.1 相关概念</h3>
 <ol>
-<li><code>物体类别</code>：目标检测的第一步是确定图像中存在的物体类别，例如车、人、动物等。</li>
-<li><code>边界框（Bounding Box）</code>：边界框是是目标检测中常用的一种表示物体位置的方式。它是一个矩形框，通常用左上角点的坐标和右下角点的坐标来表示。在目标检测中，边界框的主要作用是定位物体的位置，并用于计算目标检测算法的性能指标。</li>
+<li><code>物体类别</code> 是每个检测结果的类别，如人、车等。分类和定位可以并行完成。</li>
+<li><code>边界框（Bounding Box）</code> 表示目标在图像中的位置，常用两个对角点坐标，或中心坐标加宽、高。</li>
 <li><code>非极大值抑制（Non-Maximum Suppression, NMS）</code>：非极大值抑制是目标检测中常用的一种去重技术，用于去除重复的检测框。NMS的基本思想是对所有检测框按照置信度进行排序，然后从置信度最高的框开始，逐个遍历所有框，对于与当前框IOU大于某个阈值的框，将其去除。</li>
-<li><code>MAP（Mean Average Precision）</code>：平均精度均值是常用的目标检测指标之一，用于评估模型的检测性能。MAP的计算方法是先计算每个类别的AP（Average Precision），然后对所有类别的AP取平均值。AP是通过计算Precision-Recall曲线下的面积来计算的，具体计算方法可以参考PASCAL VOC的评估方法。</li>
-<li><code>IOU（Intersection over Union）</code>：交并比是目标检测中常用的用来衡量检测框和真实框之间重叠程度的指标。IOU的计算可以通过检测框和真实框的交集面积与并集面积的比值来实现，取值为[0, 1]。通常情况下，如果检测框和真实框之间的IOU大于某个阈值，就认为检测框正确识别了物体。</li>
+<li><code>mAP</code> 先按指定评测规则从精确率与召回率曲线计算各类 AP，再对类别取平均。比较两个结果时先看 IoU 阈值是否相同，例如 AP50 和 COCO 的 AP 不是同一个指标。</li>
+<li><code>IoU</code> 是交集面积除以并集面积，取值在 0 到 1 之间。判断检测是否正确还要看类别和匹配规则。</li>
 <li><code>锚框（Anchor）</code>：在基于区域的目标检测算法中，通常需要事先定义一些大小和宽高比不同的锚框，用于对图像中可能存在的物体进行检测。每个锚框都有一个与之对应的偏移量，用于调整锚框的位置和大小，从而更好地与真实框匹配。</li>
 <li><code>骨干网络（Backbone）</code>：在目标检测中，骨干网络通常用于提取图像特征。常见的骨干网络包括VGG、ResNet、Inception等，这些网络通常在ImageNet等大规模图像分类数据集上进行预训练，然后在目标检测任务中进行微调。</li>
 <li><code>Online Hard Example Mining（OHEM）</code>：OHEM是目标检测中一种用于训练深度神经网络的技术，其目的是从训练数据中筛选出难以分类的样本，使模型能够更好地学习难例。</li>
-<li><code>对数空间回归（Log-Space Regression）</code>：对数空间回归是一种在目标检测中常用的边界框回归方法。与普通的边界框回归不同，对数空间回归将边界框的坐标值从线性空间转换为对数空间，以便更好地处理不同尺度下的边界框变化。</li>
+<li><code>边界框回归</code> 常将中心点偏移按参考框的宽高归一化，宽高用相对参考框的比值取对数。并非把四个坐标都取对数。</li>
 </ol>
 <h3 id="32-常用数据集"><a class="markdownIt-Anchor" href="#32-常用数据集"></a> 3.2 常用数据集</h3>
 <ul>
 <li><strong>PASCAL VOC</strong>：包括20个类别的物体。通常是用VOC07和VOC12的trainval并集作为训练，用VOC07的测试集作为测试。</li>
-<li><strong>MS COCO</strong>：COCO包含80k训练图像、40k验证图像、和20k没有公开标记的测试图像(test-dev)，80个类别，平均每张图7.2个目标。通常是用80k训练和35k验证图像的并集作为训练，其余5k图像作为验证，20k测试图像用于线上测试。</li>
+<li><strong>MS COCO</strong> 常用的 2017 检测划分含 80 个目标类别，训练集约 11.8 万张，验证集 5000 张。对照早期论文时要留意作者用的是哪一年的划分。</li>
 </ul>
 <h3 id="33-基于候选区域的目标检测算法"><a class="markdownIt-Anchor" href="#33-基于候选区域的目标检测算法"></a> 3.3 基于候选区域的目标检测算法</h3>
 <p>基于候选区域的目标检测算法（Region-based Object Detection）是一类常用于目标检测的算法，其基本思想是通过在图像中生成一些候选区域（即可能包含物体的区域），然后对每个候选区域进行分类和回归等操作，以确定该区域是否包含目标物体及其准确位置。</p>
@@ -679,10 +670,10 @@
 </blockquote>
 <h4 id="fast-r-cnn"><a class="markdownIt-Anchor" href="#fast-r-cnn"></a> Fast R-CNN</h4>
 <blockquote>
-<p>亮点：RoI池化层（Region of Interest Pooling）、候选区域网络(Region Proposal Networks)、多任务损失函数</p>
+<p>亮点是共享整图卷积特征、RoI Pooling 和多任务损失。</p>
 </blockquote>
 <p>RoI池化层（Region of Interest Pooling）：RoI池化层可以将不同大小的候选区域映射到相同大小的特征图上，减少了特征提取的计算量，提高了算法的速度。</p>
-<p>候选区域网络(Region Proposal Networks)：RPN的基本思想是在CNN特征图上滑动一个小的卷积窗口，对每个窗口生成一个固定数量的候选区域。在卷积窗口的中心点上，通过两个分支来预测每个候选区域的边界框坐标和是否包含目标物体。这两个分支在RPN中共享卷积特征，可以有效地减少计算量。候选区域网络实际上延续了基于滑动窗进行目标定位的思路，不同之处在于候选区域网络在卷积特征而不是在原图上进行滑动。</p>
+<p>Fast R-CNN 仍依赖外部方法生成候选框，比如选择性搜索。</p>
 <p>多任务损失函数：Fast R-CNN算法使用了一个多任务损失函数，同时训练分类和回归器，使得算法的训练过程更加简单和高效。</p>
 <p>【论文阅读】Fast R-CNN</p>
 
@@ -693,6 +684,8 @@
 
 
 
+<h4 id="faster-r-cnn"><a class="markdownIt-Anchor" href="#faster-r-cnn"></a> Faster R-CNN</h4>
+<p>Faster R-CNN 引入区域提议网络（RPN），在共享特征图上预测候选框的前景分数和位置偏移，再交给检测头做分类和位置细化。</p>
 <p>【论文阅读】Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks</p>
 
 
@@ -704,25 +697,21 @@
 
 <h4 id="r-fcn"><a class="markdownIt-Anchor" href="#r-fcn"></a> R-FCN</h4>
 <blockquote>
-<p>亮点：在RoI池化层加一个全卷积层并平均池化</p>
+<p>亮点是位置敏感的得分图和位置敏感 RoI 池化。</p>
 </blockquote>
 <p>在R-FCN中，候选区域首先被划分成一个固定的网格，每个网格对应于候选卷积特征的不同通道。然后，每个网格中的特征进行平均池化，得到一个固定大小的特征向量。这些特征向量经过分类器和回归器的处理，得到候选区域的类别和位置信息。</p>
 <blockquote>
 <p>基于候选区域的目标检测算法通过不断地优化网络结构和算法流程，逐渐提高了检测精度和计算效率。其中，网络中图像级别计算（提取深度特征）的比例逐渐提高，而区域级别计算（包括分类和回归）的比例逐渐降低，从而实现了高效的目标检测。具体而言，R-CNN是第一个采用候选区域的目标检测算法，需要对每个候选区域进行单独的前馈计算，速度较慢。Fast R-CNN通过RoI池化层将候选区域投影到特征映射上，从而实现了一次特征提取和共享，速度有所提升。Faster R-CNN则引入了RPN网络，可以直接生成候选区域，进一步提高了检测速度。R-FCN将分类和回归过程融合到全卷积网络中，实现了端到端的训练和高效的目标检测，大部分计算都是图像级别计算。这些算法的演进思路是逐渐提高网络中图像级别计算的比例，同时降低区域级别计算的比例，以实现更高效的目标检测。</p>
 </blockquote>
 <h3 id="34-基于直接回归的目标检测算法"><a class="markdownIt-Anchor" href="#34-基于直接回归的目标检测算法"></a> 3.4 基于直接回归的目标检测算法</h3>
-<p>基于直接回归的目标检测算法是一种不需要候选区域的方法，直接对整张图像进行分类和回归，通常可以达到实时目标检测的要求。这类方法的基本思路是直接从图像中提取深度特征，并对每个像素或一组像素进行分类和回归预测，得到目标的位置和类别信息。基于直接回归的目标检测算法通常分为两种类型：<code>单阶段方法</code>和<code>密集预测方法</code>。</p>
-<ul>
-<li>单阶段方法直接对每个位置进行分类和回归，如YOLO系列、RetinaNet等。这些方法通常具有较高的检测速度和较低的计算成本，但在检测精度方面可能会受到一定的影响。这是因为单阶段方法忽略了目标的复杂形状和尺寸变化，可能会导致目标漏检或误检。</li>
-<li>密集预测方法则在每个位置生成一组候选框，如FCN-Object-Detection、Deformable ConvNets等。这些方法通常具有更好的检测精度，但计算成本相对较高。</li>
-</ul>
+<p>单阶段检测器在特征图上直接给出位置和类别预测。SSD 和 RetinaNet 是密集预测的例子。密集预测和单阶段这两种说法可以同时成立，具体速度和精度要看模型、输入尺寸和评测条件。</p>
 <h4 id="yoloyou-only-look-once"><a class="markdownIt-Anchor" href="#yoloyou-only-look-once"></a> YOLO（You Only Look Once）</h4>
 <blockquote>
 <p>网格划分、在线运行、Darknet</p>
 </blockquote>
 <ol>
-<li><code>Grid Cell（网格单元）</code>：YOLO将图像划分为一个固定大小的网格，每个网格单元对应一个预测框。在训练时，每个网格单元负责预测Anchor Box的位置和置信度，以及目标的类别。</li>
-<li><code>Confidence Score（置信度得分）</code>：YOLO通过置信度得分来衡量预测框中是否包含目标。置信度得分由两部分组成，即目标存在的概率和预测框与真实框之间的IOU（交并比）值。</li>
+<li><code>Grid Cell</code> 在 YOLOv1 里，目标中心落在哪个网格，就由哪个网格负责检测它。每个网格预测多个框，共用一组条件类别概率。后续的 YOLOv2 等版本才引入锚框。</li>
+<li><code>Confidence Score</code> 在 YOLOv1 中，框置信度的训练目标是目标存在指示量与预测框和真实框 IoU 的乘积。推理时直接使用网络的预测，拿不到真实框。</li>
 <li><code>Darknet</code>：Darknet是YOLO使用的深度神经网络框架，支持多种深度学习算法，包括卷积神经网络、循环神经网络和深度强化学习等。</li>
 </ol>
 <p>【论文阅读】You Only Look Once: Unified, Real-Time Object Detection</p>
@@ -758,24 +747,24 @@
 
 <h4 id="fpn"><a class="markdownIt-Anchor" href="#fpn"></a> FPN</h4>
 <blockquote>
-<p>特征金字塔架构</p>
+<p>FPN 融合不同分辨率的特征，既能搭配单阶段检测器，也能用于两阶段检测器。</p>
 </blockquote>
 <h4 id="retinanet"><a class="markdownIt-Anchor" href="#retinanet"></a> RetinaNet</h4>
 <blockquote>
 <p>Focal Loss函数</p>
 </blockquote>
 <h2 id="4-语义分割semantic-segmentation"><a class="markdownIt-Anchor" href="#4-语义分割semantic-segmentation"></a> 4. 语义分割(Semantic Segmentation)</h2>
-<p>语义分割（Semantic Segmentation）目标是将图像中的每个像素分配到其所属的语义类别。与目标检测不同，语义分割不仅需要检测图像中的物体，还需要对物体内部的像素进行分类。因此，语义分割通常被视为一种像素级别的分类，即判断图像中哪些像素属于哪个目标。</p>
+<p>语义分割给每个像素分配类别。同一张图里有两只猫，属于它们的像素都标成“猫”，不区分是哪一只。它可以直接预测像素标签，不要求先画出检测框。</p>
 <h3 id="41-相关概念"><a class="markdownIt-Anchor" href="#41-相关概念"></a> 4.1 相关概念</h3>
 <ol>
-<li><code>掩码（Mask）</code>：指将图像中的每个像素标记为其所属的语义类别的二进制图像。在语义分割中，掩码通常用于表示分割结果或用于实例分割。</li>
+<li><code>掩码（Mask）</code> 二分类时可以用 0 和 1 表示。多类语义分割常用一张类别编号图，也可以为每一类单独保存二值掩码。</li>
 <li><code>交并比（Intersection over Union，IoU）</code>：是一种用于衡量分割模型准确性的指标，表示预测的掩码与真实掩码之间的重叠程度。</li>
 </ol>
 <h3 id="42-常用数据集"><a class="markdownIt-Anchor" href="#42-常用数据集"></a> 4.2 常用数据集</h3>
 <ul>
-<li><strong>PASCAL VOC</strong>：包括20个类别的物体。通常是用VOC07和VOC12的trainval并集作为训练，用VOC07的测试集作为测试。</li>
-<li><strong>MS COCO</strong>：COCO包含80k训练图像、40k验证图像、和20k没有公开标记的测试图像(test-dev)，80个类别，平均每张图7.2个目标。通常是用80k训练和35k验证图像的并集作为训练，其余5k图像作为验证，20k测试图像用于线上测试。</li>
-<li><strong>Cityscapes</strong>：是一个面向城市场景的语义分割数据集，包含了从城市街道到城市广场等不同场景的图像。该数据集包含了20个语义类别，是评估城市场景下的语义分割算法性能的重要数据集之一。</li>
+<li><strong>PASCAL VOC 2012</strong> 的语义分割任务有 20 个前景类别和背景，评估时还要处理忽略区域。</li>
+<li><strong>COCO</strong> 的检测与实例分割标注可以区分不同物体实例。若要覆盖道路、天空等背景类别，要看 COCO-Stuff 等对应的标注。</li>
+<li><strong>Cityscapes</strong> 关注城市街景。标准语义分割评测使用 19 个类别，其他标注按评测规则忽略。</li>
 </ul>
 <h3 id="43-经典模型"><a class="markdownIt-Anchor" href="#43-经典模型"></a> 4.3 经典模型</h3>
 <h4 id="fcnfully-convolutional-network"><a class="markdownIt-Anchor" href="#fcnfully-convolutional-network"></a> FCN（Fully Convolutional Network）</h4>
@@ -783,12 +772,12 @@
 <p>全卷积代替全连接、反卷积（Deconvolution）、跳跃连接（Skip Connection）</p>
 </blockquote>
 <p>FCN的网络结构通常由两部分组成：编码器和解码器。编码器使用卷积层来提取图像的特征，将图像转化为高维特征图。解码器使用反卷积层将特征图还原为原始大小，同时进行像素级别的分类预测。此外，为了减少模型在分割边界处的错误，FCN还引入了跳跃连接（Skip Connection）来跨过不同层级的特征图，从而获得更全面的特征信息。</p>
-<p>反卷积（Deconvolution）和转置卷积（Transpose Convolution）是指卷积神经网络中一种常用的操作，用于将卷积层的输出还原为原始输入的大小。反卷积的滤波器在输出图像中进行滑动，每个由一个输入神经元乘以滤波器得到一个输出局部区域。</p>
+<p>这里的“反卷积”通常指转置卷积。它可以学习上采样，但不能保证从卷积输出恢复原始输入。</p>
 <h4 id="deeplab"><a class="markdownIt-Anchor" href="#deeplab"></a> DeepLab</h4>
 <blockquote>
 <p>空洞卷积（Dilated Convolution）、全局池化（Global Pooling）</p>
 </blockquote>
-<p>DeepLab的网络结构由编码器和解码器两部分组成。编码器使用卷积层和空洞卷积层来提取图像的特征，其中空洞卷积层可以增加特征图的感受野，从而捕获更广阔的上下文信息。解码器使用反卷积层和双线性插值（Bilinear Interpolation）来将特征图还原为原始输入的大小，并进行像素级别的分类预测。此外，DeepLab还使用了全局平均池化层（Global Average Pooling）来减少模型参数和计算量。</p>
+<p>DeepLab 系列用空洞卷积在不继续缩小特征图的情况下扩大感受野。不同版本的结构有差别，例如 DeepLabv3+ 用编码器提取多尺度特征，再由解码器融合浅层特征来细化边界。</p>
 <h4 id="u-net"><a class="markdownIt-Anchor" href="#u-net"></a> U-Net</h4>
 <blockquote>
 <p>反卷积（Deconvolution）、上采样（Upsampling）、跳跃连接（Skip Connection）</p>
@@ -813,7 +802,7 @@
 <blockquote>
 <p>共享卷积层（Shared Convolutional Layer）、区域提议网络（Region Proposal Network，RPN）、分割分支、多任务损失函数（Multi-task Loss Function）</p>
 </blockquote>
-<p>共享卷积层用于提取图像的特征，RPN用于生成候选物体区域，并计算每个区域的物体得分和边界框位置。分割分支则基于RPN提供的候选物体区域，对每个物体生成一个掩码，从而实现像素级别的实例分割。分割分支使用了全卷积网络（Fully Convolutional Network，FCN）的结构，并对其进行了改进。具体来说，分割分支引入了一个并行的全连接层（Parallel Fully Connected Layer），用于生成每个物体的掩码。此外，分割分支还使用了RoI Pooling和RoI Align等技术，以提高掩码的准确性和稳定性。</p>
+<p>Mask R-CNN 用 RPN 生成候选框，通过 RoIAlign 提取与区域对齐的特征。检测头预测类别和边界框，旁边的掩码分支为每个候选实例预测像素掩码。</p>
 <p>Mask R-CNN的训练过程通常使用多任务损失函数（Multi-task Loss Function）进行优化，其中包括物体分类损失、边界框回归损失和掩码分割损失。</p>
 <p>【论文阅读】Mask R-CNN</p>
 
@@ -1221,7 +1210,7 @@
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="PyTorch常用操作, Ubuntu,ML,DL,Math,CV等">
-    <meta name="description" content="PyTorch常用操作">
+    <meta name="description" content="用 ImageFolder 和 DataLoader 读取图片，给 ResNet 换分类头，再训练、保存和加载权重">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -50,9 +50,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -400,21 +400,21 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-09">2023-04-09</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    2.4k
+                    2.7k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    10 分
+                    12 分
                 </div>
                 
 
@@ -448,7 +448,7 @@
                 
                 <h2 id="数据集加载"><a class="markdownIt-Anchor" href="#数据集加载"></a> 数据集加载</h2>
 <h3 id="1-网络数据集"><a class="markdownIt-Anchor" href="#1-网络数据集"></a> 1. 网络数据集</h3>
-<p>加载数据集：<a target="_blank" rel="noopener" href="https://pytorch.org/vision/stable/datasets.html">https://pytorch.org/vision/stable/datasets.html</a></p>
+<p>加载数据集：<a target="_blank" rel="noopener" href="https://docs.pytorch.org/vision/stable/datasets.html">https://docs.pytorch.org/vision/stable/datasets.html</a></p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torchvision<span class="token punctuation">.</span>datasets <span class="token keyword">as</span> datasets
 <span class="token keyword">import</span> torchvision<span class="token punctuation">.</span>transforms <span class="token keyword">as</span> transforms
 
@@ -462,16 +462,16 @@ transform <span class="token operator">=</span> transforms<span class="token pun
 train_set <span class="token operator">=</span> datasets<span class="token punctuation">.</span>MNIST<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data'</span><span class="token punctuation">,</span> train<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span> download<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span>
 test_set <span class="token operator">=</span> datasets<span class="token punctuation">.</span>MNIST<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data'</span><span class="token punctuation">,</span> train<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span> download<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="2-自己构造数据集"><a class="markdownIt-Anchor" href="#2-自己构造数据集"></a> 2. 自己构造数据集</h3>
-<p><code>dataset.ImageFolder</code> 是 PyTorch 中 torchvision.datasets 模块中的一个函数，用于从一个文件夹中加载图像数据集。该文件夹包含子文件夹，每个子文件夹对应一种类别，每个文件对应一个样本。</p>
-<p><code>dataset.ImageFolder</code> 函数的参数包括：</p>
+<p><code>torchvision.datasets.ImageFolder</code> 是按子目录名区分类别的数据集类，常用于单标签图像分类。建议把训练集和验证集分成两个目录，每个目录下再按类别建子目录。</p>
+<p><code>ImageFolder</code> 有几个常用参数。</p>
 <ul>
 <li><code>root</code>: 数据集存放的根目录。</li>
-<li><code>transform</code>: 对数据集进行的变换。如果不指定，则返回原始数据集。</li>
+<li><code>transform</code> 对单个输入样本做变换。省略时直接返回加载器读到的图像。</li>
 <li><code>target_transform</code>: 对标签进行的变换。如果不指定，则返回原始标签。</li>
-<li><code>loader</code>: 加载数据集的方式，默认为 PIL 的 <code>Image.open()</code> 函数。</li>
-<li><code>is_valid_file</code>: 一个可调用对象，用于过滤不合法的文件。如果不指定，则默认所有文件均为合法文件。</li>
+<li><code>loader</code> 接收文件路径并返回图像。常用的默认 PIL 后端会将图像转为 RGB。</li>
+<li><code>is_valid_file</code> 可自定义文件筛选条件。省略时按支持的图片扩展名筛选，不能保证每张图片都能正常解码。</li>
 </ul>
-<p>使用dataset.ImageFolder函数可以通过以下代码加载数据集：</p>
+<p>下面用训练集目录举例。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torchvision<span class="token punctuation">.</span>datasets <span class="token keyword">as</span> datasets
 <span class="token keyword">import</span> torchvision<span class="token punctuation">.</span>transforms <span class="token keyword">as</span> transforms
 
@@ -484,25 +484,28 @@ transform <span class="token operator">=</span> transforms<span class="token pun
 <span class="token punctuation">]</span><span class="token punctuation">)</span>
 
 <span class="token comment"># 加载数据集</span>
-dataset <span class="token operator">=</span> datasets<span class="token punctuation">.</span>ImageFolder<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data'</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<p>上述代码中，首先定义了一个数据集变换，其中包括将图像缩放到256×256大小、居中裁剪到224×224大小、将图像转换为张量以及对图像进行归一化的操作。然后使用 <code>dataset.ImageFolder</code> 函数加载 <code>./data</code>目录下的数据集，并应用上述变换。</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># 定义加载函数</span>
+dataset <span class="token operator">=</span> datasets<span class="token punctuation">.</span>ImageFolder<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data/train'</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p><code>Resize(256)</code> 把短边缩放到 256，长边按比例变化。接着从中心裁出 224 × 224 的区域，转成张量，再逐通道标准化。要把两边都缩放到 256，应写成 <code>Resize((256, 256))</code>。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> PIL <span class="token keyword">import</span> Image
+
+<span class="token comment"># 定义加载函数</span>
 <span class="token keyword">def</span> <span class="token function">loader</span><span class="token punctuation">(</span>path<span class="token punctuation">)</span><span class="token punctuation">:</span>
     <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>path<span class="token punctuation">,</span> <span class="token string">'rb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
         img <span class="token operator">=</span> Image<span class="token punctuation">.</span><span class="token builtin">open</span><span class="token punctuation">(</span>f<span class="token punctuation">)</span>
-        <span class="token keyword">return</span> img<span class="token punctuation">.</span>convert<span class="token punctuation">(</span><span class="token string">'RGB'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<p>上述代码中，定义了一个加载函数loader，用于从文件路径中加载图像并返回一个PIL图像对象。该函数将图像转换为RGB格式，以便于应用数据集变换。</p>
+        <span class="token keyword">return</span> img<span class="token punctuation">.</span>convert<span class="token punctuation">(</span><span class="token string">'RGB'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>需要用这个加载器时，构建数据集时传入 <code>loader=loader</code> 即可。</p>
 <h3 id="3-dataloader"><a class="markdownIt-Anchor" href="#3-dataloader"></a> 3. DataLoader</h3>
-<p><code>DataLoader</code> 是 PyTorch 中用于加载数据的工具类。它可以将数据集封装成一个迭代器，用于在训练过程中按照指定的批次大小、随机打乱等方式加载数据。</p>
+<p><code>DataLoader</code> 按批次从数据集取样。用 <code>for</code> 循环遍历，或者用 <code>next(iter(train_loader))</code> 取一批看看。</p>
 <ul>
-<li><code>dataset</code>: Dataset类， 决定数据从哪读取以及如何读取</li>
-<li><code>bathsize</code>: 批大小</li>
-<li><code>num_works</code>: 是否多进程读取机制</li>
-<li><code>shuffle</code>: 每个epoch是否乱序</li>
-<li><code>drop_last</code>: 当样本数不能被batchsize整除时， 是否舍弃最后一批数据</li>
+<li><code>dataset</code> 指定从哪个数据集读取样本。</li>
+<li><code>batch_size</code> 是批大小。</li>
+<li><code>num_workers</code> 是加载数据的工作进程数，设为 0 时在主进程中读取。</li>
+<li><code>shuffle</code> 决定每一轮是否打乱顺序。</li>
+<li><code>drop_last</code> 决定是否丢掉末尾不足一批的样本。</li>
 </ul>
 <p>以下是一个使用 <code>DataLoader</code> 类加载数据集的示例代码：</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch<span class="token punctuation">.</span>utils<span class="token punctuation">.</span>data <span class="token keyword">as</span> data
+<span class="token keyword">from</span> torchvision<span class="token punctuation">.</span>datasets <span class="token keyword">import</span> ImageFolder
 <span class="token keyword">import</span> torchvision<span class="token punctuation">.</span>transforms <span class="token keyword">as</span> transforms
 
 <span class="token comment"># 定义数据集变换</span>
@@ -513,13 +516,14 @@ transform <span class="token operator">=</span> transforms<span class="token pun
 <span class="token punctuation">]</span><span class="token punctuation">)</span>
 
 <span class="token comment"># 加载图像数据集</span>
-train_set <span class="token operator">=</span> data<span class="token punctuation">.</span>ImageFolder<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data/train'</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span>
-val_set <span class="token operator">=</span> data<span class="token punctuation">.</span>ImageFolder<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data/val'</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span>
+train_set <span class="token operator">=</span> ImageFolder<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data/train'</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span>
+val_set <span class="token operator">=</span> ImageFolder<span class="token punctuation">(</span>root<span class="token operator">=</span><span class="token string">'./data/val'</span><span class="token punctuation">,</span> transform<span class="token operator">=</span>transform<span class="token punctuation">)</span>
+<span class="token keyword">assert</span> train_set<span class="token punctuation">.</span>class_to_idx <span class="token operator">==</span> val_set<span class="token punctuation">.</span>class_to_idx
 
 <span class="token comment"># 定义数据加载器</span>
 train_loader <span class="token operator">=</span> data<span class="token punctuation">.</span>DataLoader<span class="token punctuation">(</span>train_set<span class="token punctuation">,</span> batch_size<span class="token operator">=</span><span class="token number">32</span><span class="token punctuation">,</span> shuffle<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
-val_loader <span class="token operator">=</span> data<span class="token punctuation">.</span>DataLoader<span class="token punctuation">(</span>val_set<span class="token punctuation">,</span> batch_size<span class="token operator">=</span><span class="token number">32</span><span class="token punctuation">,</span> shuffle<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<p>上述代码中，首先定义了一个数据集变换<code>transform</code>，并使用<code>dataset.ImageFolder()</code>类加载图像数据集。然后，使用<code>data.DataLoader()</code>类定义了两个数据加载器，分别表示训练集和验证集。其中，<code>train_loader</code>和<code>val_loader</code>分别表示训练集和验证集的数据加载器。在数据加载器中，使用<code>batch_size</code>参数指定了每个批次的大小，使用<code>shuffle</code>参数指定了是否随机打乱数据集。</p>
+val_loader <span class="token operator">=</span> data<span class="token punctuation">.</span>DataLoader<span class="token punctuation">(</span>val_set<span class="token punctuation">,</span> batch_size<span class="token operator">=</span><span class="token number">32</span><span class="token punctuation">,</span> shuffle<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>这里两个目录必须使用相同的类别编号。训练集打乱，验证集顺序读取。文件夹结构如下。</p>
 <pre class="line-numbers language-none"><code class="language-none">data/
 ├── train/
 │   ├── class1/
@@ -542,35 +546,40 @@ val_loader <span class="token operator">=</span> data<span class="token punctuat
 │   │   └── ...
 │   └── ...
 └── ...<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<p>需要注意的是，<code>DataLoader</code>类是一个迭代器，可以使用<code>for</code>循环遍历数据集中的数据。例如：</p>
+<p><code>DataLoader</code> 是可迭代对象。每次循环拿到一批图片和对应的标签。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">for</span> inputs<span class="token punctuation">,</span> labels <span class="token keyword">in</span> train_loader<span class="token punctuation">:</span>
     <span class="token comment"># 训练过程</span>
     <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <p>在上述代码中，使用<code>for</code>循环遍历训练集中的数据。每次迭代返回一个批次的数据，其中<code>inputs</code>表示输入数据，<code>labels</code>表示对应的标签数据。</p>
 <h3 id="4-数据集展示"><a class="markdownIt-Anchor" href="#4-数据集展示"></a> 4. 数据集展示</h3>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> matplotlib<span class="token punctuation">.</span>pyplot <span class="token keyword">as</span> plt
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
+<span class="token keyword">import</span> matplotlib<span class="token punctuation">.</span>pyplot <span class="token keyword">as</span> plt
+
+<span class="token comment"># 接上面的 ImageFolder 示例，先撤销显示用图片的标准化</span>
+mean <span class="token operator">=</span> torch<span class="token punctuation">.</span>tensor<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">0.485</span><span class="token punctuation">,</span> <span class="token number">0.456</span><span class="token punctuation">,</span> <span class="token number">0.406</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">,</span> <span class="token boolean">None</span><span class="token punctuation">,</span> <span class="token boolean">None</span><span class="token punctuation">]</span>
+std <span class="token operator">=</span> torch<span class="token punctuation">.</span>tensor<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">0.229</span><span class="token punctuation">,</span> <span class="token number">0.224</span><span class="token punctuation">,</span> <span class="token number">0.225</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">,</span> <span class="token boolean">None</span><span class="token punctuation">,</span> <span class="token boolean">None</span><span class="token punctuation">]</span>
 figure <span class="token operator">=</span> plt<span class="token punctuation">.</span>figure<span class="token punctuation">(</span>figsize<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 cols<span class="token punctuation">,</span> rows <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">4</span>
 <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> cols <span class="token operator">*</span> rows <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-    sample_idx <span class="token operator">=</span> torch<span class="token punctuation">.</span>randint<span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>training_data<span class="token punctuation">)</span><span class="token punctuation">,</span> size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>item<span class="token punctuation">(</span><span class="token punctuation">)</span>
-    img<span class="token punctuation">,</span> label <span class="token operator">=</span> training_data<span class="token punctuation">[</span>sample_idx<span class="token punctuation">]</span>
+    sample_idx <span class="token operator">=</span> torch<span class="token punctuation">.</span>randint<span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>train_set<span class="token punctuation">)</span><span class="token punctuation">,</span> size<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>item<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    img<span class="token punctuation">,</span> label <span class="token operator">=</span> train_set<span class="token punctuation">[</span>sample_idx<span class="token punctuation">]</span>
+    img <span class="token operator">=</span> <span class="token punctuation">(</span>img <span class="token operator">*</span> std <span class="token operator">+</span> mean<span class="token punctuation">)</span><span class="token punctuation">.</span>clamp<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
     figure<span class="token punctuation">.</span>add_subplot<span class="token punctuation">(</span>rows<span class="token punctuation">,</span> cols<span class="token punctuation">,</span> i<span class="token punctuation">)</span>
-    plt<span class="token punctuation">.</span>title<span class="token punctuation">(</span>label<span class="token punctuation">)</span>
+    plt<span class="token punctuation">.</span>title<span class="token punctuation">(</span>train_set<span class="token punctuation">.</span>classes<span class="token punctuation">[</span>label<span class="token punctuation">]</span><span class="token punctuation">)</span>
     plt<span class="token punctuation">.</span>axis<span class="token punctuation">(</span><span class="token string">"off"</span><span class="token punctuation">)</span>
-    plt<span class="token punctuation">.</span>imshow<span class="token punctuation">(</span>img<span class="token punctuation">.</span>squeeze<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-    <span class="token comment">#plt.imshow(img.squeeze(), cmap="gray")</span>
-plt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+    plt<span class="token punctuation">.</span>imshow<span class="token punctuation">(</span>img<span class="token punctuation">.</span>permute<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># CHW 转 HWC</span>
+plt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h2 id="数据集变换"><a class="markdownIt-Anchor" href="#数据集变换"></a> 数据集变换</h2>
 <p>PyTorch中提供了多种数据集变换（Transform），可以对图像、文本等不同类型的数据进行预处理。以下是常用的数据集变换：</p>
 <h3 id="1-图像数据变换"><a class="markdownIt-Anchor" href="#1-图像数据变换"></a> 1. 图像数据变换</h3>
 <ul>
 <li><strong>transforms.Resize(size)</strong></li>
 </ul>
-<p>将图像的大小调整为指定的大小。<code>size</code>可以是一个整数，表示将图像的最短边调整为该大小，另一边按比例缩放；也可以是一个二元组，表示将图像的大小调整为指定的宽度和高度。</p>
+<p><code>size</code> 为整数时指定短边，另一边按比例缩放。二元组的顺序是 <code>(高度, 宽度)</code>。</p>
 <ul>
 <li><strong>transforms.CenterCrop(size)</strong></li>
 </ul>
-<p>对图像进行中心裁剪，将图像裁剪为指定的大小。<code>size</code>可以是一个整数，表示将图像的宽度和高度都裁剪为该大小；也可以是一个二元组，表示将图像的宽度和高度分别裁剪为指定的宽度和高度。</p>
+<p>从中心裁剪图像。传入整数得到正方形，传入二元组时顺序也是 <code>(高度, 宽度)</code>。</p>
 <ul>
 <li><strong>transforms.RandomCrop(size)</strong></li>
 </ul>
@@ -582,67 +591,74 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 <ul>
 <li><strong>transforms.ToTensor()</strong></li>
 </ul>
-<p>将图像转换为Tensor格式。</p>
+<p>常见的 8 位 RGB 图片会从 HWC 变成 CHW，并把数值从 0～255 缩放到 0～1。分割任务的类别编号掩码不能照搬这个缩放。</p>
 <ul>
 <li><strong>transforms.Normalize(mean, std)</strong></li>
 </ul>
-<p>对图像进行标准化处理。<code>mean</code>和<code>std</code>分别为均值和标准差，可以是一个列表或元组，表示RGB三个通道的均值和标准差。</p>
+<p>每个通道先减均值再除以标准差。RGB 图片一般给三组数，灰度图给一组。</p>
 <h3 id="2-文本数据变换"><a class="markdownIt-Anchor" href="#2-文本数据变换"></a> 2. 文本数据变换</h3>
-<ul>
-<li><strong>transforms.ToTensor()</strong></li>
-</ul>
-<p>将文本转换为Tensor格式。</p>
-<ul>
-<li><strong>transforms.Lambda(lambda)</strong></li>
-</ul>
-<p>自定义变换，使用lambda函数对文本进行处理。</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">Lambda<span class="token punctuation">(</span><span class="token keyword">lambda</span> y<span class="token punctuation">:</span> torch<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">,</span> dtype<span class="token operator">=</span>torch<span class="token punctuation">.</span><span class="token builtin">float</span><span class="token punctuation">)</span><span class="token punctuation">.</span>scatter_<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> torch<span class="token punctuation">.</span>tensor<span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">,</span> value<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment">#one-hot编码</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>torchvision.transforms.ToTensor</code> 用来处理图像。文本先分词，再用词表把词映射为编号。实际项目还要约定未知词和补齐位置的编号。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
+
+vocab <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"&lt;unk&gt;"</span><span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token string">"hello"</span><span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"world"</span><span class="token punctuation">:</span> <span class="token number">2</span><span class="token punctuation">}</span>
+ids <span class="token operator">=</span> <span class="token punctuation">[</span>vocab<span class="token punctuation">.</span>get<span class="token punctuation">(</span>word<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">for</span> word <span class="token keyword">in</span> <span class="token string">"hello world"</span><span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+tokens <span class="token operator">=</span> torch<span class="token punctuation">.</span>tensor<span class="token punctuation">(</span>ids<span class="token punctuation">,</span> dtype<span class="token operator">=</span>torch<span class="token punctuation">.</span><span class="token builtin">long</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>类别标签需要独热编码时，可以直接用 <code>one_hot</code>。普通多分类交叉熵可以直接接收整数类别编号。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
+<span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn<span class="token punctuation">.</span>functional <span class="token keyword">as</span> F
+
+label <span class="token operator">=</span> torch<span class="token punctuation">.</span>tensor<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span>
+one_hot <span class="token operator">=</span> F<span class="token punctuation">.</span>one_hot<span class="token punctuation">(</span>label<span class="token punctuation">,</span> num_classes<span class="token operator">=</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">float</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="3-其他数据变换"><a class="markdownIt-Anchor" href="#3-其他数据变换"></a> 3. 其他数据变换</h3>
 <ul>
 <li><strong>transforms.Compose(transforms)</strong></li>
 </ul>
-<p>将多个变换组合起来使用。<code>transforms</code>为一个很多tansformes列表，表示需要组合使用的变换。</p>
+<p><code>transforms.Compose</code> 接收一个变换列表，按顺序把前一步的输出交给下一步。</p>
 <h2 id="预训练模型与权重"><a class="markdownIt-Anchor" href="#预训练模型与权重"></a> 预训练模型与权重</h2>
-<p><a target="_blank" rel="noopener" href="https://pytorch.org/vision/stable/models.html">https://pytorch.org/vision/stable/models.html</a></p>
+<p><a target="_blank" rel="noopener" href="https://docs.pytorch.org/vision/stable/models.html">https://docs.pytorch.org/vision/stable/models.html</a></p>
 <p>PyTorch中提供了很多预训练的模型，包括图像分类、目标检测、分割等领域的模型。这些预训练模型已经在大规模数据集上进行了训练，可以直接用于特定任务的微调或特征提取。</p>
 <p>预训练模型通常包含两个部分：模型结构和权重。模型结构定义了模型的网络结构和参数，权重则包含了预训练模型的参数值。在PyTorch中，可以使用<code>torchvision.models</code>模块中的函数加载预训练模型及其权重。</p>
-<p>以下是加载预训练模型及其权重的示例代码：</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
+<p>接上面的 <code>ImageFolder</code> 示例。torchvision 0.13 起可以用权重枚举。先加载 ImageNet 权重，再根据训练集类别数换分类头。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
+<span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
 <span class="token keyword">import</span> torchvision<span class="token punctuation">.</span>models <span class="token keyword">as</span> models
 
 <span class="token comment"># 加载预训练模型</span>
-model <span class="token operator">=</span> models<span class="token punctuation">.</span>resnet18<span class="token punctuation">(</span>pretrained<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+weights <span class="token operator">=</span> models<span class="token punctuation">.</span>ResNet18_Weights<span class="token punctuation">.</span>DEFAULT
+model <span class="token operator">=</span> models<span class="token punctuation">.</span>resnet18<span class="token punctuation">(</span>weights<span class="token operator">=</span>weights<span class="token punctuation">)</span>
 
 <span class="token comment"># 将最后一层全连接层替换为自定义的层</span>
+num_classes <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>train_set<span class="token punctuation">.</span>classes<span class="token punctuation">)</span>
 num_features <span class="token operator">=</span> model<span class="token punctuation">.</span>fc<span class="token punctuation">.</span>in_features
 model<span class="token punctuation">.</span>fc <span class="token operator">=</span> nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span>num_features<span class="token punctuation">,</span> num_classes<span class="token punctuation">)</span>
 
-<span class="token comment"># 加载预训练模型的权重</span>
-model<span class="token punctuation">.</span>load_state_dict<span class="token punctuation">(</span>torch<span class="token punctuation">.</span>load<span class="token punctuation">(</span><span class="token string">'resnet18.pth'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<p>在上述代码中，使用<code>models.resnet18(pretrained=True)</code>函数加载预训练的ResNet18模型，其中<code>pretrained=True</code>表示加载预训练模型的权重。然后，将最后一层的全连接层替换为自定义的层。最后，使用<code>torch.load()</code>函数加载预训练模型的权重。</p>
+<span class="token comment"># 使用和这套预训练权重配套的输入变换</span>
+train_set<span class="token punctuation">.</span>transform <span class="token operator">=</span> weights<span class="token punctuation">.</span>transforms<span class="token punctuation">(</span><span class="token punctuation">)</span>
+val_set<span class="token punctuation">.</span>transform <span class="token operator">=</span> weights<span class="token punctuation">.</span>transforms<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>第一次运行需要下载权重。替换 <code>fc</code> 后，新分类头是随机初始化的，要经过训练才能用于自己的任务。如果把原来 1000 类的权重再整份载入，新的分类头形状可能对不上。</p>
 <h2 id="建立神经网络"><a class="markdownIt-Anchor" href="#建立神经网络"></a> <strong>建立神经网络</strong></h2>
-<p><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/nn.html">https://pytorch.org/docs/stable/nn.html</a></p>
+<p><a target="_blank" rel="noopener" href="https://docs.pytorch.org/docs/stable/nn.html">PyTorch 神经网络模块</a></p>
+<p>下面列的是各层的独立用法，统一使用 <code>import torch.nn as nn</code>。</p>
 <h3 id="1-卷积层"><a class="markdownIt-Anchor" href="#1-卷积层"></a> 1. 卷积层</h3>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<h3 id="2-反卷积层"><a class="markdownIt-Anchor" href="#2-反卷积层"></a> 2. 反卷积层</h3>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>ConvTranspose2d<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
+
+nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">32</span><span class="token punctuation">,</span> kernel_size<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">,</span> padding<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<h3 id="2-转置卷积层"><a class="markdownIt-Anchor" href="#2-转置卷积层"></a> 2. 转置卷积层</h3>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>ConvTranspose2d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">,</span> kernel_size<span class="token operator">=</span><span class="token number">4</span><span class="token punctuation">,</span> stride<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">,</span> padding<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <h3 id="3-pooling-层"><a class="markdownIt-Anchor" href="#3-pooling-层"></a> 3. Pooling 层</h3>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>MaxPool2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-
-nn<span class="token punctuation">.</span>AvgPool2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-
-nn<span class="token punctuation">.</span>FractionalMaxPool2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-
-nn<span class="token punctuation">.</span>LPPool2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-
-nn<span class="token punctuation">.</span>AdaptiveMaxPool2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-
-nn<span class="token punctuation">.</span>AdaptiveAvgPool2d<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>MaxPool2d<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>AvgPool2d<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>FractionalMaxPool2d<span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> output_ratio<span class="token operator">=</span><span class="token punctuation">(</span><span class="token number">0.5</span><span class="token punctuation">,</span> <span class="token number">0.5</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>LPPool2d<span class="token punctuation">(</span>norm_type<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">,</span> kernel_size<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>AdaptiveMaxPool2d<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>AdaptiveAvgPool2d<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="4-padding-层"><a class="markdownIt-Anchor" href="#4-padding-层"></a> 4. Padding 层</h3>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>ZeroPad2d<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>  <span class="token comment"># 上下左右各补一圈零</span>
+nn<span class="token punctuation">.</span>ReflectionPad2d<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <h3 id="5-激活层"><a class="markdownIt-Anchor" href="#5-激活层"></a> 5. 激活层</h3>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>ReLU<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
-nn<span class="token punctuation">.</span>Softmax<span class="token punctuation">(</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>Softmax<span class="token punctuation">(</span>dim<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span>
 
 nn<span class="token punctuation">.</span>Tanh<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
@@ -652,9 +668,11 @@ nn<span class="token punctuation">.</span>LeakyReLU<span class="token punctuatio
 <h3 id="6-线性层"><a class="markdownIt-Anchor" href="#6-线性层"></a> 6. 线性层</h3>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>Identity<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
-nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <h3 id="7-sequential"><a class="markdownIt-Anchor" href="#7-sequential"></a> 7. Sequential</h3>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">model <span class="token operator">=</span> nn<span class="token punctuation">.</span>Sequential<span class="token punctuation">(</span>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> collections <span class="token keyword">import</span> OrderedDict
+
+model <span class="token operator">=</span> nn<span class="token punctuation">.</span>Sequential<span class="token punctuation">(</span>
           nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">20</span><span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
           nn<span class="token punctuation">.</span>ReLU<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
           nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">,</span><span class="token number">64</span><span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
@@ -666,9 +684,9 @@ model <span class="token operator">=</span> nn<span class="token punctuation">.<
           <span class="token punctuation">(</span><span class="token string">'relu1'</span><span class="token punctuation">,</span> nn<span class="token punctuation">.</span>ReLU<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
           <span class="token punctuation">(</span><span class="token string">'conv2'</span><span class="token punctuation">,</span> nn<span class="token punctuation">.</span>Conv2d<span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">,</span><span class="token number">64</span><span class="token punctuation">,</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
           <span class="token punctuation">(</span><span class="token string">'relu2'</span><span class="token punctuation">,</span> nn<span class="token punctuation">.</span>ReLU<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-        <span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+        <span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="8-block示例"><a class="markdownIt-Anchor" href="#8-block示例"></a> 8. Block示例</h3>
-<p>构造块有助于编写重复复杂的网络</p>
+<p>把重复结构封装成模块。下面的残差分支需要让 <code>fn(x)</code> 与 <code>x</code> 的形状一致。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
 <span class="token keyword">import</span> torch<span class="token punctuation">.</span>nn <span class="token keyword">as</span> nn
 
@@ -682,7 +700,7 @@ model <span class="token operator">=</span> nn<span class="token punctuation">.<
     <span class="token keyword">def</span> <span class="token function">forward</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">,</span> <span class="token operator">*</span>args<span class="token punctuation">,</span> <span class="token operator">**</span>kwargs<span class="token punctuation">)</span><span class="token punctuation">:</span>
         <span class="token keyword">return</span> self<span class="token punctuation">.</span>fn<span class="token punctuation">(</span>x<span class="token punctuation">,</span> <span class="token operator">*</span>args<span class="token punctuation">,</span> <span class="token operator">**</span>kwargs<span class="token punctuation">)</span> <span class="token operator">+</span> x
 
-<span class="token comment"># 上采样（反卷积）</span>
+<span class="token comment"># 用转置卷积做上采样</span>
 <span class="token keyword">def</span> <span class="token function">Upsample</span><span class="token punctuation">(</span>dim<span class="token punctuation">)</span><span class="token punctuation">:</span>
     <span class="token keyword">return</span> nn<span class="token punctuation">.</span>ConvTranspose2d<span class="token punctuation">(</span>dim<span class="token punctuation">,</span> dim<span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
 
@@ -701,7 +719,7 @@ model <span class="token operator">=</span> nn<span class="token punctuation">.<
         <span class="token keyword">return</span> self<span class="token punctuation">.</span>fn<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h2 id="优化神经网络"><a class="markdownIt-Anchor" href="#优化神经网络"></a> <strong>优化神经网络</strong></h2>
 <h3 id="1-定义损失函数"><a class="markdownIt-Anchor" href="#1-定义损失函数"></a> 1. 定义损失函数</h3>
-<p><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/nn.html">https://pytorch.org/docs/stable/nn.html</a></p>
+<p>使用 <code>CrossEntropyLoss</code> 处理普通多分类时，直接传入未做 softmax 的 logits 和整型类别编号。<code>BCELoss</code> 的输入是概率，二分类网络直接输出 logits 时可用 <code>BCEWithLogitsLoss</code>。<code>KLDivLoss</code> 默认要求第一个参数是对数概率。</p>
 <p>在深度学习中，损失函数是评估模型性能的重要指标。PyTorch提供了多种常用的损失函数，可以根据具体情况选择合适的损失函数。</p>
 <p>下面介绍几种常用的损失函数：</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> torch <span class="token keyword">import</span> nn
@@ -724,44 +742,69 @@ nn<span class="token punctuation">.</span>BCELoss<span class="token punctuation"
 <span class="token comment"># Huber损失</span>
 nn<span class="token punctuation">.</span>HuberLoss<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
-<span class="token comment"># Hinge损失</span>
+<span class="token comment"># HingeEmbeddingLoss 用于嵌入学习，目标标签是 1 或 -1</span>
 nn<span class="token punctuation">.</span>HingeEmbeddingLoss<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="2-定义优化器"><a class="markdownIt-Anchor" href="#2-定义优化器"></a> 2. 定义优化器</h3>
-<p><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/optim.html">https://pytorch.org/docs/stable/optim.html</a></p>
-<p>PyTorch中提供了许多优化器（Optimizer）用于优化神经网络的参数，使得损失函数最小化。以下是一些常用的优化器：</p>
+<p><a target="_blank" rel="noopener" href="https://docs.pytorch.org/docs/stable/optim.html">https://docs.pytorch.org/docs/stable/optim.html</a></p>
+<p>优化器接收待更新的参数。下面几行是不同写法，实际训练时选一个，在模型移到目标设备之后创建。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> torch <span class="token keyword">import</span> optim
 
 <span class="token comment"># SGD（Stochastic Gradient Descent）</span>
 optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>SGD<span class="token punctuation">(</span>model<span class="token punctuation">.</span>parameters<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">0.01</span><span class="token punctuation">,</span> momentum<span class="token operator">=</span><span class="token number">0.9</span><span class="token punctuation">)</span>
 
 <span class="token comment"># Adam（Adaptive Moment Estimation）</span>
-optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>Adam<span class="token punctuation">(</span><span class="token punctuation">[</span>var1<span class="token punctuation">,</span> var2<span class="token punctuation">]</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">0.0001</span><span class="token punctuation">)</span>
+optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>Adam<span class="token punctuation">(</span>model<span class="token punctuation">.</span>parameters<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">0.0001</span><span class="token punctuation">)</span>
 
-<span class="token comment"># Adagrad（Adaptive Gradient）</span>
+<span class="token comment"># Adagrad</span>
+optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>Adagrad<span class="token punctuation">(</span>model<span class="token punctuation">.</span>parameters<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">0.01</span><span class="token punctuation">)</span>
 
 <span class="token comment"># Adadelta</span>
+optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>Adadelta<span class="token punctuation">(</span>model<span class="token punctuation">.</span>parameters<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">1.0</span><span class="token punctuation">)</span>
 
-<span class="token comment"># RMSprop（Root Mean Square Propagation）</span>
-<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<span class="token comment"># RMSprop</span>
+optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>RMSprop<span class="token punctuation">(</span>model<span class="token punctuation">.</span>parameters<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">0.001</span><span class="token punctuation">)</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h3 id="3-使用示例"><a class="markdownIt-Anchor" href="#3-使用示例"></a> 3. 使用示例</h3>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">for</span> <span class="token builtin">input</span><span class="token punctuation">,</span> target <span class="token keyword">in</span> dataset<span class="token punctuation">:</span>
+<p>接前面已经换好分类头的 ResNet-18 和 <code>train_loader</code>。上一节的卷积、池化和 Sequential 只用来说明接口，不要用那里的 <code>model</code> 覆盖这个分类器。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
+<span class="token keyword">from</span> torch <span class="token keyword">import</span> nn<span class="token punctuation">,</span> optim
+
+device <span class="token operator">=</span> torch<span class="token punctuation">.</span>device<span class="token punctuation">(</span><span class="token string">"cuda"</span> <span class="token keyword">if</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>is_available<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">else</span> <span class="token string">"cpu"</span><span class="token punctuation">)</span>
+model <span class="token operator">=</span> model<span class="token punctuation">.</span>to<span class="token punctuation">(</span>device<span class="token punctuation">)</span>
+criterion <span class="token operator">=</span> nn<span class="token punctuation">.</span>CrossEntropyLoss<span class="token punctuation">(</span><span class="token punctuation">)</span>
+optimizer <span class="token operator">=</span> optim<span class="token punctuation">.</span>Adam<span class="token punctuation">(</span>model<span class="token punctuation">.</span>parameters<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> lr<span class="token operator">=</span><span class="token number">1e-4</span><span class="token punctuation">)</span>
+model<span class="token punctuation">.</span>train<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">for</span> images<span class="token punctuation">,</span> target <span class="token keyword">in</span> train_loader<span class="token punctuation">:</span>
+    images<span class="token punctuation">,</span> target <span class="token operator">=</span> images<span class="token punctuation">.</span>to<span class="token punctuation">(</span>device<span class="token punctuation">)</span><span class="token punctuation">,</span> target<span class="token punctuation">.</span>to<span class="token punctuation">(</span>device<span class="token punctuation">)</span>
     optimizer<span class="token punctuation">.</span>zero_grad<span class="token punctuation">(</span><span class="token punctuation">)</span>
-    output <span class="token operator">=</span> model<span class="token punctuation">(</span><span class="token builtin">input</span><span class="token punctuation">)</span>
-    loss <span class="token operator">=</span> criterion<span class="token punctuation">(</span>output<span class="token punctuation">,</span> target<span class="token punctuation">)</span>
+    logits <span class="token operator">=</span> model<span class="token punctuation">(</span>images<span class="token punctuation">)</span>
+    loss <span class="token operator">=</span> criterion<span class="token punctuation">(</span>logits<span class="token punctuation">,</span> target<span class="token punctuation">)</span>
     loss<span class="token punctuation">.</span>backward<span class="token punctuation">(</span><span class="token punctuation">)</span>
-    optimizer<span class="token punctuation">.</span>step<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+    optimizer<span class="token punctuation">.</span>step<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h2 id="保存和加载模型"><a class="markdownIt-Anchor" href="#保存和加载模型"></a> <strong>保存和加载模型</strong></h2>
 <p>在PyTorch中，我们可以使用<code>torch.save()</code>和<code>torch.load()</code>函数来保存和加载模型。</p>
 <p>通常，我们将模型的参数保存到一个文件中，可以是<code>.pt</code>或<code>.pth</code>格式的文件。</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token comment"># 保存模型参数</span>
-torch<span class="token punctuation">.</span>save<span class="token punctuation">(</span>model<span class="token punctuation">.</span>state_dict<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'model_weights.pth'</span><span class="token punctuation">)</span>
-model<span class="token punctuation">.</span>load_state_dict<span class="token punctuation">(</span>torch<span class="token punctuation">.</span>load<span class="token punctuation">(</span><span class="token string">'model_weights.pth'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
+<span class="token keyword">from</span> torch <span class="token keyword">import</span> nn
+<span class="token keyword">from</span> torchvision <span class="token keyword">import</span> models
 
-<span class="token comment"># 保存整个模型</span>
-torch<span class="token punctuation">.</span>save<span class="token punctuation">(</span>model<span class="token punctuation">,</span> <span class="token string">'model.pth'</span><span class="token punctuation">)</span>
-model <span class="token operator">=</span> torch<span class="token punctuation">.</span>load<span class="token punctuation">(</span><span class="token string">'model.pth'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<h2 id="调用gpu"><a class="markdownIt-Anchor" href="#调用gpu"></a> 调用GPU</h2>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">device <span class="token operator">=</span> torch<span class="token punctuation">.</span>device<span class="token punctuation">(</span><span class="token string">'cuda'</span> <span class="token keyword">if</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>is_available<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">else</span> <span class="token string">'cpu'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+torch<span class="token punctuation">.</span>save<span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token string">"weights"</span><span class="token punctuation">:</span> model<span class="token punctuation">.</span>state_dict<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"classes"</span><span class="token punctuation">:</span> train_set<span class="token punctuation">.</span>classes<span class="token punctuation">}</span><span class="token punctuation">,</span>
+           <span class="token string">"model_weights.pth"</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 在 CPU 上恢复，分类头和类别顺序也要对应</span>
+checkpoint <span class="token operator">=</span> torch<span class="token punctuation">.</span>load<span class="token punctuation">(</span><span class="token string">"model_weights.pth"</span><span class="token punctuation">,</span> map_location<span class="token operator">=</span><span class="token string">"cpu"</span><span class="token punctuation">,</span> weights_only<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+classes <span class="token operator">=</span> checkpoint<span class="token punctuation">[</span><span class="token string">"classes"</span><span class="token punctuation">]</span>
+restored <span class="token operator">=</span> models<span class="token punctuation">.</span>resnet18<span class="token punctuation">(</span>weights<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span>
+restored<span class="token punctuation">.</span>fc <span class="token operator">=</span> nn<span class="token punctuation">.</span>Linear<span class="token punctuation">(</span>restored<span class="token punctuation">.</span>fc<span class="token punctuation">.</span>in_features<span class="token punctuation">,</span> <span class="token builtin">len</span><span class="token punctuation">(</span>classes<span class="token punctuation">)</span><span class="token punctuation">)</span>
+restored<span class="token punctuation">.</span>load_state_dict<span class="token punctuation">(</span>checkpoint<span class="token punctuation">[</span><span class="token string">"weights"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+restored<span class="token punctuation">.</span><span class="token builtin">eval</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<p>示例使用支持 <code>weights_only=True</code> 的 PyTorch，只加载来源可信的文件。做推理时还要用训练时配套的验证变换。若要接着训练，还应另存优化器状态和训练轮次。</p>
+<h2 id="调用-gpu"><a class="markdownIt-Anchor" href="#调用-gpu"></a> 调用 GPU</h2>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">device <span class="token operator">=</span> torch<span class="token punctuation">.</span>device<span class="token punctuation">(</span><span class="token string">"cuda"</span> <span class="token keyword">if</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>is_available<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">else</span> <span class="token string">"cpu"</span><span class="token punctuation">)</span>
+restored <span class="token operator">=</span> restored<span class="token punctuation">.</span>to<span class="token punctuation">(</span>device<span class="token punctuation">)</span>
+images<span class="token punctuation">,</span> _ <span class="token operator">=</span> <span class="token builtin">next</span><span class="token punctuation">(</span><span class="token builtin">iter</span><span class="token punctuation">(</span>val_loader<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">with</span> torch<span class="token punctuation">.</span>inference_mode<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    predicted <span class="token operator">=</span> restored<span class="token punctuation">(</span>images<span class="token punctuation">.</span>to<span class="token punctuation">(</span>device<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>argmax<span class="token punctuation">(</span>dim<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
                 
             </div>
@@ -929,7 +972,7 @@ model <span class="token operator">=</span> torch<span class="token punctuation"
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            归一化方法
+                            从张量形状看 BatchNorm、LayerNorm、InstanceNorm 和 GroupNorm 各自沿哪些轴计算统计量
                         
                     </div>
                     <div class="publish-info">
@@ -1147,7 +1190,7 @@ model <span class="token operator">=</span> torch<span class="token punctuation"
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

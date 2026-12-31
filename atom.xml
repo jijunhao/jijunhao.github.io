@@ -6,7 +6,7 @@
   <link href="https://jijunhao.github.io/atom.xml" rel="self"/>
   
   <link href="https://jijunhao.github.io/"/>
-  <updated>2024-04-15T03:25:37.560Z</updated>
+  <updated>2026-12-31T07:07:45.000Z</updated>
   <id>https://jijunhao.github.io/</id>
   
   <author>
@@ -21,19 +21,15 @@
     <link href="https://jijunhao.github.io/2024/04/01/article20240401/"/>
     <id>https://jijunhao.github.io/2024/04/01/article20240401/</id>
     <published>2024-04-01T15:23:23.000Z</published>
-    <updated>2024-04-15T03:25:37.560Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
       
         
         
-    <summary type="html">&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;普通字体（正常风格）：用于普通文本等。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;LaTeX 写法：直接输入文本即可。&lt;/li&gt;
-&lt;li&gt;LaTeX 展示：This is normal</summary>
+    <summary type="html">&lt;p&gt;看一个线性模型就能把几种写法放在一起。&lt;/p&gt;
+&lt;p&gt;&lt;span class=&quot;katex-display&quot;&gt;&lt;span class=&quot;katex&quot;&gt;&lt;span class=&quot;katex-mathml&quot;&gt;&lt;math&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi</summary>
         
       
     
@@ -53,7 +49,7 @@
     <link href="https://jijunhao.github.io/2023/11/05/article20231105/"/>
     <id>https://jijunhao.github.io/2023/11/05/article20231105/</id>
     <published>2023-11-05T15:23:23.000Z</published>
-    <updated>2023-12-11T06:51:12.108Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -78,7 +74,7 @@
     <link href="https://jijunhao.github.io/2023/11/04/article20231104/"/>
     <id>https://jijunhao.github.io/2023/11/04/article20231104/</id>
     <published>2023-11-04T15:23:23.000Z</published>
-    <updated>2023-12-11T06:51:12.108Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -103,7 +99,7 @@
     <link href="https://jijunhao.github.io/2023/11/03/article20231103/"/>
     <id>https://jijunhao.github.io/2023/11/03/article20231103/</id>
     <published>2023-11-03T15:23:23.000Z</published>
-    <updated>2023-12-10T12:56:28.227Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -128,7 +124,7 @@
     <link href="https://jijunhao.github.io/2023/11/02/article20231102/"/>
     <id>https://jijunhao.github.io/2023/11/02/article20231102/</id>
     <published>2023-11-02T12:07:03.000Z</published>
-    <updated>2023-12-10T08:43:17.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -153,7 +149,7 @@
     <link href="https://jijunhao.github.io/2023/11/01/article20231101/"/>
     <id>https://jijunhao.github.io/2023/11/01/article20231101/</id>
     <published>2023-11-01T12:07:03.000Z</published>
-    <updated>2023-12-10T13:31:18.813Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -178,7 +174,7 @@
     <link href="https://jijunhao.github.io/2023/09/02/article20230902/"/>
     <id>https://jijunhao.github.io/2023/09/02/article20230902/</id>
     <published>2023-09-02T12:07:03.000Z</published>
-    <updated>2023-11-15T15:08:47.814Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -203,7 +199,7 @@
     <link href="https://jijunhao.github.io/2023/09/01/article20230901/"/>
     <id>https://jijunhao.github.io/2023/09/01/article20230901/</id>
     <published>2023-09-01T12:07:03.000Z</published>
-    <updated>2024-04-15T02:54:25.355Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -211,7 +207,7 @@
         
         
     <summary type="html">&lt;h2 id=&quot;灰色预测&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#灰色预测&quot;&gt;&lt;/a&gt; 灰色预测&lt;/h2&gt;
-&lt;p&gt;灰色预测模型（Grey Prediction</summary>
+&lt;p&gt;这篇用几个小例子看灰色预测。样本少时可以先试</summary>
         
       
     
@@ -229,7 +225,7 @@
     <link href="https://jijunhao.github.io/2023/04/30/article20230430/"/>
     <id>https://jijunhao.github.io/2023/04/30/article20230430/</id>
     <published>2023-04-30T02:07:56.000Z</published>
-    <updated>2023-05-11T00:47:22.047Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -254,7 +250,7 @@
     <link href="https://jijunhao.github.io/2023/04/28/article20230428/"/>
     <id>https://jijunhao.github.io/2023/04/28/article20230428/</id>
     <published>2023-04-28T02:07:56.000Z</published>
-    <updated>2024-04-14T18:28:31.109Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -263,8 +259,7 @@
         
     <summary type="html">&lt;blockquote&gt;
 &lt;p&gt;参考文献：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/#nice&quot;&gt;什么是扩散模型?&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a</summary>
+&lt;p&gt;&lt;a href=&quot;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&quot;&gt;What are Diffusion</summary>
         
       
     
@@ -282,15 +277,14 @@
     <link href="https://jijunhao.github.io/2023/04/18/article20230418/"/>
     <id>https://jijunhao.github.io/2023/04/18/article20230418/</id>
     <published>2023-04-18T10:07:56.000Z</published>
-    <updated>2024-04-15T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
       
         
         
-    <summary type="html">&lt;h2 id=&quot;概率估计方法&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#概率估计方法&quot;&gt;&lt;/a&gt; 概率估计方法&lt;/h2&gt;
-&lt;p&gt;在实践中，概率分布通常是未知的，如何从样本中识别出潜在的概率分布是统计估计。当知道观测值 &lt;span</summary>
+    <summary type="html">&lt;h2 id=&quot;概率估计方法&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#概率估计方法&quot;&gt;&lt;/a&gt;</summary>
         
       
     
@@ -308,7 +302,7 @@
     <link href="https://jijunhao.github.io/2023/04/13/article20230413/"/>
     <id>https://jijunhao.github.io/2023/04/13/article20230413/</id>
     <published>2023-04-13T04:07:56.000Z</published>
-    <updated>2024-04-30T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -316,7 +310,7 @@
         
         
     <summary type="html">&lt;h2 id=&quot;generative-models&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#generative-models&quot;&gt;&lt;/a&gt; Generative Models&lt;/h2&gt;
-&lt;p&gt;给定来自感兴趣分布的观察到的样本&lt;span</summary>
+&lt;p&gt;给定一批样本，希望学到近似真实数据分布的模型</summary>
         
       
     
@@ -338,7 +332,7 @@
     <link href="https://jijunhao.github.io/2023/04/12/article20230412/"/>
     <id>https://jijunhao.github.io/2023/04/12/article20230412/</id>
     <published>2023-04-12T15:07:56.000Z</published>
-    <updated>2023-04-29T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -367,14 +361,15 @@
     <link href="https://jijunhao.github.io/2023/04/10/article20230410/"/>
     <id>https://jijunhao.github.io/2023/04/10/article20230410/</id>
     <published>2023-04-10T02:07:56.000Z</published>
-    <updated>2023-04-19T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
       
         
         
-    <summary type="html">&lt;p&gt;Zotero是一款开源的免费的文献管理软件，可以帮助研究人员、学生和学者收集、组织和引用研究文献。它能够自动从网络上抓取文章和其他文献的元数据，包括作者、标题、出版物信息等，并将其保存在本地数据库中。用户还可以使用Zotero创建标签、笔记和文件夹来组织他们的文献收藏，并在</summary>
+    <summary type="html">&lt;p&gt;Zotero 是一款开源文献管理软件。我常用它收集文献、整理附件，再通过文字处理软件的插件插入引文和参考文献。下面记录的是当时用的界面，新版本有些菜单改了名字。&lt;/p&gt;
+&lt;h2 id=&quot;一-安装&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot;</summary>
         
       
     
@@ -394,7 +389,7 @@
     <link href="https://jijunhao.github.io/2023/04/09/article20230409/"/>
     <id>https://jijunhao.github.io/2023/04/09/article20230409/</id>
     <published>2023-04-09T02:38:56.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -422,7 +417,7 @@
     <link href="https://jijunhao.github.io/2023/04/08/article20230408/"/>
     <id>https://jijunhao.github.io/2023/04/08/article20230408/</id>
     <published>2023-04-08T02:38:56.000Z</published>
-    <updated>2023-04-29T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -430,7 +425,7 @@
         
         
     <summary type="html">&lt;h2 id=&quot;常用归一化方法&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#常用归一化方法&quot;&gt;&lt;/a&gt; 常用归一化方法&lt;/h2&gt;
-&lt;h3 id=&quot;1-batchnorm&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot;</summary>
+&lt;p&gt;我习惯先写出输入形状，再看哪些下标固定、哪些下标一起求均值和方差。以图像张量 &lt;code&gt;(N, C, H,</summary>
         
       
     
@@ -450,15 +445,14 @@
     <link href="https://jijunhao.github.io/2023/03/25/article20230325/"/>
     <id>https://jijunhao.github.io/2023/03/25/article20230325/</id>
     <published>2023-03-25T02:38:56.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
       
         
         
-    <summary type="html">&lt;h2 id=&quot;安装概览&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#安装概览&quot;&gt;&lt;/a&gt; 安装概览&lt;/h2&gt;
-&lt;p&gt;安装显卡驱动、CUDA 和 cuDNN 可能因操作系统和 GPU</summary>
+    <summary type="html">&lt;h2 id=&quot;安装概览&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#安装概览&quot;&gt;&lt;/a&gt;</summary>
         
       
     
@@ -478,7 +472,7 @@
     <link href="https://jijunhao.github.io/2023/03/24/article20230324/"/>
     <id>https://jijunhao.github.io/2023/03/24/article20230324/</id>
     <published>2023-03-24T11:38:56.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -503,7 +497,7 @@
     <link href="https://jijunhao.github.io/2023/03/23/article20230323/"/>
     <id>https://jijunhao.github.io/2023/03/23/article20230323/</id>
     <published>2023-03-23T11:38:56.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
@@ -512,7 +506,7 @@
         
     <summary type="html">&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;参考文献&lt;/strong&gt;&lt;br&gt;
-&lt;a href=&quot;https://docs.github.com/&quot;&gt;Github docs&lt;/a&gt;&lt;/p&gt;
+&lt;a href=&quot;https://docs.github.com/&quot;&gt;GitHub docs&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id=&quot;git操作指南&quot;&gt;&lt;a</summary>
         
@@ -532,14 +526,15 @@
     <link href="https://jijunhao.github.io/2023/03/18/article20230318/"/>
     <id>https://jijunhao.github.io/2023/03/18/article20230318/</id>
     <published>2023-03-18T12:03:17.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
+    <updated>2026-12-31T07:07:45.000Z</updated>
     
     
       
       
         
         
-    <summary type="html">&lt;h2 id=&quot;为什么选择-gitlab&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#为什么选择-gitlab&quot;&gt;&lt;/a&gt; 为什么选择</summary>
+    <summary type="html">&lt;h2 id=&quot;为什么选择-gitlab&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#为什么选择-gitlab&quot;&gt;&lt;/a&gt; 为什么选择 GitLab&lt;/h2&gt;
+&lt;p&gt;我当时想换台电脑也能写博客，提交 Markdown</summary>
         
       
     

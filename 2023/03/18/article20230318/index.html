@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="Hexo博客搭建进阶版, Ubuntu,ML,DL,Math,CV等">
-    <meta name="description" content="使用 Hexo 博客框架搭建并部署到 Gitlab">
+    <meta name="description" content="将 Hexo 源码交给 GitLab CI 构建，通过 GitLab Pages 发布静态博客">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -50,9 +50,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -396,14 +396,14 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-09">2023-04-09</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    492
+                    532
                 </div>
                 
 
@@ -442,49 +442,17 @@
             
             <div id="articleContent">
                 
-                <h2 id="为什么选择-gitlab"><a class="markdownIt-Anchor" href="#为什么选择-gitlab"></a> 为什么选择 Gitlab</h2>
-<ol>
-<li>
-<p>GitHub部署存在的问题</p>
-<ul>
-<li>
-<p>不能被百度爬虫爬取，很难被百度收录</p>
-</li>
-<li>
-<p>须本地生成静态网页后部署，并且很难异地或异机编辑</p>
-</li>
-</ul>
-</li>
-<li>
-<p>GitLab的优点</p>
-<ul>
-<li>
-<p>可被百度爬取内容，没有DNS污染</p>
-</li>
-<li>
-<p>在GitLab服务器自动化部署，可以在线编辑md文档后直接部署</p>
-</li>
-<li>
-<p>隐私保护程度高，仓库为私有仓库，但页面可以发布出去</p>
-</li>
-<li>
-<p>有中文支持，<strong>Settings-&gt;Preferences-&gt;Localization-&gt;Language</strong> 选择语言中文</p>
-</li>
-</ul>
-</li>
-</ol>
-<h2 id="移植博客并部署到-gitlab上"><a class="markdownIt-Anchor" href="#移植博客并部署到-gitlab上"></a> 移植博客并部署到 Gitlab上</h2>
-<h3 id="31-在-gitlab-上创建仓库"><a class="markdownIt-Anchor" href="#31-在-gitlab-上创建仓库"></a> 3.1 在 Gitlab 上创建仓库</h3>
-<p>在 Gitlab 上创建一个新的仓库。您可以在 Gitlab 上创建一个新的仓库，仓库名称应该为 <code>&lt;username&gt;.gitlab.io</code>。其中，<code>&lt;username&gt;</code>是您的 Gitlab 用户名。一般来说仓库设定为私有就行。</p>
-<blockquote>
-<p>注意配置 git 和 ssh 免密登录</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/jijunhao/git-skills/blob/main/02%E9%85%8D%E7%BD%AEGit.md">配置git</a>    <a target="_blank" rel="noopener" href="https://github.com/jijunhao/git-skills/blob/main/%E9%99%84%E5%BD%95B-SSH%E5%AF%86%E5%8C%99.md">配置ssh密钥</a></p>
-</blockquote>
-<h3 id="32-下载-gitlab-仓库"><a class="markdownIt-Anchor" href="#32-下载-gitlab-仓库"></a> 3.2 下载 Gitlab 仓库</h3>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> clone <span class="token operator">&lt;</span>git-repository-url<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<h3 id="33-将已有的博客复制到本地仓库"><a class="markdownIt-Anchor" href="#33-将已有的博客复制到本地仓库"></a> 3.3 将已有的博客复制到本地仓库</h3>
-<p>只需要复制<code>scaffolds</code>、<code>source</code>、<code>themes</code>和一些配置文件到gitlab的本地仓库</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"> $ tree <span class="token parameter variable">-L</span> <span class="token number">2</span>
+                <h2 id="为什么选择-gitlab"><a class="markdownIt-Anchor" href="#为什么选择-gitlab"></a> 为什么选择 GitLab</h2>
+<p>我当时想换台电脑也能写博客，提交 Markdown 后让服务器生成网页。GitLab CI 和 GitHub Actions 都能做到。这里记录 GitLab Pages 的做法。</p>
+<p>源码库可以设为私有，发布页面的可见范围要另外设置。换一个托管平台也不能保证搜索引擎收录或各地的访问速度。</p>
+<h2 id="把博客迁到-gitlab-pages"><a class="markdownIt-Anchor" href="#把博客迁到-gitlab-pages"></a> 把博客迁到 GitLab Pages</h2>
+<h3 id="1-在-gitlab-上创建仓库"><a class="markdownIt-Anchor" href="#1-在-gitlab-上创建仓库"></a> 1. 在 GitLab 上创建仓库</h3>
+<p>个人主页用 <code>&lt;username&gt;.gitlab.io</code> 作为项目路径，<code>&lt;username&gt;</code> 换成自己的命名空间。普通项目也可以用 Pages。拿到实际发布地址后，检查 Hexo 的 <code>url</code> 和 <code>root</code>，尤其留意网址里有没有项目子目录。</p>
+<h3 id="2-下载-gitlab-仓库"><a class="markdownIt-Anchor" href="#2-下载-gitlab-仓库"></a> 2. 下载 GitLab 仓库</h3>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> clone git@gitlab.com:yourname/yourname.gitlab.io.git<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<h3 id="3-将已有博客复制到仓库"><a class="markdownIt-Anchor" href="#3-将已有博客复制到仓库"></a> 3. 将已有博客复制到仓库</h3>
+<p>把下面这些源码和配置文件带上。若有自定义的 <code>scripts/</code>、主题配置、<code>.gitignore</code> 等，也要一起复制。检查主题目录是否在版本控制中，别把私钥、令牌、<code>node_modules/</code> 和 <code>public/</code> 提交进去。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 目录示意</span>
 <span class="token builtin class-name">.</span>
 ├── scaffolds
 │   ├── draft.md
@@ -492,44 +460,35 @@
 │   └── post.md
 ├── <span class="token builtin class-name">source</span>
 │   ├── _posts
-│   ├── _drafts
+│   └── _drafts
 ├── themes
 ├── _config.yml
 ├── package.json
 └── package-lock.json<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<blockquote>
-<p>注意需要卸载 hexo-deployer-git 及其相关配置文件，或者直接修改package.json</p>
-</blockquote>
-<h3 id="34-创建一个自动化部署文件"><a class="markdownIt-Anchor" href="#34-创建一个自动化部署文件"></a> 3.4  创建一个自动化部署文件</h3>
-<p>创建一个<code>.gitlab-ci.yml</code> 的文件，可以直接创建，也可以在网页端创建。</p>
-<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token key atrule">image</span><span class="token punctuation">:</span> node<span class="token punctuation">:</span>18.9.1
+<p>这里由 GitLab Pages 接管发布，不再执行 <code>hexo deploy</code>。以前装过 <code>hexo-deployer-git</code> 也不影响生成网页。</p>
+<h3 id="4-创建自动部署文件"><a class="markdownIt-Anchor" href="#4-创建自动部署文件"></a> 4. 创建自动部署文件</h3>
+<p>在仓库根目录创建 <code>.gitlab-ci.yml</code>。以下示例适用于当前的 <code>GitLab.com</code>，假定仓库有与 <code>package.json</code> 一致的 <code>package-lock.json</code>，并已将 Hexo 列为项目依赖。</p>
+<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token key atrule">image</span><span class="token punctuation">:</span> node<span class="token punctuation">:</span><span class="token number">24</span>
 
-<span class="token key atrule">pages</span><span class="token punctuation">:</span>
-  <span class="token key atrule">cache</span><span class="token punctuation">:</span>
-    <span class="token key atrule">paths</span><span class="token punctuation">:</span>
-    <span class="token punctuation">-</span> node_modules/
-
+<span class="token key atrule">deploy-pages</span><span class="token punctuation">:</span>
   <span class="token key atrule">script</span><span class="token punctuation">:</span>
-  <span class="token punctuation">-</span> npm install hexo<span class="token punctuation">-</span>cli <span class="token punctuation">-</span>g
-  <span class="token punctuation">-</span> npm install
-  <span class="token punctuation">-</span> hexo clean
-  <span class="token punctuation">-</span> hexo generate
-  <span class="token punctuation">-</span> hexo deploy
-  <span class="token key atrule">artifacts</span><span class="token punctuation">:</span>
-    <span class="token key atrule">paths</span><span class="token punctuation">:</span>
-    <span class="token punctuation">-</span> public
-  <span class="token key atrule">only</span><span class="token punctuation">:</span>
-  <span class="token punctuation">-</span> main<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<h3 id="35-部署到-gitlab"><a class="markdownIt-Anchor" href="#35-部署到-gitlab"></a> 3.5 部署到 Gitlab</h3>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+    <span class="token punctuation">-</span> npm ci
+    <span class="token punctuation">-</span> npx <span class="token punctuation">-</span><span class="token punctuation">-</span>no<span class="token punctuation">-</span>install hexo generate
+    <span class="token punctuation">-</span> test <span class="token punctuation">-</span>s public/index.html
+  <span class="token key atrule">pages</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+  <span class="token key atrule">rules</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> <span class="token key atrule">if</span><span class="token punctuation">:</span> <span class="token string">'$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="5-推送到-gitlab"><a class="markdownIt-Anchor" href="#5-推送到-gitlab"></a> 5. 推送到 GitLab</h3>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> status
+<span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+<span class="token function">git</span> <span class="token function">diff</span> <span class="token parameter variable">--cached</span> <span class="token parameter variable">--stat</span>
 <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"update blog"</span>
-<span class="token function">git</span> push<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<span class="token function">git</span> push<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <blockquote>
-<p>以后每次异地修改只要 git pull，然后运行上面三条命令即可</p>
+<p>推送到默认分支后，在流水线里看 <code>deploy-pages</code> 的日志。<code>pages: true</code> 会发布 <code>public/</code> 目录，详见 <a target="_blank" rel="noopener" href="https://docs.gitlab.com/ci/yaml/#pages">GitLab CI 的 Pages 配置</a>。</p>
 </blockquote>
-<h3 id="36-修改-pages-权限"><a class="markdownIt-Anchor" href="#36-修改-pages-权限"></a> 3.6 修改 Pages 权限</h3>
-<p>进入设置，把Pages权限设置为<code>everyone</code>。非常重要！！</p>
-<p>完成推送后在项目里点击 <code>CI/CD</code> 查看，显示成功部署即可由<code>https://username.gitlab.io/</code>访问你的博客</p>
+<h3 id="6-确认-pages-权限"><a class="markdownIt-Anchor" href="#6-确认-pages-权限"></a> 6. 确认 Pages 权限</h3>
+<p>进入 <strong>Deploy → Pages</strong> 查看实际访问地址。想让未登录的读者也能访问，在项目的 Pages 访问控制中选择允许所有人访问，再用无痕窗口测试。若选项不可用，检查所在群组或实例的<a target="_blank" rel="noopener" href="https://docs.gitlab.com/user/project/pages/pages_access_control/">访问限制</a>。</p>
 
                 
             </div>
@@ -640,7 +599,7 @@
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            这是一个Git操作指南，包含常用命令和概念
+                            从配置 Git、建立分支到撤销提交，记下常用命令和容易混淆的操作
                         
                     </div>
                     <div class="publish-info">
@@ -903,7 +862,7 @@
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

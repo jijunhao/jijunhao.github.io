@@ -50,9 +50,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -400,21 +400,21 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-09">2023-04-09</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    842
+                    609
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    3 分
+                    2 分
                 </div>
                 
 
@@ -447,108 +447,70 @@
             <div id="articleContent">
                 
                 <h2 id="pip-简介"><a class="markdownIt-Anchor" href="#pip-简介"></a> pip 简介</h2>
-<p>pip是Python官方的包管理器，可以方便地安装、升级和卸载Python包。</p>
+<p>pip 用来安装和管理 Python 包。下面的命令都在已激活的虚拟环境里执行，以 <code>requests</code> 为例。先看 <code>python -m pip --version</code> 输出的路径，确认用的是当前项目的 Python。</p>
 <h2 id="pip-常用命令"><a class="markdownIt-Anchor" href="#pip-常用命令"></a> pip 常用命令</h2>
 <ol>
 <li>显示版本和路径</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token parameter variable">--version</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token parameter variable">--version</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="2">
 <li>获取帮助</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token parameter variable">--help</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token parameter variable">--help</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="3">
 <li>升级pip和升级包</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token function">install</span> <span class="token parameter variable">--upgrade</span> pip   <span class="token comment"># Linux/macOS </span>
-pip <span class="token function">install</span> <span class="token parameter variable">-U</span> pip          <span class="token comment"># windows</span>
-
-pip <span class="token function">install</span> <span class="token parameter variable">--upgrade</span> <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span>  <span class="token comment"># 其中&lt;package&gt;是要升级的包名</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> <span class="token parameter variable">--upgrade</span> pip
+python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> <span class="token parameter variable">-U</span> requests<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <ol start="4">
 <li>列出所有pip包</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="5">
 <li>安装包</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token function">install</span> <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span>     <span class="token comment"># 其中&lt;package&gt;是要安装的包名</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> requests<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="6">
 <li>卸载包</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip uninstall <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span>    <span class="token comment"># 其中&lt;package&gt;是要卸载的包名</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip uninstall requests<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="7">
 <li>搜索包</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip search <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span>      <span class="token comment"># 其中&lt;package&gt;是要搜索的包名</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>PyPI 已经<a target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/cli/pip_search/">停止支持 pip search</a>。现在直接在 <a target="_blank" rel="noopener" href="https://pypi.org/search/">PyPI</a> 搜索包名。确认项目名后，再看它有哪些可安装的版本。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip index versions requests<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="8">
 <li>导出已安装的包列表</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip freeze <span class="token operator">&gt;</span> requirements.txt   <span class="token comment"># 将环境中已安装的包保存到requirements.txt文件中</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip freeze <span class="token operator">&gt;</span> requirements.txt<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <blockquote>
-<p>安装 pip install -r requirements.txt</p>
+<p>在另一个环境中运行 <code>python -m pip install -r requirements.txt</code> 安装清单中的包。<code>freeze</code> 记录的是当前环境中的版本，跨平台时仍要核对兼容性。</p>
 </blockquote>
 <h2 id="pip-换源"><a class="markdownIt-Anchor" href="#pip-换源"></a> pip 换源</h2>
-<blockquote>
-<p>pip 的源配置文件在不同操作系统下的位置可能会有所不同。</p>
-<ul>
-<li>Windows 系统下，pip 的配置文件默认存储在 <code>C:\Users\用户名\AppData\Roaming\pip\pip.ini</code> 目录下，其中用户名是你的 Windows 用户名。如果该文件不存在，则需要手动创建一个。</li>
-<li>Linux 系统下，pip 的配置文件默认存储在 <code>~/.config/pip/pip.conf</code> 文件中。如果该文件不存在，则需要手动创建一个。</li>
-<li>macOS 系统下，pip 的配置文件默认存储在 <code>~/Library/Application Support/pip/pip.conf</code> 文件中。如果该文件不存在，则需要手动创建一个。</li>
-</ul>
-</blockquote>
+<p>先执行 <code>python -m pip config debug</code>，看当前解释器读取哪些配置文件。如果要把输出发给别人，先检查并隐藏私有源凭据。</p>
 <ol>
-<li>全局源(清华源)</li>
+<li>为当前用户设置默认源</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip config <span class="token builtin class-name">set</span> global.index-url https://pypi.tuna.tsinghua.edu.cn/simple<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip config <span class="token parameter variable">--user</span> <span class="token builtin class-name">set</span> global.index-url https://pypi.tuna.tsinghua.edu.cn/simple<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="2">
 <li>临时源</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token function">install</span> <span class="token parameter variable">-i</span> https://pypi.tuna.tsinghua.edu.cn/simple <span class="token operator">&lt;</span>package-name<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> <span class="token parameter variable">-i</span> https://pypi.tuna.tsinghua.edu.cn/simple requests<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="3">
-<li>其他源</li>
+<li>取消刚才设置的源</li>
 </ol>
-<p>中科大: <a target="_blank" rel="noopener" href="https://pypi.mirrors.ustc.edu.cn/simple">https://pypi.mirrors.ustc.edu.cn/simple</a></p>
-<p>阿里源：<a target="_blank" rel="noopener" href="https://mirrors.aliyun.com/pypi/simple/">https://mirrors.aliyun.com/pypi/simple/</a></p>
-<p>豆瓣源 ：<a target="_blank" rel="noopener" href="http://pypi.douban.com/simple/">http://pypi.douban.com/simple/</a></p>
-<p>腾讯源：<a target="_blank" rel="noopener" href="http://mirrors.cloud.tencent.com/pypi/simple">http://mirrors.cloud.tencent.com/pypi/simple</a></p>
-<blockquote>
-<p><strong>注意https和http，http的需要信任(因为未加密)</strong>，可以通过下面两个方法解决</p>
-</blockquote>
-<ul>
-<li>安装时加入 <code>--trusted-host</code> 临时参数</li>
-</ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token function">install</span> <span class="token parameter variable">-i</span> https://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com【package-name】<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<ul>
-<li>在 <code>pip.conf</code> 中加入 <code>trusted-host</code> 选项，该方法是一劳永逸</li>
-</ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>global<span class="token punctuation">]</span>
-index-url <span class="token operator">=</span> http://mirrors.aliyun.com/pypi/simple/
-<span class="token punctuation">[</span>install<span class="token punctuation">]</span>
-trusted-host<span class="token operator">=</span>mirrors.aliyun.com<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip config <span class="token parameter variable">--user</span> <span class="token builtin class-name">unset</span> global.index-url<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>如果设置前已有自己的地址，记下来，恢复时用 <code>set</code> 写回原值。选镜像优先用 HTTPS。遇到证书错误先检查系统时间和证书链，不要把跳过校验写成长期配置。</p>
 <h2 id="pip-缓存位置"><a class="markdownIt-Anchor" href="#pip-缓存位置"></a> pip 缓存位置</h2>
-<blockquote>
-<p>每次pip都会下载一些包，不会自动删除，手动删除即可</p>
-</blockquote>
-<p>pip 的缓存位置在不同的操作系统下会有所不同：</p>
-<ul>
-<li>Windows: 缓存位置为 <code>%APPDATA%\pip\cache</code>。其中，<code>%APPDATA%</code> 为当前用户的应用程序数据目录，通常位于 <code>C:\Users\{用户名}\AppData\Roaming</code>。</li>
-<li>macOS/Linux: 缓存位置为 <code>~/.cache/pip</code>。</li>
-</ul>
-<p>可以通过以下命令查看 pip 的配置信息，包括缓存位置：</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip config list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<p>如果需要修改缓存位置，可以在 pip 的配置文件中进行设置。Windows 上的配置文件为 <code>%APPDATA%\pip\pip.ini</code> 或 <code>%APPDATA%\pip\pip.conf</code>，macOS/Linux 上的配置文件为 <code>~/.config/pip/pip.conf</code>。在配置文件中添加以下内容即可修改缓存位置：</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>global<span class="token punctuation">]</span>
-cache-dir <span class="token operator">=</span> /path/to/cache/dir<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
-<p>其中 <code>/path/to/cache/dir</code> 替换为你希望设置的缓存路径。修改完成后，重启终端或者重新加载 pip 配置即可生效。</p>
+<p>查缓存目录不用猜系统路径，直接问正在用的 pip。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip cache <span class="token function">dir</span>
+python <span class="token parameter variable">-m</span> pip cache info<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>需要清空时可以执行 <code>python -m pip cache purge</code>。清缓存不会卸载环境中的包，下次安装可能需要重新下载。详见 <a target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/topics/caching/">pip 缓存文档</a>。</p>
 <h2 id="安装时间超时问题"><a class="markdownIt-Anchor" href="#安装时间超时问题"></a> 安装时间超时问题</h2>
-<p>pip的超时时间默认为15秒，如果下载速度过慢，可以使用以下命令设置超时时间为60秒：</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">pip <span class="token function">install</span> --default-timeout<span class="token operator">=</span><span class="token number">60</span> <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<ol>
-<li>添加参数<code>--default-timeout=1000</code></li>
-<li>在配置里面<code>[global]</code>下添加<code>timeout=1000</code></li>
-</ol>
-<h2 id="虚拟环境多python版本问题"><a class="markdownIt-Anchor" href="#虚拟环境多python版本问题"></a> 虚拟环境多python版本问题</h2>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>下载较慢时可以把本次连接的超时时间设为 60 秒。这个参数不限制整个安装过程的总时长。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">python <span class="token parameter variable">-m</span> pip <span class="token function">install</span> <span class="token parameter variable">--timeout</span> <span class="token number">60</span> requests<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<h2 id="多个-python-版本怎么区分"><a class="markdownIt-Anchor" href="#多个-python-版本怎么区分"></a> 多个 Python 版本怎么区分</h2>
+<p>执行 <code>python -c "import sys; print(sys.executable)"</code> 查看解释器。需要指定版本时，用目标解释器启动 pip。例如，Windows 上可以用 <code>py -3.11 -m pip --version</code>，Linux 和 macOS 上可以用 <code>python3.11 -m pip --version</code>，前提是相应版本已经安装。</p>
 
                 
             </div>
@@ -930,7 +892,7 @@ cache-dir <span class="token operator">=</span> /path/to/cache/dir<span aria-hid
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             

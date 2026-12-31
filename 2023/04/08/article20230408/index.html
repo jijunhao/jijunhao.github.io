@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="keywords" content="归一化方法, Ubuntu,ML,DL,Math,CV等">
-    <meta name="description" content="归一化方法">
+    <meta name="description" content="从张量形状看 BatchNorm、LayerNorm、InstanceNorm 和 GroupNorm 各自沿哪些轴计算统计量">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -50,9 +50,9 @@
     
     <link rel="stylesheet" href="/katex/katex.min.css">
     
-<meta name="generator" content="Hexo 6.3.0">
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -398,21 +398,21 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
-                    <time datetime="2023-04-29">2023-04-29</time>
+                    <time datetime="2026-12-31">2026-12-31</time>
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    1.3k
+                    1.2k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    5 分
+                    4 分
                 </div>
                 
 
@@ -440,38 +440,60 @@
             <div id="articleContent">
                 
                 <h2 id="常用归一化方法"><a class="markdownIt-Anchor" href="#常用归一化方法"></a> 常用归一化方法</h2>
+<p>我习惯先写出输入形状，再看哪些下标固定、哪些下标一起求均值和方差。以图像张量 <code>(N, C, H, W)</code> 为例，N 是批大小，C 是通道数，H 和 W 是高和宽。</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>固定哪些下标</th>
+<th>统计范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BatchNorm2d（训练时）</td>
+<td>通道</td>
+<td>N、H、W</td>
+</tr>
+<tr>
+<td>LayerNorm((C, H, W))</td>
+<td>样本</td>
+<td>C、H、W</td>
+</tr>
+<tr>
+<td>InstanceNorm2d</td>
+<td>样本、通道</td>
+<td>H、W</td>
+</tr>
+<tr>
+<td>GroupNorm</td>
+<td>样本、通道组</td>
+<td>组内通道、H、W</td>
+</tr>
+</tbody>
+</table>
 <h3 id="1-batchnorm"><a class="markdownIt-Anchor" href="#1-batchnorm"></a> 1. BatchNorm</h3>
 <blockquote>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1502.03167">https://arxiv.org/abs/1502.03167</a></p>
 </blockquote>
-<p><code>BatchNorm</code>是一种归一化方法，用于对神经网络中的特征进行标准化处理。可以加速深层神经网络的训练，防止梯度消失和爆炸问题，并提高模型的泛化能力。</p>
-<p>在深层神经网络中，由于各层之间的输出分布可能会变化，导致模型难以训练。而<code>BatchNorm</code>通过对每个batch的特征进行标准化处理，使得每个特征的均值接近0，方差接近1，从而使得各层之间的输出分布更加稳定，加速模型的训练。</p>
-<p><code>BatchNorm</code>的计算方式如下：</p>
-<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>m</mi><mi>e</mi><mi>a</mi><mi>n</mi></mrow><msqrt><mrow><mi>v</mi><mi>a</mi><mi>r</mi><mo>+</mo><mi>e</mi><mi>p</mi><mi>s</mi></mrow></msqrt></mfrac><mo>∗</mo><mi>g</mi><mi>a</mi><mi>m</mi><mi>m</mi><mi>a</mi><mo>+</mo><mi>b</mi><mi>e</mi><mi>t</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">y = \frac{x - mean}{\sqrt{var + eps}} * gamma + beta
-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.206885em;vertical-align:-0.9465549999999999em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603300000000002em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7794450000000002em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathdefault" style="margin-right:0.03588em;">v</span><span class="mord mathdefault">a</span><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord mathdefault">e</span><span class="mord mathdefault">p</span><span class="mord mathdefault">s</span></span></span><span style="top:-2.739445em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,
+<p>训练时，<code>BatchNorm2d</code> 为每个通道分别计算统计量。同一批中的其他样本会影响当前样本的输出。省略通道下标，带仿射变换的公式为</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>y</mi><mo>=</mo><mi>γ</mi><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mi>ε</mi></mrow></msqrt></mfrac><mo>+</mo><mi>β</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">y = \gamma \frac{x-\mu}{\sqrt{\sigma^2+\varepsilon}}+\beta.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.1903300000000003em;vertical-align:-0.93em;"></span><span class="mord mathdefault" style="margin-right:0.05556em;">γ</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603300000000002em;"><span style="top:-2.196611em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.913389em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord mathdefault">ε</span></span></span><span style="top:-2.873389em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,
 -10,-9.5,-14c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54c44.2,-33.3,65.8,
 -50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10s173,378,173,378c0.7,0,
 35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429c69,-144,104.5,-217.7,106.5,
 -221c5.3,-9.3,12,-14,20,-14H400000v40H845.2724s-225.272,467,-225.272,467
 s-235,486,-235,486c-2.7,4.7,-9,7,-19,7c-6,0,-10,-1,-12,-3s-194,-422,-194,-422
-s-65,47,-65,47z M834 80H400000v40H845z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.26055499999999987em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathdefault">x</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord mathdefault">m</span><span class="mord mathdefault">e</span><span class="mord mathdefault">a</span><span class="mord mathdefault">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9465549999999999em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.7777700000000001em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.03588em;">g</span><span class="mord mathdefault">a</span><span class="mord mathdefault">m</span><span class="mord mathdefault">m</span><span class="mord mathdefault">a</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathdefault">b</span><span class="mord mathdefault">e</span><span class="mord mathdefault">t</span><span class="mord mathdefault">a</span></span></span></span></span></p>
-<p>其中，<code>x</code>表示输入的特征，<code>mean</code>和<code>var</code>表示每个batch的特征的均值和方差，<code>gamma</code>和<code>beta</code>是可学习的参数，<code>eps</code>是一个小的常数，用于防止分母为0。</p>
-<p><strong>优点：</strong></p>
-<ul>
-<li><strong>加速模型训练</strong></li>
-<li><strong>提高模型泛化能力</strong></li>
-<li><strong>不同样本之间不会相互影响</strong></li>
-</ul>
-<p><strong>缺点：</strong></p>
-<ul>
-<li><strong>对batch size的依赖</strong></li>
-<li><strong>对网络架构的限制</strong></li>
-<li><strong>可能引入额外的计算</strong></li>
-</ul>
-<p><code>LazyBatchNorm</code>是一种类似于<code>BatchNorm</code>的归一化方法，但是它可以在训练和推理时都使用相同的统计信息，从而加速模型的推理过程。与<code>BatchNorm</code>不同，<code>LazyBatchNorm</code>不会在每个batch中计算均值和方差，而是只在第一个batch中计算并存储下来，然后在后续的训练和推理中共享这些统计信息。这样可以避免在每个batch中计算均值和方差的开销，从而加速模型的推理过程。</p>
- <pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>BatchNorm1d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-nn<span class="token punctuation">.</span>BatchNorm2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-nn<span class="token punctuation">.</span>BatchNorm3d<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+s-65,47,-65,47z M834 80H400000v40H845z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.12661100000000003em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathdefault">x</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord mathdefault">μ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="mord">.</span></span></span></span></span></p>
+<p>其中 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathdefault">μ</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 是当前通道的均值和方差，<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">ε</span></span></span></span> 防止分母为零。标准化之后还会乘以 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.05556em;">γ</span></span></span></span>、加上 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.05278em;">β</span></span></span></span>，所以最终输出不一定是零均值、单位方差。</p>
+<p>默认情况下，训练阶段还会更新运行均值和方差，<code>eval()</code> 时用它们。每个通道参与统计的元素很少时，批统计量容易波动。</p>
+<p><code>LazyBatchNorm2d</code> 的“懒”指的是第一次前向传播时从输入推断通道数。后面的训练批次照样会计算统计量。它是单独的类，<code>BatchNorm2d</code> 没有 <code>lazy=True</code> 这个参数。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> torch <span class="token keyword">import</span> nn
+
+nn<span class="token punctuation">.</span>BatchNorm1d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>BatchNorm2d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>BatchNorm3d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>LazyBatchNorm2d<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>主要参数如下：</p>
 <ul>
 <li><code>num_features</code>：一个整数，表示输入张量的通道数。</li>
@@ -479,28 +501,20 @@ nn<span class="token punctuation">.</span>BatchNorm3d<span class="token punctuat
 <li><code>momentum</code>：用于计算滑动平均值的动量，默认为0.1。</li>
 <li><code>affine</code>：是否对归一化后的特征进行仿射变换，默认为True。如果设置为False，则不会学习<code>gamma</code>和<code>beta</code>两个参数。</li>
 <li><code>track_running_stats</code>：是否跟踪输入张量的统计信息，默认为True。如果设置为False，则不会计算滑动平均值和方差，而是使用当前batch的均值和方差进行归一化处理。</li>
-<li><code>lazy</code>：是否使用<code>LazyBatchNorm</code>，默认为False。如果设置为True，则使用<code>LazyBatchNorm</code>进行归一化处理。</li>
+<li>参考 <a target="_blank" rel="noopener" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.LazyBatchNorm2d.html">PyTorch 的 LazyBatchNorm2d 说明</a>。</li>
 </ul>
 <h3 id="2-layernorm"><a class="markdownIt-Anchor" href="#2-layernorm"></a> 2. LayerNorm</h3>
 <blockquote>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1607.06450">https://arxiv.org/abs/1607.06450</a></p>
 </blockquote>
-<p>LayerNorm，即Layer Normalization，是一种用于对神经网络中每一层的输出进行标准化处理的方法。与BatchNorm（批标准化）不同，LayerNorm是在每个样本上对每个特征进行标准化，而不是在每个批次上对每个特征进行标准化。</p>
-<p><strong>优点：</strong></p>
-<ul>
-<li><strong>适用范围广</strong></li>
-<li><strong>不受batch size影响</strong></li>
-<li><strong>不同样本之间不会相互影响</strong></li>
-</ul>
-<p><strong>缺点：</strong></p>
-<ul>
-<li><strong>需要更多的计算</strong></li>
-<li><strong>可能引入过度平滑</strong></li>
-</ul>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>LayerNorm<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>LayerNorm</code> 从输入的最后几个维度计算统计量，具体由 <code>normalized_shape</code> 决定。例如，序列形状为 <code>(N, T, D)</code> 时，<code>nn.LayerNorm(D)</code> 针对每个样本的每个位置，沿 D 维做归一化。训练和推理都用当前输入的统计量。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> torch <span class="token keyword">import</span> nn
+
+nn<span class="token punctuation">.</span>LayerNorm<span class="token punctuation">(</span><span class="token number">128</span><span class="token punctuation">)</span>         <span class="token comment"># 输入 (N, T, 128)</span>
+nn<span class="token punctuation">.</span>LayerNorm<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 输入 (N, 32, 8, 8)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 <p>主要参数如下：</p>
 <ul>
-<li><code>normalized_shape</code>: 一个整数或一个元组，表示标准化处理时特征张量的shape，例如对于形状为<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">(</mo><mi>N</mi><mo separator="true">,</mo><mi>C</mi><mo separator="true">,</mo><mi>H</mi><mo separator="true">,</mo><mi>W</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(N, C, H, W)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathdefault" style="margin-right:0.10903em;">N</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.07153em;">C</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.08125em;">H</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.13889em;">W</span><span class="mclose">)</span></span></span></span>的输入张量，可以将normalized_shape设置为(1, C, 1, 1)表示对第二个维度进行标准化处理。</li>
+<li><code>normalized_shape</code> 要与输入末尾的维度匹配。对 NCHW 输入只沿通道归一化时，先把 C 移到最后，用 <code>nn.LayerNorm(C)</code>，再把轴移回去。</li>
 <li><code>eps</code>: 一个小的常数，用于防止分母为0，通常取<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
 <li><code>elementwise_affine</code>: 一个布尔值，表示是否学习可学习的缩放因子和偏移量，如果为False，则不学习。</li>
 </ul>
@@ -508,51 +522,30 @@ nn<span class="token punctuation">.</span>BatchNorm3d<span class="token punctuat
 <blockquote>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1607.08022">https://arxiv.org/abs/1607.08022</a></p>
 </blockquote>
-<p>InstanceNorm，即Instance Normalization，是一种用于对神经网络中每个样本的每个通道进行标准化处理的方法。与BatchNorm（批标准化）不同，InstanceNorm是在每个样本上对每个通道进行标准化，而不是在每个批次上对每个通道进行标准化。</p>
-<p><strong>优点：</strong></p>
-<ul>
-<li><strong>不同样本之间不会相互影响</strong></li>
-<li><strong>对batch size的依赖性较小</strong></li>
-<li><strong>适用于图像风格转换等任务</strong></li>
-</ul>
-<p><strong>缺点：</strong></p>
-<ul>
-<li><strong>对小批量数据的处理不稳定</strong></li>
-<li><strong>不适用于循环神经网络</strong></li>
-<li><strong>可能引入额外的计算</strong></li>
-</ul>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>InstanceNorm1d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-nn<span class="token punctuation">.</span>InstanceNorm2d<span class="token punctuation">(</span><span class="token punctuation">)</span>
-nn<span class="token punctuation">.</span>InstanceNorm3d<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<p><code>InstanceNorm2d</code> 对每张图的每个通道单独计算空间均值和方差，常见于风格迁移。它不依赖同批的其他样本。默认使用输入统计量时，每个通道至少要有两个空间位置，特征图缩到 <code>1 × 1</code> 时要特别留意。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> torch <span class="token keyword">import</span> nn
+
+nn<span class="token punctuation">.</span>InstanceNorm1d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>InstanceNorm2d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span>
+nn<span class="token punctuation">.</span>InstanceNorm3d<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>主要参数如下：</p>
 <ul>
 <li><code>num_features</code>: 一个整数，表示输入张量的通道数。</li>
 <li><code>eps</code>: 一个小的常数，用于防止分母为0，通常取<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
-<li><code>momentum</code>: 一个小的常数，用于计算均值和方差的滑动平均值，通常取0。当momentum不为0时，InstanceNorm可以看作是一种带有记忆能力的BatchNorm。</li>
+<li><code>track_running_stats</code> 默认为 <code>False</code>，训练和推理都用各样本自己的统计量。开启跟踪后，<code>momentum</code> 控制运行统计量的更新，默认是 0.1。<code>affine</code> 默认也为 <code>False</code>。</li>
 </ul>
 <h3 id="4-groupnorm"><a class="markdownIt-Anchor" href="#4-groupnorm"></a> 4. GroupNorm</h3>
 <blockquote>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1803.08494">https://arxiv.org/abs/1803.08494</a></p>
 </blockquote>
-<p>GroupNorm是一种将特征图分成多个组，对每个组内的特征进行标准化的归一化方法。</p>
-<p><strong>优点：</strong></p>
-<ul>
-<li><strong>对小批量数据的处理稳定</strong></li>
-<li><strong>适用于小batch size</strong></li>
-<li><strong>对batch size的依赖性较小</strong></li>
-<li><strong>可以处理循环神经网络</strong></li>
-</ul>
-<p><strong>缺点：</strong></p>
-<ul>
-<li><strong>计算量大</strong></li>
-<li><strong>不适用于图像风格转换等任务</strong></li>
-<li><strong>需要手动设置组数</strong></li>
-</ul>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">nn<span class="token punctuation">.</span>GroupNorm<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>GroupNorm</code> 在每个样本内按通道分组，在每组内一起计算均值和方差。比如 32 个通道分 8 组，每组 4 个通道，统计范围是这 4 个通道的全部空间位置。</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> torch <span class="token keyword">import</span> nn
+
+nn<span class="token punctuation">.</span>GroupNorm<span class="token punctuation">(</span>num_groups<span class="token operator">=</span><span class="token number">8</span><span class="token punctuation">,</span> num_channels<span class="token operator">=</span><span class="token number">32</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <p>主要参数如下：</p>
 <ul>
-<li><code>num_features</code>: 一个整数，表示输入张量的通道数。</li>
-<li><code>num_groups</code>: 一个整数，表示将通道分成的组数。通常取值为32或64。</li>
+<li><code>num_channels</code> 是输入通道数，必须能被 <code>num_groups</code> 整除。</li>
+<li>分成 1 组时，统计范围和 <code>LayerNorm((C, H, W))</code> 相同，但默认仿射参数的形状不同。每个通道单独一组时，统计范围和 <code>InstanceNorm2d</code> 相同。</li>
 <li><code>eps</code>: 一个小的常数，用于防止分母为0，通常取<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
 </ul>
 <h3 id="5-其他归一化方法"><a class="markdownIt-Anchor" href="#5-其他归一化方法"></a> 5. 其他归一化方法</h3>
@@ -561,9 +554,14 @@ nn<span class="token punctuation">.</span>InstanceNorm3d<span class="token punct
 </ul>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1602.07868">https://arxiv.org/abs/1602.07868</a></p>
 <ul>
-<li>Spectrum Normalization</li>
+<li>Spectral Norm Regularization（谱范数正则化）</li>
 </ul>
 <p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1705.10941">https://arxiv.org/abs/1705.10941</a></p>
+<ul>
+<li>Spectral Normalization（谱归一化）</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1802.05957">https://arxiv.org/abs/1802.05957</a></p>
+<p>前者把谱范数引入目标函数作为惩罚，后者用估计的最大奇异值对权重重新缩放。</p>
 
                 
             </div>
@@ -678,7 +676,7 @@ nn<span class="token punctuation">.</span>InstanceNorm3d<span class="token punct
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            PyTorch常用操作
+                            用 ImageFolder 和 DataLoader 读取图片，给 ResNet 换分类头，再训练、保存和加载权重
                         
                     </div>
                     <div class="publish-info">
@@ -731,7 +729,7 @@ nn<span class="token punctuation">.</span>InstanceNorm3d<span class="token punct
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            显卡驱动+cuda+cudnn+深度学习框架
+                            记录 NVIDIA 驱动、CUDA Toolkit、cuDNN 和深度学习框架的版本选择与验证方法
                         
                     </div>
                     <div class="publish-info">
@@ -868,7 +866,7 @@ nn<span class="token punctuation">.</span>InstanceNorm3d<span class="token punct
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">80.6k</span>
+                        class="white-color">62.4k</span>
             
             
             
