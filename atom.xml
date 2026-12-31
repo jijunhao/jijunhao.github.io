@@ -225,6 +225,59 @@
   </entry>
   
   <entry>
+    <title>人脸识别任务</title>
+    <link href="https://jijunhao.github.io/2023/04/30/article20230430/"/>
+    <id>https://jijunhao.github.io/2023/04/30/article20230430/</id>
+    <published>2023-04-30T02:07:56.000Z</published>
+    <updated>2023-05-11T00:47:22.047Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h2 id=&quot;face-recognition&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#face-recognition&quot;&gt;&lt;/a&gt; Face</summary>
+        
+      
+    
+    
+    
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    
+    
+    <category term="Face" scheme="https://jijunhao.github.io/tags/Face/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Diffusion公式推导和理解</title>
+    <link href="https://jijunhao.github.io/2023/04/28/article20230428/"/>
+    <id>https://jijunhao.github.io/2023/04/28/article20230428/</id>
+    <published>2023-04-28T02:07:56.000Z</published>
+    <updated>2024-04-14T18:28:31.109Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;blockquote&gt;
+&lt;p&gt;参考文献：&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/#nice&quot;&gt;什么是扩散模型?&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a</summary>
+        
+      
+    
+    
+    
+    <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
+    
+    
+    <category term="Diffusion" scheme="https://jijunhao.github.io/tags/Diffusion/"/>
+    
+  </entry>
+  
+  <entry>
     <title>AI Generated Content(AIGC)</title>
     <link href="https://jijunhao.github.io/2023/04/24/article20230424/"/>
     <id>https://jijunhao.github.io/2023/04/24/article20230424/</id>
@@ -497,56 +550,6 @@
     
     
     <category term="Git" scheme="https://jijunhao.github.io/tags/Git/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Hexo博客搭建进阶版</title>
-    <link href="https://jijunhao.github.io/2023/03/18/article20230318/"/>
-    <id>https://jijunhao.github.io/2023/03/18/article20230318/</id>
-    <published>2023-03-18T12:03:17.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;为什么选择-gitlab&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#为什么选择-gitlab&quot;&gt;&lt;/a&gt; 为什么选择</summary>
-        
-      
-    
-    
-    
-    <category term="博客" scheme="https://jijunhao.github.io/categories/%E5%8D%9A%E5%AE%A2/"/>
-    
-    
-    <category term="Hexo" scheme="https://jijunhao.github.io/tags/Hexo/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>搜索引擎高级指令</title>
-    <link href="https://jijunhao.github.io/2023/02/08/article20230208/"/>
-    <id>https://jijunhao.github.io/2023/02/08/article20230208/</id>
-    <published>2023-02-08T14:10:50.000Z</published>
-    <updated>2023-04-09T04:00:00.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;简介&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#简介&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="技术工具" scheme="https://jijunhao.github.io/categories/%E6%8A%80%E6%9C%AF%E5%B7%A5%E5%85%B7/"/>
-    
-    
-    <category term="搜索引擎" scheme="https://jijunhao.github.io/tags/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E/"/>
     
   </entry>
   
