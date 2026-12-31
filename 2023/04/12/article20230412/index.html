@@ -7,7 +7,7 @@
     <meta name="keywords" content="计算机视觉任务(一), Ubuntu,ML,DL,Math,CV等">
     <meta name="description" content="总结计算机视觉任务和常见的操作：图像分类、目标检测、语义分割">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=no">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=2">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
@@ -41,7 +41,7 @@
 
 
     <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
-    <link rel="stylesheet" href="/css/post.css">
+    <link rel="stylesheet" href="/css/post.css?v=2">
 
 
 
@@ -70,7 +70,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -140,12 +140,12 @@
   </li>
   
   <li>
-    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+    <a href="#searchModal" aria-label="站内搜索" class="modal-trigger waves-effect waves-light">
       <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
     </a>
   </li>
   <li>
-    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" aria-label="切换深色或浅色模式" title="深色/浅色模式" >
       <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
     </a>
   </li>
@@ -374,15 +374,15 @@
             <div class="post-info">
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2023-04-12
+                    <i class="far fa-calendar-minus fa-fw"></i><span class="hide-on-med-and-down">发布日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">发布</span>
+                    <time datetime="2023-04-12">2023-04-12</time>
                 </div>
                 
 
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2023-04-29
+                    <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
+                    <time datetime="2023-04-29">2023-04-29</time>
                 </div>
                 
 
@@ -420,7 +420,14 @@
         
 
         <div class="card-content article-card-content">
+            
+            <details class="mobile-toc hide-on-large-only" data-headings="h2, h3, h4" hidden>
+                <summary>文章目录</summary>
+                <div role="navigation" aria-label="文章目录"></div>
+            </details>
+            
             <div id="articleContent">
+                
                 <h2 id="1-图像分类image-classification"><a class="markdownIt-Anchor" href="#1-图像分类image-classification"></a> 1. 图像分类(Image classification)</h2>
 <p>图像分类是指将图像分为不同的类别或标签，通常使用机器学习和深度学习技术。给定一张输入图像，图像分类任务旨在判断该图像所属类别。这些算法利用计算机视觉技术和模式识别技术，从图像中提取有用的特征，然后将其与预定义的类别或标签匹配。这种技术的应用范围非常广泛，例如，它可以用于自动驾驶汽车中的道路标志识别，医学图像中的疾病检测，安全监控中的人脸识别，以及社交媒体中的图像过滤等。</p>
 <h3 id="11-相关概念"><a class="markdownIt-Anchor" href="#11-相关概念"></a> 1.1 相关概念</h3>
@@ -586,7 +593,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1512.03385.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1512.03385.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1512.03385.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -659,7 +666,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1504.08083.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1504.08083.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1504.08083.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -668,7 +675,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1506.01497.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1506.01497.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1506.01497.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -700,7 +707,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1506.02640.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1506.02640.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1506.02640.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -709,7 +716,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1804.02767.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1804.02767.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1804.02767.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -722,7 +729,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1512.02325.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1512.02325.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1512.02325.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -769,7 +776,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1505.04597.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1505.04597.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1505.04597.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -790,7 +797,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1703.06870.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1703.06870.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1703.06870.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -1291,11 +1298,12 @@
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal">
+<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
@@ -1330,7 +1338,7 @@
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
-    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="返回顶部">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
@@ -1343,7 +1351,7 @@
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js"></script>
+    <script defer src="/js/matery.js?v=2"></script>
 
     
     
@@ -1388,9 +1396,6 @@
 </script>
 
     
-    <script src="/libs/others/clicklove.js" async="async"></script>
-    
-    
     <script async src="/libs/others/busuanzi.pure.mini.js"></script>
     
 
@@ -1405,7 +1410,20 @@
     
 
     
-    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    <script>
+        // Keep decorative canvas animations and click effects off small screens.
+        if (matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)').matches) {
+            const effects = [
+                '/libs/others/clicklove.js',
+                '/libs/background/ribbon-dynamic.js',
+            ];
+            for (const src of effects) {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.append(script);
+            }
+        }
+    </script>
     
 
     

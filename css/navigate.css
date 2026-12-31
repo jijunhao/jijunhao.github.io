@@ -229,13 +229,11 @@ body.DarkMode #web-start .search-brand > img { filter: brightness(0) invert(.93)
 }
 
 .quick-apps a img { border-radius: 6px; }
-@media (max-width: 400px), (min-width: 993px) and (max-width: 1100px) {
+@media (min-width: 993px) and (max-width: 1100px) {
     #headNav .nav-menu a { padding: 0 11px; }
 }
 
 @media (max-width: 550px) {
-    #headNav .brand-logo .logo-span { font-size: 18px; }
-    #headNav .brand-logo .logo-img { height: 35px; }
     #web-start .search-brand { margin-bottom: 22px; }
     #web-start form { height: 50px; padding: 0 4px; }
     #web-start .engine-picker { width: 56px; gap: 3px; }
@@ -246,6 +244,26 @@ body.DarkMode #web-start .search-brand > img { filter: brightness(0) invert(.93)
 }
 
 @media (max-width: 365px) {
-    #headNav .brand-logo .logo-img { display: none; }
     .quick-apps [role="tabpanel"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 992px) {
+    #web-start { width: min(600px, 100% - 2 * var(--side) - 32px); padding-bottom: calc(24px + var(--bottom)); }
+    #web-start form button, #web-start .engine-picker { height: 44px; }
+    #web-start form button { width: 44px; }
+    .quick-apps summary { line-height: 44px; }
+}
+
+@media (max-width: 992px) and (max-height: 500px) {
+    #web-start { padding-top: 12px; }
+    #web-start .search-brand { height: 48px; margin-bottom: 14px; }
+    #web-start .search-brand > [data-brand="bing"] { font-size: 44px; }
+    #web-start form { height: 48px; }
+    .quick-apps, .quick-apps [role="tablist"], .quick-apps [role="tabpanel"] { margin-top: 6px; }
+    .quick-apps [role="tabpanel"] a { padding-block: 5px; gap: 4px; }
+    .quick-apps a span { width: 42px; height: 42px; }
+}
+
+@media (max-width: 992px) and (max-height: 390px) {
+    #web-start:has(.quick-apps[open]) .search-brand { display: none; }
 }

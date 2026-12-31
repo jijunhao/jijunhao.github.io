@@ -7,7 +7,7 @@
     <meta name="keywords" content="Attention 论文阅读, Ubuntu,ML,DL,Math,CV等">
     <meta name="description" content="Attention 论文阅读">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=no">
@@ -33,14 +33,14 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=2">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
 
 
 
-    <link rel="stylesheet" href="/css/post.css">
+    <link rel="stylesheet" href="/css/post.css?v=2">
 
 
 
@@ -68,7 +68,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -138,12 +138,12 @@
   </li>
   
   <li>
-    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+    <a href="#searchModal" aria-label="站内搜索" class="modal-trigger waves-effect waves-light">
       <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
     </a>
   </li>
   <li>
-    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" aria-label="切换深色或浅色模式" title="深色/浅色模式" >
       <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
     </a>
   </li>
@@ -362,15 +362,15 @@
             <div class="post-info">
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2023-04-22
+                    <i class="far fa-calendar-minus fa-fw"></i><span class="hide-on-med-and-down">发布日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">发布</span>
+                    <time datetime="2023-04-22">2023-04-22</time>
                 </div>
                 
 
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2023-04-29
+                    <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
+                    <time datetime="2023-04-29">2023-04-29</time>
                 </div>
                 
 
@@ -408,7 +408,9 @@
         
 
         <div class="card-content article-card-content">
+            
             <div id="articleContent">
+                
                 <p>Attention的目的是让模型知道关注的输入是哪些，自定义一个权重，然后组合输出。Attention的输入可以是任何东西，包括各种隐变量。</p>
 <p>此外在Attention里面有位置编码（Positional Encoding）的概念，常见的位置编码就是Simusoidal。</p>
 <p>Attention目前主要应用在大模型的Transformer、BERT等结构里面。self-Attention仅仅只是大模型中的一个模块。</p>
@@ -417,7 +419,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1706.03762.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1706.03762.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1706.03762.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -427,7 +429,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1805.08318.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1805.08318.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1805.08318.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -436,7 +438,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1902.10186.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1902.10186.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1902.10186.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -445,7 +447,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1904.09925.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1904.09925.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1904.09925.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -454,7 +456,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1906.05909.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1906.05909.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1906.05909.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -463,7 +465,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1908.04626.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1908.04626.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1908.04626.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -473,7 +475,7 @@
 
 
 	<div class="row">
-    <embed src="https://openreview.net/pdf?id=rkgNKkHtvB" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://openreview.net/pdf?id=rkgNKkHtvB" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://openreview.net/pdf?id=rkgNKkHtvB" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -483,7 +485,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1911.03584.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1911.03584.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1911.03584.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -493,7 +495,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2002.11296.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2002.11296.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2002.11296.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -503,7 +505,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2003.05997.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2003.05997.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2003.05997.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -512,7 +514,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2003.07853.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2003.07853.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2003.07853.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -521,7 +523,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2003.09229.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2003.09229.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2003.09229.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -531,7 +533,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2004.05150.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2004.05150.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2004.05150.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -540,7 +542,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2004.08955.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2004.08955.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2004.08955.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -549,7 +551,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2004.13621.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2004.13621.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2004.13621.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -558,7 +560,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2006.04768.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2006.04768.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2006.04768.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -568,7 +570,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2006.16236.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2006.16236.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2006.16236.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -578,7 +580,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2007.14062.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2007.14062.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2007.14062.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -587,7 +589,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2009.06732.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2009.06732.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2009.06732.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -597,7 +599,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2010.11929.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2010.11929.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2010.11929.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -606,7 +608,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2011.04006.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2011.04006.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2011.04006.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -615,7 +617,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2105.02358.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2105.02358.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2105.02358.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -624,7 +626,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2111.07624.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2111.07624.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2111.07624.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -996,11 +998,12 @@
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal">
+<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
@@ -1035,7 +1038,7 @@
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
-    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="返回顶部">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
@@ -1048,7 +1051,7 @@
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js"></script>
+    <script defer src="/js/matery.js?v=2"></script>
 
     
     
@@ -1093,9 +1096,6 @@
 </script>
 
     
-    <script src="/libs/others/clicklove.js" async="async"></script>
-    
-    
     <script async src="/libs/others/busuanzi.pure.mini.js"></script>
     
 
@@ -1110,7 +1110,20 @@
     
 
     
-    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    <script>
+        // Keep decorative canvas animations and click effects off small screens.
+        if (matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)').matches) {
+            const effects = [
+                '/libs/others/clicklove.js',
+                '/libs/background/ribbon-dynamic.js',
+            ];
+            for (const src of effects) {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.append(script);
+            }
+        }
+    </script>
     
 
     

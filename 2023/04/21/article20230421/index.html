@@ -7,7 +7,7 @@
     <meta name="keywords" content="Differential Privacy 论文阅读, Ubuntu,ML,DL,Math,CV等">
     <meta name="description" content="Differential Privacy 论文阅读">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=no">
@@ -33,14 +33,14 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=2">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
 
 
 
-    <link rel="stylesheet" href="/css/post.css">
+    <link rel="stylesheet" href="/css/post.css?v=2">
 
 
 
@@ -70,7 +70,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -140,12 +140,12 @@
   </li>
   
   <li>
-    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+    <a href="#searchModal" aria-label="站内搜索" class="modal-trigger waves-effect waves-light">
       <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
     </a>
   </li>
   <li>
-    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" aria-label="切换深色或浅色模式" title="深色/浅色模式" >
       <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
     </a>
   </li>
@@ -364,15 +364,15 @@
             <div class="post-info">
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2023-04-21
+                    <i class="far fa-calendar-minus fa-fw"></i><span class="hide-on-med-and-down">发布日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">发布</span>
+                    <time datetime="2023-04-21">2023-04-21</time>
                 </div>
                 
 
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2023-04-29
+                    <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
+                    <time datetime="2023-04-29">2023-04-29</time>
                 </div>
                 
 
@@ -410,13 +410,15 @@
         
 
         <div class="card-content article-card-content">
+            
             <div id="articleContent">
+                
                 <p>【论文阅读】Deep Learning with Differential Privacy</p>
 <p>（梯度层面）提出DP-SGD，它在更新参数的同时给梯度增加噪声。他们引入了moment accountant算法来跟踪累积隐私损失来估计<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">ϵ</span></span></span></span>和 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.03785em;">δ</span></span></span></span>。</p>
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1607.00133.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1607.00133.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1607.00133.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -426,7 +428,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1709.04514.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1709.04514.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1709.04514.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -436,7 +438,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1710.06963.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1710.06963.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1710.06963.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -446,7 +448,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1802.06739.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1802.06739.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1802.06739.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -456,7 +458,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1904.02200.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1904.02200.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1904.02200.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -466,7 +468,7 @@
 
 
 	<div class="row">
-    <embed src="http://www.csce.uark.edu/~xintaowu/publ/AAAI16.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="http://www.csce.uark.edu/~xintaowu/publ/AAAI16.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="http://www.csce.uark.edu/~xintaowu/publ/AAAI16.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -476,7 +478,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1706.08839.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1706.08839.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1706.08839.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -485,7 +487,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1802.03471.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1802.03471.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1802.03471.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -495,7 +497,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/1807.11655.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/1807.11655.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/1807.11655.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -505,7 +507,7 @@
 
 
 	<div class="row">
-    <embed src="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9044259" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9044259" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9044259" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -515,7 +517,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2102.11072.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2102.11072.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2102.11072.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -525,7 +527,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2103.01745.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2103.01745.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2103.01745.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -535,7 +537,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2103.05472.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2103.05472.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2103.05472.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -545,7 +547,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2103.07073.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2103.07073.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2103.07073.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -554,7 +556,7 @@
 
 
 	<div class="row">
-    <embed src="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9578539" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9578539" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9578539" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -563,7 +565,7 @@
 
 
 	<div class="row">
-    <embed src="https://downloads.hindawi.com/journals/wcmc/2021/6680701.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://downloads.hindawi.com/journals/wcmc/2021/6680701.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://downloads.hindawi.com/journals/wcmc/2021/6680701.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -572,7 +574,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2202.08309.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2202.08309.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2202.08309.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -581,7 +583,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2203.11481.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2203.11481.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2203.11481.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -590,7 +592,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2205.09453.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2205.09453.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2205.09453.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -599,7 +601,7 @@
 
 
 	<div class="row">
-    <embed src="https://arxiv.org/pdf/2208.0814.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://arxiv.org/pdf/2208.0814.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://arxiv.org/pdf/2208.0814.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -608,7 +610,7 @@
 
 
 	<div class="row">
-    <embed src="https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_DPGEN_Differentially_Private_Generative_Energy-Guided_Network_for_Natural_Image_Synthesis_CVPR_2022_paper.pdf" width="100%" height="550" type="application/pdf">
+    <a class="paper-link" href="https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_DPGEN_Differentially_Private_Generative_Energy-Guided_Network_for_Natural_Image_Synthesis_CVPR_2022_paper.pdf" target="_blank" rel="noopener noreferrer"><i class="far fa-file-pdf" aria-hidden="true"></i> 打开论文 PDF<template><embed src="https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_DPGEN_Differentially_Private_Generative_Energy-Guided_Network_for_Natural_Image_Synthesis_CVPR_2022_paper.pdf" width="100%" height="550" type="application/pdf"></template></a>
 	</div>
 
 
@@ -982,11 +984,12 @@
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal">
+<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
@@ -1021,7 +1024,7 @@
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
-    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="返回顶部">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
@@ -1034,7 +1037,7 @@
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js"></script>
+    <script defer src="/js/matery.js?v=2"></script>
 
     
     
@@ -1079,9 +1082,6 @@
 </script>
 
     
-    <script src="/libs/others/clicklove.js" async="async"></script>
-    
-    
     <script async src="/libs/others/busuanzi.pure.mini.js"></script>
     
 
@@ -1096,7 +1096,20 @@
     
 
     
-    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    <script>
+        // Keep decorative canvas animations and click effects off small screens.
+        if (matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)').matches) {
+            const effects = [
+                '/libs/others/clicklove.js',
+                '/libs/background/ribbon-dynamic.js',
+            ];
+            for (const src of effects) {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.append(script);
+            }
+        }
+    </script>
     
 
     

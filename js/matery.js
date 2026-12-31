@@ -12,6 +12,8 @@ $(function () {
     };
     articleCardHover();
 
+    const mobile = window.matchMedia('(max-width: 992px)');
+
     /*菜单切换*/
     $('.sidenav').sidenav();
 
@@ -72,6 +74,35 @@ $(function () {
     let articleInit = function () {
         $('#articleContent a').attr('target', '_blank');
 
+        // Mobile browsers often show only a blank box for embedded PDFs.
+        const papers = Array.from(document.querySelectorAll('#articleContent .paper-link template'),
+            template => [template.parentElement, template.content.firstElementChild]);
+        if (papers.length) {
+            const updatePapers = () => papers.forEach(([link, preview]) => {
+                if (mobile.matches) preview.remove();
+                else link.after(preview);
+                link.hidden = !mobile.matches;
+            });
+            updatePapers();
+            mobile.addEventListener('change', updatePapers);
+        }
+
+        const toc = document.querySelector('.mobile-toc');
+        if (toc) {
+            const list = toc.querySelector('[role="navigation"]');
+            const headings = document.getElementById('articleContent').querySelectorAll(toc.dataset.headings);
+            for (const heading of headings) {
+                if (!heading.id) continue;
+                const link = document.createElement('a');
+                link.textContent = heading.textContent.trim();
+                link.href = '#' + encodeURIComponent(heading.id);
+                link.className = 'toc-' + heading.localName;
+                list.append(link);
+            }
+            toc.hidden = !list.childElementCount;
+            list.addEventListener('click', () => { toc.open = false; });
+        }
+
         $('#articleContent img').each(function () {
             let imgPath = $(this).attr('src');
             $(this).wrap('<div class="img-item" data-src="' + imgPath + '" data-sub-html=".caption"></div>');
@@ -127,6 +158,7 @@ $(function () {
     /*监听滚动条位置*/
     let $nav = $('#headNav');
     let $backTop = $('.top-scroll');
+    let readingTimer;
     // 当页面处于文章中部的时候刷新页面，因为此时无滚动，所以需要判断位置,给导航加上绿色。
     showOrHideNavBg($(window).scrollTop());
     $(window).scroll(function () {
@@ -136,12 +168,16 @@ $(function () {
     });
 
     function showOrHideNavBg(position) {
-        let showPosition = 100;
-        if (position < showPosition) {
-            $nav.addClass('nav-transparent');
+        const nearTop = position < 100;
+        $nav.toggleClass('nav-transparent', nearTop);
+        if (mobile.matches) {
+            // Let the last lines of a paragraph remain readable when scrolling stops.
+            clearTimeout(readingTimer);
+            $backTop.toggle(!nearTop).removeClass('reading');
+            if (!nearTop) readingTimer = setTimeout(() => $backTop.addClass('reading'), 1500);
+        } else if (nearTop) {
             $backTop.slideUp(300);
         } else {
-            $nav.removeClass('nav-transparent');
             $backTop.slideDown(300);
         }
     }

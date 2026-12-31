@@ -11,3 +11,218 @@
 .index-cover .about-cover {
     visibility: visible;
 }
+
+/* Use the same breakpoint as the Materialize drawer. */
+@media (max-width: 992px) {
+    :root {
+        --bar: 56px;
+        --top: env(safe-area-inset-top, 0px);
+        --bottom: env(safe-area-inset-bottom, 0px);
+        --side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+        --header: calc(var(--bar) + var(--top));
+        -webkit-text-size-adjust: 100%;
+    }
+
+    header.navbar-fixed, #headNav { height: var(--header); }
+    #headNav { padding: var(--top) var(--side) 0; }
+    #navContainer {
+        display: grid;
+        grid-template-columns: minmax(44px, 1fr) max-content minmax(88px, 1fr);
+        align-items: center;
+        width: calc(100% - 16px);
+        line-height: var(--bar);
+    }
+    #headNav .brand-logo { position: static; transform: none; grid-area: 1 / 2; }
+    #headNav .brand-logo a { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    #headNav .brand-logo .logo-img { height: 30px; padding: 0; }
+    #headNav .brand-logo .logo-span { font-size: clamp(16px, 4.8vw, 20px); }
+    #headNav .nav-menu { grid-area: 1 / 3; justify-self: end; }
+    #headNav .sidenav-trigger { grid-area: 1 / 1; }
+    #headNav .sidenav-trigger, #headNav .nav-menu a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: var(--bar);
+        margin: 0;
+        padding: 0;
+    }
+    #headNav #navContainer > a i, #headNav .nav-menu i { height: auto; line-height: 1; }
+    #mobile-nav {
+        width: min(85vw, calc(280px + var(--side)));
+        height: 100dvh;
+        padding: 0 0 var(--bottom);
+        overscroll-behavior: contain;
+    }
+    #mobile-nav .mobile-head { padding-top: var(--top); padding-left: calc(15px + var(--side)); }
+    #mobile-nav .menu-list { padding-left: var(--side); }
+    #mobile-nav .menu-list li { margin-left: 0; }
+    #mobile-nav .menu-list a { padding: 0 18px; font-size: 16px; }
+    #mobile-nav .menu-list a i { width: 24px; margin-right: 12px; }
+
+    /* Leave room for both the on-screen keyboard and the close button. */
+    #searchModal {
+        top: calc(var(--top) + 12px) !important;
+        width: min(600px, calc(100% - 2 * var(--side) - 24px));
+        min-height: 0;
+        max-height: calc(100vh - var(--top) - var(--bottom) - 24px);
+        max-height: calc(100dvh - var(--top) - var(--bottom) - 24px);
+        border-radius: 12px;
+        overscroll-behavior: contain;
+    }
+    #searchModal .modal-content { padding: 14px 18px; }
+    #searchModal .search-header .title { font-size: 19px; line-height: 44px; }
+    #searchModal .modal-close {
+        position: absolute;
+        right: 8px;
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: none;
+        color: inherit;
+        font-size: 19px;
+    }
+    #searchModal #searchInput { font-size: 16px; height: 44px; }
+    #searchResult { margin: 0; overflow-wrap: anywhere; }
+    #searchResult .search-result-list { margin: 0; }
+    #searchResult .search-result-title { font-size: 17px; color: #107959; }
+    body.DarkMode #searchResult .search-result-title { color: #76dcb2; }
+    #searchModal #searchInput::placeholder { color: #737d85; }
+
+    /* The desktop invert filter makes the mobile drawer text nearly invisible. */
+    body.DarkMode #headNav { opacity: 1; }
+    .Cuteen_DarkSky { display: none !important; }
+    body.DarkMode .stars-con :is(#stars, #stars2, #stars3) { animation: none; }
+    body.DarkMode #mobile-nav, body.DarkMode #searchModal.modal {
+        filter: none;
+        background: #282c34;
+        color: #e5e8ec;
+    }
+    body.DarkMode #mobile-nav .mobile-head { background: #343c47; opacity: 1; }
+    body.DarkMode #mobile-nav .menu-list a, body.DarkMode #mobile-nav .menu-list i,
+    body.DarkMode #mobile-nav .mobile-head :is(.logo-name, .logo-desc),
+    body.DarkMode #searchModal :is(.title, .fas, input, .search-result) { color: #e5e8ec !important; }
+    body.DarkMode #searchModal #searchInput::placeholder { color: #a8b2bd; }
+    body.DarkMode .bg-cover :is(.title, .post-title) { color: #fff; }
+    body.DarkMode .bg-cover.about-cover { filter: none; }
+    body.DarkMode #headNav .brand-logo .logo-img { display: inline-block; filter: none; }
+
+    /* The header overlaps the banner, never its contents. */
+    .pd-header, .carousel.index-cover { margin-top: calc(-1 * var(--header)) !important; }
+    .bg-cover::before { background: linear-gradient(#09192873, #09192826 42%, #09192840); }
+    .bg-cover .container { min-width: 0; text-shadow: 0 1px 6px #0007; }
+    .bg-cover .row { margin: 0; }
+    .bg-cover .row .col { width: 100%; margin-left: 0; padding: 0; }
+    .bg-cover .title { font-size: clamp(28px, 9.4vw, 46px); margin-bottom: 16px; }
+    .bg-cover .description:not(.post-title) {
+        min-height: 3.2em;
+        font-size: clamp(14px, 4vw, 18px);
+        line-height: 1.6;
+        color: white;
+    }
+    .pd-header.about-cover {
+        height: auto;
+        min-height: clamp(300px, 44vh, 470px);
+        min-height: clamp(300px, 44svh, 470px);
+        padding: calc(var(--header) + 30px) var(--side) 88px;
+    }
+    .index-cover.carousel {
+        height: 100vh !important;
+        height: 100svh !important;
+        min-height: calc(var(--header) + var(--bottom) + 238px);
+    }
+    .index-cover.carousel .carousel-item { min-height: 0; padding: var(--header) var(--side) calc(56px + var(--bottom)); }
+    .index-cover .carousel-item .container { width: min(600px, 100% - 88px); }
+    .index-cover .carousel-post .title { font-size: clamp(24px, 7vw, 36px); }
+    .index-cover #prev-cover { left: var(--side); }
+    .index-cover #next-cover { right: var(--side); }
+    .index-cover .carousel-control { top: calc(50% - 22px); }
+    .index-cover .carousel-control i { font-size: 26px; }
+    .index-cover .indicators { bottom: var(--bottom); }
+    .index-cover .cover-btns {
+        position: static;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: clamp(22px, 6vh, 60px);
+    }
+    .index-cover .cover-btns a {
+        flex: 0 0 clamp(106px, 32vw, 144px);
+        height: 44px;
+        line-height: 42px;
+        margin: 0;
+        padding: 0 8px;
+        white-space: nowrap;
+        background: #09192835;
+    }
+    /* The GitHub button already links to the same profile. */
+    .index-cover .cover-social-link { display: none; }
+    main.content { padding-inline: var(--side); }
+    #indexCard, #articles { scroll-margin-top: var(--header); }
+    footer { padding-inline: var(--side); padding-bottom: var(--bottom); }
+    footer .copy-right { text-wrap: balance; font-size: 13px; line-height: 1.85; }
+    footer .copy-right a, footer [id^="busuanzi_container_site"] { white-space: nowrap; }
+    footer #busuanzi_container_site_pv:has(#busuanzi_value_site_pv:empty),
+    footer #busuanzi_container_site_uv:has(#busuanzi_value_site_uv:empty) { display: none !important; }
+    #post-calendar, #category-radar { padding-inline: 12px; }
+    .top-scroll {
+        bottom: calc(12px + var(--bottom));
+        right: calc(10px + var(--side));
+        transition: opacity .2s;
+    }
+    .top-scroll.reading:not(:focus-within) { opacity: 0; pointer-events: none; }
+    .top-scroll .btn-floating { width: 44px; height: 44px; }
+    .top-scroll .btn-floating i { font-size: 20px; line-height: 44px; }
+
+    /* Card titles and thumbnails on narrow lists and the archive timeline. */
+    article .card-image img { object-fit: cover; }
+    article .card .card-image .card-title {
+        width: 100%;
+        padding: 26px 15px 15px;
+        background: linear-gradient(transparent, #0009);
+        font-size: clamp(17px, 5vw, 22px);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+    article .summary { overflow-wrap: anywhere; }
+    article .publish-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+    .friends-container > .card > .card-content { padding: 18px 6px; }
+    .friends-container #friends-link .card { margin: 2rem 0 1rem !important; }
+    #friends-link .frind-ship { padding: 18px 14px 10px; }
+    #friends-link .title img { width: clamp(60px, 19vw, 80px); height: auto; aspect-ratio: 1; object-fit: cover; }
+    #friends-link .title h1 { position: static; margin: 0 0 6px; font-size: 21px; }
+    #friends-link .title p { position: static !important; line-height: 1.55; }
+    #friends-link .friend-button { margin-top: 20px; }
+    #friends-link .button { height: 44px; line-height: 44px; }
+}
+
+@media (max-width: 899px) {
+    #cd-timeline .year, #cd-timeline .month {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        margin: 0 0 22px -3px;
+        padding: 0;
+        font-size: 15px;
+    }
+    #cd-timeline .month { font-size: 18px; }
+    #cd-timeline .cd-timeline-content { margin-left: 54px; }
+}
+
+@media (max-width: 992px) and (max-height: 500px) {
+    :root { --bar: 48px; }
+    #mobile-nav .mobile-head img { display: none; }
+    #mobile-nav .mobile-head .logo-name { margin: 0; line-height: 54px; }
+    #mobile-nav .mobile-head .logo-desc { display: none; }
+    .bg-cover .title { font-size: 30px; margin-bottom: 8px; }
+    .index-cover .carousel-post .title { font-size: 25px; }
+    .bg-cover .description:not(.post-title) { font-size: 15px; }
+    .index-cover .cover-btns { margin-top: 10px; }
+    .pd-header.about-cover { min-height: 0; padding-block: calc(var(--header) + 15px) 82px; }
+}
+
+/* Landscape tablets still have the three-column list. */
+@media (min-width: 993px) and (max-width: 1250px) {
+    article .card .card-image .card-title { padding: 16px; font-size: 20px; line-height: 1.4; }
+    #headNav .brand-logo a { display: flex; height: 64px; align-items: center; gap: 7px; }
+}

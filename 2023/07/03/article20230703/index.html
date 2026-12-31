@@ -7,7 +7,7 @@
     <meta name="keywords" content="3D-Aware Adversarial Makeup Generation for Facial Privacy Protection, Ubuntu,ML,DL,Math,CV等">
     <meta name="description" content="基于GAN的3D化妆人脸身份隐私保护：机器无法识别、人可以识别；特征级别操作；算法3DAM-GAN">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="format-detection" content="telephone=no">
@@ -33,14 +33,14 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=2">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
 
 
 
-    <link rel="stylesheet" href="/css/post.css">
+    <link rel="stylesheet" href="/css/post.css?v=2">
 
 
 
@@ -68,7 +68,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -138,12 +138,12 @@
   </li>
   
   <li>
-    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+    <a href="#searchModal" aria-label="站内搜索" class="modal-trigger waves-effect waves-light">
       <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
     </a>
   </li>
   <li>
-    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" aria-label="切换深色或浅色模式" title="深色/浅色模式" >
       <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
     </a>
   </li>
@@ -362,15 +362,15 @@
             <div class="post-info">
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2023-07-03
+                    <i class="far fa-calendar-minus fa-fw"></i><span class="hide-on-med-and-down">发布日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">发布</span>
+                    <time datetime="2023-07-03">2023-07-03</time>
                 </div>
                 
 
                 
                 <div class="post-date info-break-policy">
-                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2023-10-23
+                    <i class="far fa-calendar-check fa-fw"></i><span class="hide-on-med-and-down">更新日期:&nbsp;&nbsp;</span><span class="hide-on-large-only">更新</span>
+                    <time datetime="2023-10-23">2023-10-23</time>
                 </div>
                 
 
@@ -408,7 +408,9 @@
         
 
         <div class="card-content article-card-content">
+            
             <div id="articleContent">
+                
                 <h2 id="论文阅读3d-aware-adversarial-makeup-generation-for-facial-privacy-protection-2023-tpami"><a class="markdownIt-Anchor" href="#论文阅读3d-aware-adversarial-makeup-generation-for-facial-privacy-protection-2023-tpami"></a> 【论文阅读】3D-Aware Adversarial Makeup Generation for Facial Privacy Protection (2023 TPAMI)</h2>
 <h3 id="背景"><a class="markdownIt-Anchor" href="#背景"></a> 背景</h3>
 <p>大量的人脸数据被上传到在线<strong>社交媒体平台</strong>，很容易被识别、处理和用于恶意目的。例如，用户可能会被未经授权的人脸识别（FR）系统识别，并且他们的个人资料可能会在未经同意的情况下被分析，这对个人信息的隐私和安全构成了相当大的威胁。</p>
@@ -809,11 +811,12 @@
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal">
+<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
@@ -848,7 +851,7 @@
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
-    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="返回顶部">
         <i class="fas fa-arrow-up"></i>
     </a>
 </div>
@@ -861,7 +864,7 @@
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js"></script>
+    <script defer src="/js/matery.js?v=2"></script>
 
     
     
@@ -906,9 +909,6 @@
 </script>
 
     
-    <script src="/libs/others/clicklove.js" async="async"></script>
-    
-    
     <script async src="/libs/others/busuanzi.pure.mini.js"></script>
     
 
@@ -923,7 +923,20 @@
     
 
     
-    <script type="text/javascript" src="/libs/background/ribbon-dynamic.js" async="async"></script>
+    <script>
+        // Keep decorative canvas animations and click effects off small screens.
+        if (matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)').matches) {
+            const effects = [
+                '/libs/others/clicklove.js',
+                '/libs/background/ribbon-dynamic.js',
+            ];
+            for (const src of effects) {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.append(script);
+            }
+        }
+    </script>
     
 
     
