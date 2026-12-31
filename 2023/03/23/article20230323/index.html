@@ -50,9 +50,9 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 6.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -403,14 +403,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    7.1k
+                    7.2k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    26 分
+                    27 分
                 </div>
                 
 
@@ -807,7 +807,7 @@
 <span class="token function">git</span> checkout main
 <span class="token function">git</span> merge --no-ff 工单分支名称          <span class="token comment"># --no-ff 为了记录合并历史，强制 Git 生成一个新的提交记录</span>
 <span class="token comment"># 下面假设远程仓库叫 origin，本地 main 可以直接推送</span>
-<span class="token function">git</span> push --set-upstream origin main <span class="token comment"># 将本地 main 分支推送到远程仓库 origin 并在 origin 上创建名为 main 的分支</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<span class="token function">git</span> push <span class="token parameter variable">-u</span> origin main  <span class="token comment"># 推送 main，并把 origin/main 设为本地 main 的上游</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h4 id="36-删除分支"><a class="markdownIt-Anchor" href="#36-删除分支"></a> 3.6 删除分支</h4>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 删除这个分支的本地副本</span>
 <span class="token function">git</span> branch <span class="token parameter variable">--delete</span> 工单分支名称
@@ -821,14 +821,14 @@
 </blockquote>
 <h4 id="37-查看分支结构"><a class="markdownIt-Anchor" href="#37-查看分支结构"></a> 3.7 查看分支结构</h4>
 <ul>
-<li><code>--all</code>: 显示所有分支的提交历史。</li>
-<li><code>--abbrev-commit</code>: 仅显示 SHA-1 的前几个字符而不是完整的 SHA-1 值。</li>
+<li><code>--all</code> 会从所有引用及 HEAD 开始遍历，包含分支和标签。</li>
+<li><code>--abbrev-commit</code> 显示简写的提交 ID。</li>
 <li><code>--decorate</code>: 显示每个提交所在的分支和标签。</li>
-<li><code>--date=iso</code>: 显示提交日期的 ISO 格式。</li>
-<li><code>--pretty=format:'%h %Cgreen%ar %Creset%an %s'</code>: 指定提交历史的输出格式，这里是显示简写的 SHA-1 值、提交相对时间、作者名和提交信息。</li>
+<li><code>--date=iso</code> 控制日期格式。自定义格式中要用 <code>%ad</code> 这样的占位符才能看到效果，<code>%ar</code> 固定显示相对时间。</li>
+<li><code>--pretty=format:</code> 自定义每条日志的内容。这里用 <code>%h</code>、<code>%ad</code>、<code>%an</code> 和 <code>%s</code> 分别表示简写的提交 ID、作者日期、作者名和提交标题。</li>
 </ul>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> log <span class="token parameter variable">--graph</span>
-<span class="token function">git</span> log <span class="token parameter variable">--graph</span> <span class="token parameter variable">--all</span> --abbrev-commit <span class="token parameter variable">--decorate</span> <span class="token parameter variable">--date</span><span class="token operator">=</span>iso <span class="token parameter variable">--pretty</span><span class="token operator">=</span>format:<span class="token string">'%h %Cgreen%ar %Creset%an %s'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<span class="token function">git</span> log <span class="token parameter variable">--graph</span> <span class="token parameter variable">--all</span> <span class="token parameter variable">--decorate</span> <span class="token parameter variable">--date</span><span class="token operator">=</span>iso <span class="token parameter variable">--pretty</span><span class="token operator">=</span>format:<span class="token string">'%h %Cgreen%ad %Creset%an %s %d'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <h4 id="38-重命名分支"><a class="markdownIt-Anchor" href="#38-重命名分支"></a> 3.8 重命名分支</h4>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 重命名当前分支</span>
 <span class="token function">git</span> branch <span class="token parameter variable">-m</span> newName
@@ -839,7 +839,7 @@
 <h3 id="4-在仓库中添加更改"><a class="markdownIt-Anchor" href="#4-在仓库中添加更改"></a> 4. 在仓库中添加更改</h3>
 <p>一般先用 <code>git add</code> 把改动放入暂存区，再执行 <code>git commit</code>。提交的是暂存区里那份内容，之后又改的部分需要重新暂存。</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 将选中的已更改文件添加至Git仓库</span>
-<span class="token function">git</span> <span class="token function">add</span> 文件1 文件2 <span class="token punctuation">..</span>.
+<span class="token function">git</span> <span class="token function">add</span> -- 文件1 文件2
 
 <span class="token comment"># 递归地添加指定路径中的所有文件</span>
 <span class="token function">git</span> <span class="token function">add</span> -- path/to/directory/
@@ -871,29 +871,20 @@
 </ul>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 对上一条提交的commit修改</span>
 <span class="token function">git</span> commit <span class="token parameter variable">--amend</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
-<h3 id="5-连接远程仓库在上传前要完成连接"><a class="markdownIt-Anchor" href="#5-连接远程仓库在上传前要完成连接"></a> 5. 连接远程仓库（在上传前要完成连接）</h3>
+<h3 id="5-连接远程仓库"><a class="markdownIt-Anchor" href="#5-连接远程仓库"></a> 5. 连接远程仓库</h3>
 <h4 id="51-添加远程连接"><a class="markdownIt-Anchor" href="#51-添加远程连接"></a> 5.1 添加远程连接</h4>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 使用自定义的名称在本地仓库中添加远程连接，一般用origin</span>
-<span class="token function">git</span> remote <span class="token function">add</span> <span class="token operator">&lt;</span>name<span class="token operator">&gt;</span> git@github.com:用户名/仓库名.git
-
-<span class="token comment"># 例如</span>
-<span class="token function">git</span> remote <span class="token function">add</span> origin https://github.com/user/repo.git
-
-<span class="token comment"># 两个远程仓库</span>
-<span class="token function">git</span> remote <span class="token function">add</span> my_github git@github.com:用户名/仓库名.git
-<span class="token function">git</span> remote <span class="token function">add</span> my_gitlab git@gitlab.com:用户名/仓库名.git
-
-<span class="token comment"># 从本地 Git 仓库中删除远程仓库</span>
-<span class="token function">git</span> remote remove <span class="token operator">&lt;</span>name<span class="token operator">&gt;</span>
-
-<span class="token comment"># 列出连接至你当前仓库的远程仓库</span>
-<span class="token function">git</span> remote <span class="token parameter variable">--verbose</span>
-<span class="token comment"># 或者</span>
-<span class="token function">git</span> remote <span class="token parameter variable">-v</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<h4 id="52-查看特定远程仓库的详细信息"><a class="markdownIt-Anchor" href="#52-查看特定远程仓库的详细信息"></a> 5.2 查看特定远程仓库的详细信息</h4>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> remote show <span class="token operator">&lt;</span>name<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<h4 id="53-重命名远程仓库"><a class="markdownIt-Anchor" href="#53-重命名远程仓库"></a> 5.3 重命名远程仓库</h4>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> remote <span class="token function">rename</span> <span class="token operator">&lt;</span>old-name<span class="token operator">&gt;</span> <span class="token operator">&lt;</span>new-name<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>origin</code> 是常用的远程名称。下面以一个尚未设置远程地址的本地仓库为例，使用时把 <code>user/repo</code> 换成自己的用户名和仓库名。如果是通过 <code>git clone</code> 下载的，通常已经有 <code>origin</code>，先用 <code>git remote -v</code> 查看。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> remote <span class="token function">add</span> origin https://github.com/user/repo.git
+<span class="token function">git</span> remote <span class="token parameter variable">-v</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>同一个本地仓库还可以关联另一个远程仓库，名称要区分开。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> remote <span class="token function">add</span> mirror git@gitlab.com:user/repo.git<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<h4 id="52-查看远程仓库"><a class="markdownIt-Anchor" href="#52-查看远程仓库"></a> 5.2 查看远程仓库</h4>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> remote show origin<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p><code>git remote show</code> 默认会连接远端。离线时可以用 <code>git remote show -n origin</code> 查看本地记录。</p>
+<h4 id="53-重命名和移除远程连接"><a class="markdownIt-Anchor" href="#53-重命名和移除远程连接"></a> 5.3 重命名和移除远程连接</h4>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> remote <span class="token function">rename</span> mirror backup
+<span class="token function">git</span> remote <span class="token parameter variable">-v</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>如果不再需要这个备用连接，可以单独执行 <code>git remote remove backup</code>。它会删除本地的远程配置和相关跟踪引用，托管平台上的仓库仍然保留。</p>
 <h4 id="54-将远程分支合并到本地分支"><a class="markdownIt-Anchor" href="#54-将远程分支合并到本地分支"></a> 5.4 将远程分支合并到本地分支</h4>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> fetch origin
 <span class="token function">git</span> switch main
@@ -950,7 +941,7 @@
 </tr>
 <tr>
 <td>–mixed</td>
-<td>重置索引但不重置工作树（即保留更改的文件但未标记提交）并报告尚未更新的内容。（默认）</td>
+<td>默认方式。重置暂存区，保留工作区内容。</td>
 </tr>
 <tr>
 <td>–hard</td>
@@ -958,20 +949,22 @@
 </tr>
 <tr>
 <td>–merge</td>
-<td>重置索引并更新工作树中与<code>&lt;commit&gt;</code>和<code>HEAD</code>之间不同的文件，但保留索引和工作树之间不同的文件。</td>
+<td>尝试保留未暂存的修改。若文件在目标提交和暂存区之间有差异，且该文件还有未暂存的修改，操作会中止。</td>
 </tr>
 <tr>
 <td>–keep</td>
-<td>重置索引条目并更新工作树中在<code>&lt;commit&gt;</code>和<code>HEAD</code>之间不同的文件。</td>
+<td>更新目标提交与 <code>HEAD</code> 之间有差异的文件。若这些文件还有本地修改，操作会中止。</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p>执行前检查 <code>git status</code>。新建分支能保留当前提交，未提交的内容要另外备份。只是取消暂存时，使用 <code>git restore --staged -- 文件名</code> 即可。</p>
 </blockquote>
-<h4 id="62-git-revert-放弃某次提交"><a class="markdownIt-Anchor" href="#62-git-revert-放弃某次提交"></a> 6.2 git revert 放弃某次提交</h4>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> revert <span class="token operator">&lt;</span>commit<span class="token operator">&gt;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<p><code>git revert</code> 通常创建一条新提交来抵消原来的改动，历史记录仍然保留。工作区干净、要撤销的是最近一次普通提交时，可以用 <code>--no-edit</code> 接受默认提交说明。</p>
+<h4 id="62-用-git-revert-撤销一次提交"><a class="markdownIt-Anchor" href="#62-用-git-revert-撤销一次提交"></a> 6.2 用 git revert 撤销一次提交</h4>
+<p>先用 <code>git log --oneline</code> 确认要撤销的提交。<code>git revert</code> 用一条新提交抵消原来的改动，历史记录仍然保留。例如要撤销上一次提交，先确认工作区和暂存区都干净，且最近一次提交是普通提交。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> show <span class="token parameter variable">--stat</span> HEAD
+<span class="token function">git</span> status<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<p>确认后再执行下面的命令。<code>--no-edit</code> 表示接受默认提交说明。</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> revert --no-edit HEAD<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <blockquote>
 <p><code>-m</code> 在这里用来指定合并提交的主线父节点，后面接父节点编号，不能用它写提交说明。遇到冲突，解决后执行 <code>git revert --continue</code>，想取消则用 <code>git revert --abort</code>。详见 <a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-revert">git revert 文档</a>。</p>
@@ -980,21 +973,22 @@
 <ul>
 <li>编辑以前的提交消息</li>
 <li>将多个提交合并为一个</li>
-<li>删除或恢复不再需要的提交</li>
+<li>从当前分支的提交序列中移除某条提交</li>
 </ul>
+<p>变基会改写提交历史。下面以尚未分享的本地分支为例，先确认工作区干净，记下原分支的位置。</p>
 <ol>
-<li>重新设置另一个分支和当前分支状态之间的所有提交，即将当前分支中的提交重新应用到目标分支上</li>
+<li>把当前分支独有的提交依次重放到目标分支上。</li>
 </ol>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> rebase <span class="token parameter variable">--interactive</span> other_branch_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="2">
-<li>对当前分支中的最后几个提交进行rebase</li>
+<li>对最近 3 次提交进行交互式变基。这里假定历史是线性的，且 <code>HEAD~3</code> 存在。</li>
 </ol>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> rebase <span class="token parameter variable">-i</span> HEAD~数字  <span class="token comment"># HEAD~数字 表示最近的几个commit</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> rebase <span class="token parameter variable">-i</span> HEAD~3<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ol start="3">
 <li>交互式变基有以下常用指令。</li>
 </ol>
 <ul>
-<li><code>pick</code>：意味着包括该提交，可以更改提交的顺序。如果选择不包括提交，则应删除整行。</li>
+<li><code>pick</code> 保留这条提交。可以调整行的顺序，若确定要丢弃某条提交，可以显式改用 <code>drop</code>。</li>
 <li><code>reword</code>：可以重新设置提交的消息，而提交所做的更改不受影响。</li>
 <li><code>edit</code>：可以在 Rebase 过程中进行更多提交，然后继续 Rebase 操作，例如在两个提交之间插入更多提交。</li>
 <li><code>squash</code>：可以将两个或多个提交合并为一个提交，而且该提交将被压缩到其上方的提交中。</li>
@@ -1019,11 +1013,11 @@
 </tr>
 <tr>
 <td>用新提交撤销一个普通提交</td>
-<td><code>git revert &lt;commit&gt;</code></td>
+<td><code>git revert 提交ID</code>，把“提交ID”换成日志中对应的哈希值</td>
 </tr>
 <tr>
 <td>取回某次提交中的单个文件</td>
-<td><code>git restore --source=&lt;commit&gt; -- 文件名</code>，先备份该文件的未提交修改</td>
+<td><code>git restore --source=提交ID -- 文件名</code>，先备份该文件的未提交修改</td>
 </tr>
 </tbody>
 </table>
@@ -1046,21 +1040,22 @@
 <span class="token comment"># 为某个提交对象添加一个新的标签</span>
 <span class="token function">git</span> tag 标签名称 日志ID<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h4 id="73-签署标签"><a class="markdownIt-Anchor" href="#73-签署标签"></a> 7.3 签署标签</h4>
-<p>如果你有自己的私钥，还可以用 GPG 来签署标签</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> tag <span class="token parameter variable">-s</span> v1.0 <span class="token parameter variable">-m</span> <span class="token string">'my signed 1.0 tag'</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>配置好 GPG 签名后，可以给标签签名。这里用另一个标签名，避免和上面已经存在的 <code>v1.0</code> 冲突。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> tag <span class="token parameter variable">-s</span> v1.0-signed <span class="token parameter variable">-m</span> <span class="token string">'signed release 1.0'</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <h4 id="74-删除标签"><a class="markdownIt-Anchor" href="#74-删除标签"></a> 7.4 删除标签</h4>
+<p>下面两条命令分别删除本地和远程标签。只在确定标签不再使用时执行。若要练习后面的推送示例，保留本地的 <code>v1.0</code>。</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> tag <span class="token parameter variable">-d</span> v1.0
 
 <span class="token comment"># 删除远程标签</span>
 <span class="token function">git</span> push origin <span class="token parameter variable">--delete</span> refs/tags/v1.0<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 <h4 id="75-轻量级标签"><a class="markdownIt-Anchor" href="#75-轻量级标签"></a> 7.5 轻量级标签</h4>
-<p>轻量级标签实际上就是一个保存着对应提交对象的校验和信息的文件。不用参数。</p>
+<p>轻量标签是直接指向目标对象的引用，不单独创建带说明的标签对象。</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> tag v1.0-lw<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <h4 id="76-验证标签"><a class="markdownIt-Anchor" href="#76-验证标签"></a> 7.6 验证标签</h4>
-<p>可以使用 <code>git tag -v [tag-name]</code> (译注：取 verify 的首字母)的方式验证已经签署的标签。此命令会调用 GPG 来验证签名，所以你需要有签署者的公钥，存放在 keyring 中，才能验证：</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">git</span> tag <span class="token parameter variable">-v</span> v1.0<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>验证上面用 GPG 签名的标签时，需要本地可以找到签名者的公钥，还要核对公钥身份。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> tag <span class="token parameter variable">-v</span> v1.0-signed<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <h4 id="77-分享标签"><a class="markdownIt-Anchor" href="#77-分享标签"></a> 7.7 分享标签</h4>
-<p>默认情况下，<code>git push</code> 并不会把标签传送到远端服务器上，只有通过显式命令才能分享标签到远端仓库。其命令格式如同推送分支，运行 <code>git push origin [tagname]</code> 即可：</p>
+<p>默认配置下，推送分支通常不会把所有本地标签一起推上去。只想分享某个标签，可以显式指定它。</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> push origin v1.0<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>如果要一次推送所有本地新增的标签上去，可以使用 <code>--tags</code> 选项：</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> push origin <span class="token parameter variable">--tags</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
@@ -1446,7 +1441,7 @@
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">62.4k</span>
+                        class="white-color">62.6k</span>
             
             
             
