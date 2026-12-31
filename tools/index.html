@@ -1,0 +1,591 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="常用工具, Ubuntu,ML,DL,Math,CV等">
+    <meta name="description" content="JSON 校验与树形预览、时间戳转换、IP 地址查询、URL 与 Base64 编解码、文本对比。">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <title>常用工具 | 季俊豪的博客</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=3">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+    <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
+    
+    <link rel="stylesheet" href="/css/tools.css">
+    <link rel="modulepreload" href="/js/tools-core.js">
+    
+    
+<meta name="generator" content="Hexo 6.3.0">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">季俊豪的博客</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/navigate/" class="waves-effect waves-light">
+      
+      <i class="fas fa-compass" style="zoom: 0.6;"></i>
+      
+      <span>网址导航</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tools/" class="waves-effect waves-light">
+      
+      <i class="fas fa-list" style="zoom: 0.6;"></i>
+      
+      <span>常用工具</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/friends" class="waves-effect waves-light">
+      
+      <i class="fas fa-address-book" style="zoom: 0.6;"></i>
+      
+      <span>友情链接</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" aria-label="站内搜索" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+  <li>
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" aria-label="切换深色或浅色模式" title="深色/浅色模式" >
+      <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">季俊豪的博客</div>
+        <div class="logo-desc">
+            
+            本网站是个人兴趣爱好，总结分享经验，记录生活点滴的平台，希望在以后的学习旅途中，走出自己的风景。
+            
+        </div>
+    </div>
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/navigate/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-compass"></i>
+			
+			网址导航
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/tools/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-list"></i>
+			
+			常用工具
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/friends" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-address-book"></i>
+			
+			友情链接
+		</a>
+          
+        </li>
+        
+        
+        <li><div class="divider"></div></li>
+        <li>
+            <a href="https://github.com/jijunhao" class="waves-effect waves-light" target="_blank">
+                <i class="fab fa-github-square fa-fw"></i>Fork Me
+            </a>
+        </li>
+        
+    </ul>
+</div>
+
+
+        </div>
+
+        
+            <style>
+    .nav-transparent .github-corner {
+        display: none !important;
+    }
+
+    .github-corner {
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        border: 0;
+        transform: scale(1.1);
+    }
+
+    .github-corner svg {
+        color: #0f9d58;
+        fill: #fff;
+        height: 64px;
+        width: 64px;
+    }
+
+    .github-corner:hover .octo-arm {
+        animation: a 0.56s ease-in-out;
+    }
+
+    .github-corner .octo-arm {
+        animation: none;
+    }
+
+    @keyframes a {
+        0%,
+        to {
+            transform: rotate(0);
+        }
+        20%,
+        60% {
+            transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+            transform: rotate(10deg);
+        }
+    }
+</style>
+
+<a href="https://github.com/jijunhao" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+   data-tooltip="Fork Me" data-position="left" data-delay="50">
+    <svg viewBox="0 0 250 250" aria-hidden="true">
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+              fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+        <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+              fill="currentColor" class="octo-body"></path>
+    </svg>
+</a>
+        
+    </nav>
+
+</header>
+
+    
+<main id="workbench" aria-label="常用工具">
+    <div class="tool-title">
+        <h1>常用工具</h1>
+        <span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M12 2c2 2 5 3 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5c3 0 6-1 8-3 M8.5 11.5l2.5 2.6 4.5-5"/></svg><span id="privacy-text">本地处理，无需上传</span></span>
+    </div>
+    <div class="tool-tabs" role="tablist" aria-label="选择工具">
+        
+        <a href="#json" id="tab-json" role="tab" aria-label="JSON 解析"
+           aria-controls="panel-json" aria-selected="true" tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 3H8c-2 0-3 1-3 3v3c0 2-1 3-3 3 2 0 3 1 3 3v3c0 2 1 3 3 3h1 M15 3h1c2 0 3 1 3 3v3c0 2 1 3 3 3-2 0-3 1-3 3v3c0 2-1 3-3 3h-1"/></svg><span class="full-label">JSON 解析</span><span class="short-label">JSON</span>
+        </a>
+        
+        <a href="#time" id="tab-time" role="tab" aria-label="时间戳转换"
+           aria-controls="panel-time" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3.5 2"/></svg><span class="full-label">时间戳转换</span><span class="short-label">时间戳</span>
+        </a>
+        
+        <a href="#ip" id="tab-ip" role="tab" aria-label="IP 查询"
+           aria-controls="panel-ip" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg><span class="full-label">IP 查询</span><span class="short-label">IP 查询</span>
+        </a>
+        
+        <a href="#codec" id="tab-codec" role="tab" aria-label="编解码"
+           aria-controls="panel-codec" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16"/></svg><span class="full-label">编解码</span><span class="short-label">编解码</span>
+        </a>
+        
+        <a href="#diff" id="tab-diff" role="tab" aria-label="文本对比"
+           aria-controls="panel-diff" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3 3h18v18H3z M12 3v18 M6 8h3 M7.5 6.5v3 M15 16h3"/></svg><span class="full-label">文本对比</span><span class="short-label">对比</span>
+        </a>
+        
+    </div>
+    <noscript>请启用 JavaScript 使用这些工具。</noscript>
+
+    <section id="panel-json" class="tool-panel duo" role="tabpanel" aria-labelledby="tab-json">
+        <div class="sheet" id="json-source">
+            <div class="bar">
+                <h2>JSON 输入</h2>
+                <div class="actions">
+                    <button type="button" id="json-example">示例</button>
+                    <button type="button" id="json-upload"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M21 14v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M12 15V3 M7 8l5-5 5 5"/></svg>打开文件</button>
+                    <input id="json-file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+                    <button type="button" class="icon-btn" id="json-clear" aria-label="清空 JSON" title="清空"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"/></svg></button>
+                </div>
+            </div>
+            <div class="editor">
+                <div aria-hidden="true" id="json-lines"></div>
+                <textarea id="json-input" class="browser-default mono" spellcheck="false" autocomplete="off" autocorrect="off"
+                    autocapitalize="off" wrap="off" placeholder="粘贴 JSON，或拖入本地文件" aria-label="JSON 输入" aria-describedby="json-status"></textarea>
+            </div>
+            <div class="bar bottom">
+                <div class="actions">
+                    <button id="json-format" type="button" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3 5h18M7 10h12M7 15h9M3 20h18"/></svg>格式化</button>
+                    <button id="json-minify" type="button" class="outline">压缩</button>
+                    <select id="json-indent" aria-label="缩进" class="browser-default">
+                        <option value="2">2 空格</option><option value="4">4 空格</option>
+                    </select>
+                </div>
+                <small id="json-size" class="subtle"></small>
+            </div>
+        </div>
+        <div class="sheet">
+            <div class="bar">
+                <div class="switch" role="group" aria-label="预览模式">
+                    <button id="json-tree-tab" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M5 4v13a2 2 0 0 0 2 2h4 M5 7h6 M12 4h8v6h-8z M12 16h8v6h-8z"/></svg>树形</button>
+                    <button id="json-text-tab" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 5h16 M4 12h16 M4 19h10"/></svg>文本</button>
+                </div>
+                <div class="actions">
+                    <button id="json-toggle" type="button">全部收起</button>
+                    <button type="button" class="icon-btn" id="json-copy" aria-label="复制 JSON" title="复制 JSON"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button>
+                    <button type="button" class="icon-btn" id="json-save" aria-label="下载 JSON" title="下载 JSON"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M21 15v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3 M12 3v12 M7 10l5 5 5-5"/></svg></button>
+                </div>
+            </div>
+            <div class="preview mono" id="json-preview" role="region" aria-label="JSON 预览" tabindex="0"></div>
+            <div class="bar bottom" id="json-foot">
+                <span id="json-status" role="status"></span><button id="json-locate" type="button" hidden>定位错误</button>
+                <small class="subtle" id="json-count"></small>
+            </div>
+        </div>
+    </section>
+    <section id="panel-time" class="tool-panel" role="tabpanel" aria-labelledby="tab-time" hidden>
+        <div class="strip">
+            <div>当前时间戳 <strong class="mono" id="now-stamp"></strong> 秒 <button type="button" class="icon-btn" data-copy="now-stamp" aria-label="复制当前时间戳" title="复制当前时间戳"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+            <button type="button" id="now-use" class="outline">使用当前时间</button>
+        </div>
+        <div class="duo">
+            <div class="sheet padded">
+                <h2>时间转换</h2>
+                <label for="time-zone">时区</label>
+                <select class="browser-default" id="time-zone">
+                    <option value="beijing">北京时间 (UTC+8)</option><option value="utc">协调世界时 (UTC)</option>
+                    <option value="local">设备时区</option>
+                </select>
+                <form id="stamp-form">
+                    <label for="stamp-input">Unix 时间戳</label>
+                    <div class="row-input">
+                        <input class="browser-default mono" id="stamp-input" type="text" inputmode="numeric" autocomplete="off" placeholder="输入时间戳">
+                        <select class="browser-default" id="stamp-unit" aria-label="时间戳单位">
+                            <option value="auto">自动识别</option>
+                            <option value="s">秒</option><option value="ms">毫秒</option><option value="us">微秒</option><option value="ns">纳秒</option>
+                        </select>
+                    </div>
+                    <button class="primary" type="submit">转为日期</button>
+                </form>
+                <form id="date-form">
+                    <label for="date-input">日期时间</label>
+                    <input class="browser-default mono" id="date-input" type="text" autocomplete="off" placeholder="2025-01-01 08:00:00">
+                    <button class="primary" type="submit">转为时间戳</button>
+                </form>
+                <p id="time-error" class="error" role="alert"></p>
+            </div>
+            <div class="sheet padded">
+                <div class="split"><h2>转换结果</h2><span id="time-status" class="subtle" role="status"></span></div>
+                <dl class="values" id="time-values">
+                    
+                    <div><dt>所选时区</dt><dd class="mono" id="out-time"></dd><button type="button" class="icon-btn" data-copy="out-time" aria-label="复制所选时区" title="复制所选时区"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+                    
+                    <div><dt>ISO 8601</dt><dd class="mono" id="out-iso"></dd><button type="button" class="icon-btn" data-copy="out-iso" aria-label="复制ISO 8601" title="复制ISO 8601"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+                    
+                    <div><dt>秒</dt><dd class="mono" id="out-s"></dd><button type="button" class="icon-btn" data-copy="out-s" aria-label="复制秒" title="复制秒"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+                    
+                    <div><dt>毫秒</dt><dd class="mono" id="out-ms"></dd><button type="button" class="icon-btn" data-copy="out-ms" aria-label="复制毫秒" title="复制毫秒"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+                    
+                    <div><dt>微秒</dt><dd class="mono" id="out-us"></dd><button type="button" class="icon-btn" data-copy="out-us" aria-label="复制微秒" title="复制微秒"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+                    
+                    <div><dt>纳秒</dt><dd class="mono" id="out-ns"></dd><button type="button" class="icon-btn" data-copy="out-ns" aria-label="复制纳秒" title="复制纳秒"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+                    
+                </dl>
+            </div>
+        </div>
+    </section>
+    <section id="panel-ip" class="tool-panel duo" role="tabpanel" aria-labelledby="tab-ip" hidden>
+        <div class="sheet padded">
+            <h2>IP 地址查询</h2>
+            <form id="ip-form">
+                <label for="ip-input">IPv4 或 IPv6 地址</label>
+                <input class="browser-default mono" type="text" id="ip-input" placeholder="例如 1.1.1.1" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <div class="actions">
+                    <button class="primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg>查询</button>
+                    <button class="outline" id="ip-self" type="button">查询我的公网 IP</button>
+                </div>
+            </form>
+            <p id="ip-error" class="error" role="alert"></p>
+            <p class="note">公网查询由 <a href="https://ipquery.io/developers/api" target="_blank" rel="noreferrer noopener">IPQuery</a> 提供。点击查询后，服务商能看到你的公网 IP 和查询的地址。内网地址只在本地识别。</p>
+            <p class="note">归属地是网络出口的大致位置，可能与实际所在地不同。</p>
+        </div>
+        <div class="sheet padded">
+            <div class="split"><h2>查询结果</h2><span id="ip-status" role="status" class="subtle"></span></div>
+            <div class="empty" id="ip-empty"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"/></svg><span>输入地址或查询当前网络</span></div>
+            <dl class="values" id="ip-values" hidden></dl>
+        </div>
+    </section>
+    <section id="panel-codec" class="tool-panel duo" role="tabpanel" aria-labelledby="tab-codec" hidden>
+        <div class="sheet">
+            <div class="bar"><h2>输入文本</h2>
+                <div class="actions">
+                    <select id="codec-mode" class="browser-default" aria-label="编码方式">
+                        <option value="url">URL 组件</option><option value="base64">Base64</option>
+                    </select>
+                    <button class="icon-btn" id="codec-clear" type="button" aria-label="清空文本" title="清空"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"/></svg></button>
+                </div>
+            </div>
+            <textarea id="codec-input" class="browser-default mono" aria-label="编解码输入" spellcheck="false" placeholder="输入 UTF-8 文本或编码内容"></textarea>
+            <div class="bar bottom"><div class="actions">
+                <button class="primary" type="button" id="codec-encode">编码</button>
+                <button class="outline" type="button" id="codec-decode">解码</button>
+            </div></div>
+        </div>
+        <div class="sheet">
+            <div class="bar"><h2>转换结果</h2><button type="button" class="icon-btn" data-copy="codec-output" aria-label="复制转换结果" title="复制转换结果"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1 M15 5V3H3v12h2"/></svg></button></div>
+            <textarea id="codec-output" class="browser-default mono" aria-label="编解码结果" placeholder="结果显示在这里" readonly></textarea>
+            <div class="bar bottom">
+                <span id="codec-status" role="status" class="subtle"></span>
+                <button type="button" id="codec-swap" disabled><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3 8h17l-4-4 M21 16H4l4 4"/></svg>用作输入</button>
+            </div>
+        </div>
+    </section>
+    <section id="panel-diff" class="tool-panel" role="tabpanel" aria-labelledby="tab-diff" hidden>
+        <div class="duo">
+            
+            <div class="sheet">
+                <div class="bar"><h2>原始文本</h2><button type="button" data-clear="before" aria-label="清空原始文本" title="清空" class="icon-btn"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"/></svg></button></div>
+                <textarea id="before" class="browser-default mono" spellcheck="false" aria-label="原始文本" placeholder="在此粘贴原始文本"></textarea>
+            </div>
+            
+            <div class="sheet">
+                <div class="bar"><h2>修改后文本</h2><button type="button" data-clear="after" aria-label="清空修改后文本" title="清空" class="icon-btn"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"/></svg></button></div>
+                <textarea id="after" class="browser-default mono" spellcheck="false" aria-label="修改后文本" placeholder="在此粘贴修改后文本"></textarea>
+            </div>
+            
+        </div>
+        <div class="diff-controls">
+            <button type="button" class="primary" id="diff-run">开始对比</button>
+            <label class="trim"><input id="diff-trim" type="checkbox"><span>忽略行首尾空格</span></label>
+            <span id="diff-status" role="status" class="subtle"></span>
+        </div>
+        <div id="diff-result" class="sheet mono" role="region" aria-label="逐行差异" tabindex="0" hidden></div>
+    </section>
+    <div id="tools-notice" role="status" hidden></div>
+</main>
+
+
+    
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input" data-index="/search.xml">
+        </div>
+        <div id="searchResult" aria-live="polite"></div>
+    </div>
+</div>
+
+<script defer src="/js/search.js"></script>
+
+    <!-- 白天和黑夜主题 -->
+<div class="stars-con">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>  
+</div>
+
+<script>
+    function switchNightMode() {
+        $('<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>').appendTo($('body')),
+        setTimeout(function () {
+            $('body').hasClass('DarkMode') 
+            ? ($('body').removeClass('DarkMode'), localStorage.setItem('isDark', '0'), $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')) 
+            : ($('body').addClass('DarkMode'), localStorage.setItem('isDark', '1'), $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')),
+            
+            setTimeout(function () {
+            $('.Cuteen_DarkSky').fadeOut(1e3, function () {
+                $(this).remove()
+            })
+            }, 2e3)
+        })
+    }
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!" aria-label="返回顶部">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script defer src="/libs/materialize/materialize.min.js"></script>
+    
+    <script defer src="/libs/aos/aos.js"></script>
+    
+    
+    <script defer src="/js/matery.js?v=2"></script>
+
+    
+    <script type="module" src="/js/tools.js"></script>
+    
+</body>
+
+</html>

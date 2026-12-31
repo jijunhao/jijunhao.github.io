@@ -226,3 +226,12 @@
     article .card .card-image .card-title { padding: 16px; font-size: 20px; line-height: 1.4; }
     #headNav .brand-logo a { display: flex; height: 64px; align-items: center; gap: 7px; }
 }
+
+/* Align inline navigation links with the bar and keep all seven entries on one line. */
+@media (min-width: 993px) {
+    #headNav .nav-menu > li > a { vertical-align: top; }
+}
+
+@media (min-width: 993px) and (max-width: 1140px) {
+    #headNav #navContainer .nav-menu > li > a { padding-inline: clamp(7px, 4vw - 32px, 13px); }
+}
