@@ -1,550 +1,347 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>季俊豪的博客</title>
-  
-  <subtitle>感谢各位的来访</subtitle>
-  <link href="https://jijunhao.github.io/atom.xml" rel="self"/>
-  
-  <link href="https://jijunhao.github.io/"/>
-  <updated>2026-12-31T07:07:45.000Z</updated>
-  <id>https://jijunhao.github.io/</id>
-  
   <author>
     <name>JiJunhao</name>
-    
   </author>
-  
   <generator uri="https://hexo.io/">Hexo</generator>
-  
+  <id>https://jijunhao.github.io/</id>
+  <link href="https://jijunhao.github.io/" rel="alternate"/>
+  <link href="https://jijunhao.github.io/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, JiJunhao</rights>
+  <subtitle>感谢各位的来访</subtitle>
+  <title>季俊豪的博客</title>
+  <updated>2026-12-31T07:07:45.000Z</updated>
   <entry>
-    <title>机器学习论文中公式规范</title>
-    <link href="https://jijunhao.github.io/2024/04/01/article20240401/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="机器学习" scheme="https://jijunhao.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     <id>https://jijunhao.github.io/2024/04/01/article20240401/</id>
+    <link href="https://jijunhao.github.io/2024/04/01/article20240401/"/>
     <published>2024-04-01T15:23:23.000Z</published>
+    <summary>
+      <![CDATA[<p>看一个线性模型就能把几种写法放在一起。</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math]]>
+    </summary>
+    <title>机器学习论文中公式规范</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;p&gt;看一个线性模型就能把几种写法放在一起。&lt;/p&gt;
-&lt;p&gt;&lt;span class=&quot;katex-display&quot;&gt;&lt;span class=&quot;katex&quot;&gt;&lt;span class=&quot;katex-mathml&quot;&gt;&lt;math&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi</summary>
-        
-      
-    
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
-    
-    
-    <category term="机器学习" scheme="https://jijunhao.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    
-    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
-    
   </entry>
-  
   <entry>
-    <title>SCI写作-Abstract</title>
-    <link href="https://jijunhao.github.io/2023/11/05/article20231105/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     <id>https://jijunhao.github.io/2023/11/05/article20231105/</id>
+    <link href="https://jijunhao.github.io/2023/11/05/article20231105/"/>
     <published>2023-11-05T15:23:23.000Z</published>
-    <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;abstract的写作要点&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#abstract的写作要点&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
-    
+    <summary>
+      <![CDATA[<h2 id="abstract的写作要点"]]>
+    </summary>
+    <title>SCI写作-Abstract</title>
+    <updated>2026-12-31T08:50:10.000Z</updated>
   </entry>
-  
   <entry>
-    <title>SCI写作-Conclusion</title>
-    <link href="https://jijunhao.github.io/2023/11/04/article20231104/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     <id>https://jijunhao.github.io/2023/11/04/article20231104/</id>
+    <link href="https://jijunhao.github.io/2023/11/04/article20231104/"/>
     <published>2023-11-04T15:23:23.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="conclusion的写作要点" tabindex="-1">Conclusion的写作要点</h2>
+<p>先回答引言里提出的问题，再挑最能支撑结论的结果，说明适用范围。只在一种数据上做过实验，就把这个条件写进结论。</p>
+<h2 id="和已有工作比较"]]>
+    </summary>
+    <title>SCI写作-Conclusion</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;conclusion的写作要点&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#conclusion的写作要点&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
-    
   </entry>
-  
   <entry>
-    <title>SCI写作-Experiments</title>
-    <link href="https://jijunhao.github.io/2023/11/03/article20231103/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     <id>https://jijunhao.github.io/2023/11/03/article20231103/</id>
+    <link href="https://jijunhao.github.io/2023/11/03/article20231103/"/>
     <published>2023-11-03T15:23:23.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="experiments的写作要点" tabindex="-1">Experiments的写作要点</h2>
+<p>写实验部分时，我习惯先分清每一段要回答的问题。</p>
+<ul>
+<li>实验设置（Experimental]]>
+    </summary>
+    <title>SCI写作-Experiments</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;experiments的写作要点&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#experiments的写作要点&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
-    
   </entry>
-  
   <entry>
-    <title>SCI写作-Method</title>
-    <link href="https://jijunhao.github.io/2023/11/02/article20231102/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     <id>https://jijunhao.github.io/2023/11/02/article20231102/</id>
+    <link href="https://jijunhao.github.io/2023/11/02/article20231102/"/>
     <published>2023-11-02T12:07:03.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="method的写作要点"]]>
+    </summary>
+    <title>SCI写作-Method</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;method的写作要点&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#method的写作要点&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
-    
   </entry>
-  
   <entry>
-    <title>SCI写作-Introduction</title>
-    <link href="https://jijunhao.github.io/2023/11/01/article20231101/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
+    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
     <id>https://jijunhao.github.io/2023/11/01/article20231101/</id>
+    <link href="https://jijunhao.github.io/2023/11/01/article20231101/"/>
     <published>2023-11-01T12:07:03.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="introduction的写作要点"]]>
+    </summary>
+    <title>SCI写作-Introduction</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;introduction的写作要点&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#introduction的写作要点&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/categories/%E5%86%99%E4%BD%9C/"/>
-    
-    
-    <category term="写作" scheme="https://jijunhao.github.io/tags/%E5%86%99%E4%BD%9C/"/>
-    
   </entry>
-  
   <entry>
-    <title>时间序列预测</title>
-    <link href="https://jijunhao.github.io/2023/09/02/article20230902/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="数学建模" scheme="https://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
+    <category term="数学建模" scheme="https://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
     <id>https://jijunhao.github.io/2023/09/02/article20230902/</id>
+    <link href="https://jijunhao.github.io/2023/09/02/article20230902/"/>
     <published>2023-09-02T12:07:03.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="时间序列"]]>
+    </summary>
+    <title>时间序列预测</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;时间序列&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#时间序列&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
-    <category term="数学建模" scheme="https://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
-    
-    
-    <category term="数学建模" scheme="https://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
-    
   </entry>
-  
   <entry>
-    <title>灰色预测</title>
-    <link href="https://jijunhao.github.io/2023/09/01/article20230901/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="数学建模" scheme="https://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
+    <category term="数学建模" scheme="https://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
     <id>https://jijunhao.github.io/2023/09/01/article20230901/</id>
+    <link href="https://jijunhao.github.io/2023/09/01/article20230901/"/>
     <published>2023-09-01T12:07:03.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="灰色预测" tabindex="-1">灰色预测</h2>
+<p>这篇用几个小例子看灰色预测。样本少时可以先试]]>
+    </summary>
+    <title>灰色预测</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;灰色预测&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#灰色预测&quot;&gt;&lt;/a&gt; 灰色预测&lt;/h2&gt;
-&lt;p&gt;这篇用几个小例子看灰色预测。样本少时可以先试</summary>
-        
-      
-    
-    
-    
-    <category term="数学建模" scheme="https://jijunhao.github.io/categories/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
-    
-    
-    <category term="数学建模" scheme="https://jijunhao.github.io/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1/"/>
-    
   </entry>
-  
   <entry>
-    <title>人脸识别任务</title>
-    <link href="https://jijunhao.github.io/2023/04/30/article20230430/"/>
-    <id>https://jijunhao.github.io/2023/04/30/article20230430/</id>
-    <published>2023-04-30T02:07:56.000Z</published>
-    <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;face-recognition&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#face-recognition&quot;&gt;&lt;/a&gt; Face</summary>
-        
-      
-    
-    
-    
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
-    
-    
     <category term="Face" scheme="https://jijunhao.github.io/tags/Face/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Diffusion公式推导和理解</title>
-    <link href="https://jijunhao.github.io/2023/04/28/article20230428/"/>
-    <id>https://jijunhao.github.io/2023/04/28/article20230428/</id>
-    <published>2023-04-28T02:07:56.000Z</published>
+    <id>https://jijunhao.github.io/2023/04/30/article20230430/</id>
+    <link href="https://jijunhao.github.io/2023/04/30/article20230430/"/>
+    <published>2023-04-30T02:07:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="face-recognition" tabindex="-1">Face]]>
+    </summary>
+    <title>人脸识别任务</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;blockquote&gt;
-&lt;p&gt;参考文献：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://lilianweng.github.io/posts/2021-07-11-diffusion-models/&quot;&gt;What are Diffusion</summary>
-        
-      
-    
-    
-    
+  </entry>
+  <entry>
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="论文阅读" scheme="https://jijunhao.github.io/categories/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/"/>
-    
-    
     <category term="Diffusion" scheme="https://jijunhao.github.io/tags/Diffusion/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>概率估计方法</title>
-    <link href="https://jijunhao.github.io/2023/04/18/article20230418/"/>
-    <id>https://jijunhao.github.io/2023/04/18/article20230418/</id>
-    <published>2023-04-18T10:07:56.000Z</published>
+    <id>https://jijunhao.github.io/2023/04/28/article20230428/</id>
+    <link href="https://jijunhao.github.io/2023/04/28/article20230428/"/>
+    <published>2023-04-28T02:07:56.000Z</published>
+    <summary>
+      <![CDATA[<blockquote>
+<p>参考文献：</p>
+<p><a href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/">What are Diffusion]]>
+    </summary>
+    <title>Diffusion公式推导和理解</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;概率估计方法&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#概率估计方法&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
+  </entry>
+  <entry>
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="人工智能" scheme="https://jijunhao.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
-    
-    
     <category term="机器学习" scheme="https://jijunhao.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    
+    <id>https://jijunhao.github.io/2023/04/18/article20230418/</id>
+    <link href="https://jijunhao.github.io/2023/04/18/article20230418/"/>
+    <published>2023-04-18T10:07:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="概率估计方法"]]>
+    </summary>
+    <title>概率估计方法</title>
+    <updated>2026-12-31T07:07:45.000Z</updated>
   </entry>
-  
   <entry>
-    <title>计算机视觉任务(二)</title>
-    <link href="https://jijunhao.github.io/2023/04/13/article20230413/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="计算机视觉" scheme="https://jijunhao.github.io/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/"/>
+    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
+    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
+    <category term="CV" scheme="https://jijunhao.github.io/tags/CV/"/>
     <id>https://jijunhao.github.io/2023/04/13/article20230413/</id>
+    <link href="https://jijunhao.github.io/2023/04/13/article20230413/"/>
     <published>2023-04-13T04:07:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="generative-models" tabindex="-1">Generative Models</h2>
+<p>给定一批样本，希望学到近似真实数据分布的模型 <span class="katex"><span]]>
+    </summary>
+    <title>计算机视觉任务(二)</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;generative-models&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#generative-models&quot;&gt;&lt;/a&gt; Generative Models&lt;/h2&gt;
-&lt;p&gt;给定一批样本，希望学到近似真实数据分布的模型</summary>
-        
-      
-    
-    
-    
-    <category term="计算机视觉" scheme="https://jijunhao.github.io/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/"/>
-    
-    
-    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
-    
-    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
-    
-    <category term="CV" scheme="https://jijunhao.github.io/tags/CV/"/>
-    
   </entry>
-  
   <entry>
-    <title>计算机视觉任务(一)</title>
-    <link href="https://jijunhao.github.io/2023/04/12/article20230412/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="计算机视觉" scheme="https://jijunhao.github.io/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/"/>
+    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
+    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
+    <category term="CV" scheme="https://jijunhao.github.io/tags/CV/"/>
     <id>https://jijunhao.github.io/2023/04/12/article20230412/</id>
+    <link href="https://jijunhao.github.io/2023/04/12/article20230412/"/>
     <published>2023-04-12T15:07:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="1-图像分类image-classification" tabindex="-1">1. 图像分类(Image]]>
+    </summary>
+    <title>计算机视觉任务(一)</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;1-图像分类image-classification&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#1-图像分类image-classification&quot;&gt;&lt;/a&gt; 1. 图像分类(Image</summary>
-        
-      
-    
-    
-    
-    <category term="计算机视觉" scheme="https://jijunhao.github.io/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/"/>
-    
-    
-    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
-    
-    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
-    
-    <category term="CV" scheme="https://jijunhao.github.io/tags/CV/"/>
-    
   </entry>
-  
   <entry>
-    <title>Zotero-文献管理工具</title>
-    <link href="https://jijunhao.github.io/2023/04/10/article20230410/"/>
-    <id>https://jijunhao.github.io/2023/04/10/article20230410/</id>
-    <published>2023-04-10T02:07:56.000Z</published>
-    <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;p&gt;Zotero 是一款开源文献管理软件。我常用它收集文献、整理附件，再通过文字处理软件的插件插入引文和参考文献。下面记录的是当时用的界面，新版本有些菜单改了名字。&lt;/p&gt;
-&lt;h2 id=&quot;一-安装&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot;</summary>
-        
-      
-    
-    
-    
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="技术工具" scheme="https://jijunhao.github.io/categories/%E6%8A%80%E6%9C%AF%E5%B7%A5%E5%85%B7/"/>
-    
-    
     <category term="技术工具" scheme="https://jijunhao.github.io/tags/%E6%8A%80%E6%9C%AF%E5%B7%A5%E5%85%B7/"/>
-    
     <category term="Zotero" scheme="https://jijunhao.github.io/tags/Zotero/"/>
-    
+    <id>https://jijunhao.github.io/2023/04/10/article20230410/</id>
+    <link href="https://jijunhao.github.io/2023/04/10/article20230410/"/>
+    <published>2023-04-10T02:07:56.000Z</published>
+    <summary>
+      <![CDATA[<p>Zotero 是一款开源文献管理软件。我常用它收集文献、整理附件，再通过文字处理软件的插件插入引文和参考文献。下面记录的是当时用的界面，新版本有些菜单改了名字。</p>
+<h2 id="一-安装" tabindex="-1">一、安装</h2>
+<ol>
+<li>打开]]>
+    </summary>
+    <title>Zotero-文献管理工具</title>
+    <updated>2026-12-31T07:07:45.000Z</updated>
   </entry>
-  
   <entry>
-    <title>PyTorch常用操作</title>
-    <link href="https://jijunhao.github.io/2023/04/09/article20230409/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="Python" scheme="https://jijunhao.github.io/categories/Python/"/>
+    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
+    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
     <id>https://jijunhao.github.io/2023/04/09/article20230409/</id>
+    <link href="https://jijunhao.github.io/2023/04/09/article20230409/"/>
     <published>2023-04-09T02:38:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="数据集加载" tabindex="-1">数据集加载</h2>
+<h3 id="1-网络数据集" tabindex="-1">1. 网络数据集</h3>
+<p>加载数据集：<a]]>
+    </summary>
+    <title>PyTorch常用操作</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;数据集加载&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#数据集加载&quot;&gt;&lt;/a&gt; 数据集加载&lt;/h2&gt;
-&lt;h3 id=&quot;1-网络数据集&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot;</summary>
-        
-      
-    
-    
-    
-    <category term="Python" scheme="https://jijunhao.github.io/categories/Python/"/>
-    
-    
-    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
-    
-    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
-    
   </entry>
-  
   <entry>
-    <title>归一化方法</title>
-    <link href="https://jijunhao.github.io/2023/04/08/article20230408/"/>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="Python" scheme="https://jijunhao.github.io/categories/Python/"/>
+    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
+    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
     <id>https://jijunhao.github.io/2023/04/08/article20230408/</id>
+    <link href="https://jijunhao.github.io/2023/04/08/article20230408/"/>
     <published>2023-04-08T02:38:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="常用归一化方法" tabindex="-1">常用归一化方法</h2>
+<p>我习惯先写出输入形状，再看哪些下标固定、哪些下标一起求均值和方差。以图像张量 <code>(N, C, H, W)</code> 为例，N 是批大小，C 是通道数，H 和 W]]>
+    </summary>
+    <title>归一化方法</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;常用归一化方法&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#常用归一化方法&quot;&gt;&lt;/a&gt; 常用归一化方法&lt;/h2&gt;
-&lt;p&gt;我习惯先写出输入形状，再看哪些下标固定、哪些下标一起求均值和方差。以图像张量 &lt;code&gt;(N, C, H,</summary>
-        
-      
-    
-    
-    
-    <category term="Python" scheme="https://jijunhao.github.io/categories/Python/"/>
-    
-    
-    <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
-    
-    <category term="PyTorch" scheme="https://jijunhao.github.io/tags/PyTorch/"/>
-    
   </entry>
-  
   <entry>
-    <title>显卡驱动+cuda+cudnn+深度学习框架</title>
-    <link href="https://jijunhao.github.io/2023/03/25/article20230325/"/>
-    <id>https://jijunhao.github.io/2023/03/25/article20230325/</id>
-    <published>2023-03-25T02:38:56.000Z</published>
-    <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;安装概览&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#安装概览&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="Linux" scheme="https://jijunhao.github.io/categories/Linux/"/>
-    
-    
     <category term="Linux" scheme="https://jijunhao.github.io/tags/Linux/"/>
-    
     <category term="Python" scheme="https://jijunhao.github.io/tags/Python/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Word论文排版</title>
-    <link href="https://jijunhao.github.io/2023/03/24/article20230324/"/>
-    <id>https://jijunhao.github.io/2023/03/24/article20230324/</id>
-    <published>2023-03-24T11:38:56.000Z</published>
+    <id>https://jijunhao.github.io/2023/03/25/article20230325/</id>
+    <link href="https://jijunhao.github.io/2023/03/25/article20230325/"/>
+    <published>2023-03-25T02:38:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="安装概览" tabindex="-1">安装概览</h2>
+<p>先确定要运行哪个版本的框架，再决定要装哪些组件。我以前容易把三个版本号看混。</p>
+<ul>
+<li><code>nvidia-smi</code> 顶部的 CUDA Version]]>
+    </summary>
+    <title>显卡驱动+cuda+cudnn+深度学习框架</title>
     <updated>2026-12-31T07:07:45.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;word论文排版&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#word论文排版&quot;&gt;&lt;/a&gt;</summary>
-        
-      
-    
-    
-    
+  </entry>
+  <entry>
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="技术工具" scheme="https://jijunhao.github.io/categories/%E6%8A%80%E6%9C%AF%E5%B7%A5%E5%85%B7/"/>
-    
-    
     <category term="Word" scheme="https://jijunhao.github.io/tags/Word/"/>
-    
+    <id>https://jijunhao.github.io/2023/03/24/article20230324/</id>
+    <link href="https://jijunhao.github.io/2023/03/24/article20230324/"/>
+    <published>2023-03-24T11:38:56.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="word论文排版"]]>
+    </summary>
+    <title>Word论文排版</title>
+    <updated>2026-12-31T07:07:45.000Z</updated>
   </entry>
-  
   <entry>
-    <title>Git操作指南</title>
-    <link href="https://jijunhao.github.io/2023/03/23/article20230323/"/>
-    <id>https://jijunhao.github.io/2023/03/23/article20230323/</id>
-    <published>2023-03-23T11:38:56.000Z</published>
-    <updated>2026-12-31T07:15:44.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;参考文献&lt;/strong&gt;&lt;br&gt;
-&lt;a href=&quot;https://docs.github.com/&quot;&gt;GitHub docs&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id=&quot;git操作指南&quot;&gt;&lt;a</summary>
-        
-      
-    
-    
-    
+    <author>
+      <name>JiJunhao</name>
+    </author>
     <category term="技术工具" scheme="https://jijunhao.github.io/categories/%E6%8A%80%E6%9C%AF%E5%B7%A5%E5%85%B7/"/>
-    
-    
     <category term="Git" scheme="https://jijunhao.github.io/tags/Git/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Hexo博客搭建进阶版</title>
-    <link href="https://jijunhao.github.io/2023/03/18/article20230318/"/>
-    <id>https://jijunhao.github.io/2023/03/18/article20230318/</id>
-    <published>2023-03-18T12:03:17.000Z</published>
+    <id>https://jijunhao.github.io/2023/03/23/article20230323/</id>
+    <link href="https://jijunhao.github.io/2023/03/23/article20230323/"/>
+    <published>2023-03-23T11:38:56.000Z</published>
+    <summary>
+      <![CDATA[<blockquote>
+<p><strong>参考文献</strong><br>
+<a href="https://docs.github.com/">GitHub docs</a></p>
+</blockquote>
+<h2 id="git操作指南"]]>
+    </summary>
+    <title>Git操作指南</title>
     <updated>2026-12-31T07:15:44.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h2 id=&quot;为什么选择-gitlab&quot;&gt;&lt;a class=&quot;markdownIt-Anchor&quot; href=&quot;#为什么选择-gitlab&quot;&gt;&lt;/a&gt; 为什么选择 GitLab&lt;/h2&gt;
-&lt;p&gt;我当时想换台电脑也能写博客，提交 Markdown</summary>
-        
-      
-    
-    
-    
-    <category term="博客" scheme="https://jijunhao.github.io/categories/%E5%8D%9A%E5%AE%A2/"/>
-    
-    
-    <category term="Hexo" scheme="https://jijunhao.github.io/tags/Hexo/"/>
-    
   </entry>
-  
+  <entry>
+    <author>
+      <name>JiJunhao</name>
+    </author>
+    <category term="博客" scheme="https://jijunhao.github.io/categories/%E5%8D%9A%E5%AE%A2/"/>
+    <category term="Hexo" scheme="https://jijunhao.github.io/tags/Hexo/"/>
+    <id>https://jijunhao.github.io/2023/03/18/article20230318/</id>
+    <link href="https://jijunhao.github.io/2023/03/18/article20230318/"/>
+    <published>2023-03-18T12:03:17.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="为什么选择-gitlab" tabindex="-1">为什么选择 GitLab</h2>
+<p>我当时想换台电脑也能写博客，提交 Markdown 后让服务器生成网页。GitLab CI 和 GitHub Actions 都能做到。这里记录 GitLab]]>
+    </summary>
+    <title>Hexo博客搭建进阶版</title>
+    <updated>2026-12-31T07:15:44.000Z</updated>
+  </entry>
 </feed>

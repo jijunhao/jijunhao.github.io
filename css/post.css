@@ -88,8 +88,41 @@
     font-size: 1.4rem;
 }
 
-/* Mobile reading uses the available width, including on posts without a TOC. */
+#articleContent .paper-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    background: rgba(42, 170, 127, .09);
+    border: 1px solid #42b98360;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #107959;
+    text-decoration: none;
+}
+body.DarkMode #articleContent .paper-link { color: #76dcb2; }
+
+#articleContent .paper-toggle {
+    margin-left: 12px;
+    padding: 10px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+#articleContent .paper-toggle:focus-visible { outline: 2px solid currentColor; }
+#articleContent .paper-preview {
+    display: block;
+    width: 100%;
+    height: 550px;
+    margin-top: 8px;
+    border: 0;
+}
+
 @media (max-width: 992px) {
+    #articleContent .paper-toggle { display: none; }
     .bg-cover.post-cover {
         height: auto !important;
         min-height: clamp(210px, 32vh, 360px);
@@ -155,7 +188,6 @@
     #articleContent h2 { font-size: 22px; }
     #articleContent h3 { font-size: 19px; }
     #articleContent h4 { font-size: 17px; }
-    #articleContent .markdownIt-Anchor { padding: 0; }
 
     #articleContent { overflow-wrap: anywhere; font-size: 16px; }
     #articleContent p, #articleContent :is(ul, ol) li { font-size: 16px; line-height: 1.8; }
@@ -163,22 +195,6 @@
     #articleContent :is(ol, ul) { padding-left: 1.4em !important; }
     #articleContent :is(video, iframe, embed, object) { max-width: 100%; }
     #articleContent .row { margin-inline: 0; }
-    #articleContent .paper-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 0 14px;
-        background: rgba(42, 170, 127, .09);
-        border: 1px solid #42b98360;
-        border-radius: 8px;
-        font-size: 15px;
-        color: #107959;
-        text-decoration: none;
-    }
-    #articleContent .paper-link[hidden] { display: none; }
-    body.DarkMode #articleContent .paper-link { color: #76dcb2; }
-
     /* Pan only the wide block. Keep text and the viewport in place. */
     #articleContent :is(pre, table, .katex-display) {
         max-width: 100%;

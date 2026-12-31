@@ -15,7 +15,24 @@ $(function () {
     const mobile = window.matchMedia('(max-width: 992px)');
 
     /*菜单切换*/
-    $('.sidenav').sidenav();
+    const drawer = document.getElementById('mobile-nav');
+    const trigger = document.querySelector('[aria-controls="mobile-nav"]');
+    const navigation = M.Sidenav.init(drawer, {
+        onOpenStart() {
+            drawer.inert = false;
+            trigger.setAttribute('aria-expanded', 'true');
+        },
+        onOpenEnd() { drawer.querySelector('a')?.focus({ preventScroll: true }); },
+        onCloseStart() {
+            drawer.inert = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.focus({ preventScroll: true });
+        }
+    });
+    document.addEventListener('keydown', event => {
+        if (navigation.isOpen && event.key === 'Escape') navigation.close();
+    });
+    mobile.addEventListener('change', () => navigation.close());
 
     /* 修复文章卡片 div 的宽度. */
     let fixPostCardWidth = function (srcId, targetId) {
@@ -74,17 +91,35 @@ $(function () {
     let articleInit = function () {
         $('#articleContent a').attr('target', '_blank');
 
-        // Mobile browsers often show only a blank box for embedded PDFs.
-        const papers = Array.from(document.querySelectorAll('#articleContent .paper-link template'),
-            template => [template.parentElement, template.content.firstElementChild]);
-        if (papers.length) {
-            const updatePapers = () => papers.forEach(([link, preview]) => {
-                if (mobile.matches) preview.remove();
-                else link.after(preview);
-                link.hidden = !mobile.matches;
+        // A normal link always works, including on mobile and without a PDF viewer.
+        // Start a desktop preview only when the reader asks for that paper.
+        for (const link of document.querySelectorAll('#articleContent a.paper-link')) {
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'paper-toggle';
+            const preview = document.createElement('iframe');
+            const paper = new URL(link.href).pathname.split('/').pop();
+            preview.title = '论文预览 ' + paper;
+            link.setAttribute('aria-label', '打开论文 PDF ' + paper);
+            preview.className = 'paper-preview';
+            preview.referrerPolicy = 'no-referrer';
+            function collapse() {
+                preview.remove();
+                toggle.textContent = '预览 PDF';
+                toggle.setAttribute('aria-label', '预览 PDF ' + paper);
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+            collapse();
+            toggle.addEventListener('click', () => {
+                if (preview.isConnected) return collapse();
+                preview.src = link.href;
+                toggle.after(preview);
+                toggle.textContent = '收起预览';
+                toggle.setAttribute('aria-label', '收起预览 ' + paper);
+                toggle.setAttribute('aria-expanded', 'true');
             });
-            updatePapers();
-            mobile.addEventListener('change', updatePapers);
+            link.after(toggle);
+            mobile.addEventListener('change', collapse);
         }
 
         const toc = document.querySelector('.mobile-toc');
@@ -147,8 +182,6 @@ $(function () {
     };
     articleInit();
 
-    $('.modal').modal();
-
     /*回到顶部*/
     $('#backTop').click(function () {
         $('body,html').animate({scrollTop: 0}, 400);
@@ -203,23 +236,43 @@ $(function () {
             }
     });
 
-    // 初始化加载 tooltipped.
-    $('.tooltipped').tooltip();
+    // Use native tooltips, including a text alternative for icon-only links.
+    for (const link of document.querySelectorAll('.tooltipped[data-tooltip]')) {
+        link.title = link.dataset.tooltip;
+        if (!link.textContent.trim() && !link.hasAttribute('aria-label')) {
+            link.setAttribute('aria-label', link.title);
+        }
+    }
 });
 
-//黑夜模式提醒开启功能
-setTimeout(function () {
-    if ((new Date().getHours() >= 19 || new Date().getHours() < 7) && !$('body').hasClass('DarkMode')) {
-        let toastHTML = '<span style="color:#97b8b2;border-radius: 10px;>' + '<i class="fa fa-bellaria-hidden="true"></i>晚上使用深色模式阅读更好哦。(ﾟ▽ﾟ)</span>'
-        M.toast({ html: toastHTML })
+function applyNightMode(dark) {
+    document.body.classList.toggle('DarkMode', dark);
+    const icon = document.getElementById('sum-moon-icon');
+    icon.classList.toggle('fa-sun', dark);
+    icon.classList.toggle('fa-moon', !dark);
+}
+
+let dark = false;
+try { dark = localStorage.getItem('isDark') === '1'; } catch { /* Storage is optional. */ }
+applyNightMode(dark);
+
+function switchNightMode() {
+    const next = !document.body.classList.contains('DarkMode');
+    if (matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)').matches) {
+        const sky = document.createElement('div');
+        sky.className = 'Cuteen_DarkSky';
+        sky.setAttribute('aria-hidden', 'true');
+        sky.appendChild(document.createElement('div')).className = 'Cuteen_DarkPlanet';
+        document.body.append(sky);
+        setTimeout(() => $(sky).fadeOut(1000, () => sky.remove()), 2000);
+    }
+    applyNightMode(next);
+    try { localStorage.setItem('isDark', next ? '1' : '0'); } catch { /* Keep this page usable. */ }
+}
+
+setTimeout(() => {
+    const hour = new Date().getHours();
+    if ((hour >= 19 || hour < 7) && !document.body.classList.contains('DarkMode')) {
+        new M.Toast({ text: '晚上使用深色模式阅读更好哦。(ﾟ▽ﾟ)' });
     }
 }, 2200);
-
-//黑夜模式判断
-if (localStorage.getItem('isDark') === '1') {
-    document.body.classList.add('DarkMode');
-    $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')
-} else {
-    document.body.classList.remove('DarkMode');
-    $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')
-}

@@ -33,14 +33,14 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css?v=3">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=4">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
 
 
 
-    <link rel="stylesheet" href="/css/post.css?v=2">
+    <link rel="stylesheet" href="/css/post.css?v=3">
 
 
 
@@ -48,9 +48,7 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -68,7 +66,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-expanded="false" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -161,11 +159,11 @@
 </ul>
 
 
-<div id="mobile-nav" class="side-nav sidenav">
+<div id="mobile-nav" inert class="side-nav sidenav">
 
     <div class="mobile-head bg-color">
         
-        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        <img src="/medias/logo.png" class="logo-img circle responsive-img" alt="">
         
         <div class="logo-name">季俊豪的博客</div>
         <div class="logo-desc">
@@ -422,9 +420,6 @@
 
 
         
-        <!-- 是否加载使用自带的 prismjs. -->
-        <link rel="stylesheet" href="/libs/prism/prism.css">
-        
 
 
         
@@ -432,52 +427,51 @@
         <div class="card-content article-card-content">
             
             <div id="articleContent">
-                
-                <h2 id="face-recognition"><a class="markdownIt-Anchor" href="#face-recognition"></a> Face Recognition</h2>
+                <h2 id="face-recognition" tabindex="-1">Face Recognition</h2>
 <p>人脸识别里最容易混的是验证和辨认。前者回答“两张脸是不是同一个人”，后者回答“图库中谁最可能和这张脸对应”。检测和对齐常用来预处理图像，本身不做身份判断。</p>
-<h2 id="robust-face-recognition"><a class="markdownIt-Anchor" href="#robust-face-recognition"></a> Robust Face Recognition</h2>
+<h2 id="robust-face-recognition" tabindex="-1">Robust Face Recognition</h2>
 <p>鲁棒人脸识别是在无约束环境中执行识别的任务，其中人脸图像的视角、尺度、姿态、光照和表情存在变化。</p>
-<h2 id="face-detection"><a class="markdownIt-Anchor" href="#face-detection"></a> Face Detection</h2>
+<h2 id="face-detection" tabindex="-1">Face Detection</h2>
 <p>人脸检测是一项计算机视觉任务，涉及在数字图像或视频中自动识别和定位人脸。它是许多应用程序的基础技术，如人脸识别、人脸跟踪和面部分析。</p>
-<h2 id="facial-landmark-detection"><a class="markdownIt-Anchor" href="#facial-landmark-detection"></a> Facial Landmark Detection</h2>
+<h2 id="facial-landmark-detection" tabindex="-1">Facial Landmark Detection</h2>
 <p>人脸关键点检测是一项计算机视觉任务，涉及检测和定位人脸上特定的点或关键点，如眼睛、鼻子、嘴巴和下巴。其目标是在实时的人脸图像或视频中准确地识别这些关键点，并将它们用于各种应用，如人脸识别、面部表情分析和头部姿态估计。</p>
-<h2 id="face-swapping"><a class="markdownIt-Anchor" href="#face-swapping"></a> Face Swapping</h2>
+<h2 id="face-swapping" tabindex="-1">Face Swapping</h2>
 <p>人脸交换指的是在保持身体和环境背景不变的情况下，在图像或视频中交换人脸的任务。</p>
-<h2 id="face-verification"><a class="markdownIt-Anchor" href="#face-verification"></a> Face Verification</h2>
+<h2 id="face-verification" tabindex="-1">Face Verification</h2>
 <p>人脸验证通常是一对一比较。给定两张人脸，计算特征相似度，再与阈值比较。改变阈值会同时影响误接受和误拒绝的比例。</p>
-<h2 id="face-generation"><a class="markdownIt-Anchor" href="#face-generation"></a> Face Generation</h2>
+<h2 id="face-generation" tabindex="-1">Face Generation</h2>
 <p>人脸生成是用模型合成新的人脸图像。也可以指定姿态、表情等条件，再让模型生成符合条件的样本。</p>
-<h2 id="face-alignment"><a class="markdownIt-Anchor" href="#face-alignment"></a> Face Alignment</h2>
+<h2 id="face-alignment" tabindex="-1">Face Alignment</h2>
 <p>人脸对齐是指在数字图像中识别人脸的几何结构，并尝试基于平移、缩放和旋转获得人脸的规范对齐的任务。</p>
-<h2 id="face-reconstruction"><a class="markdownIt-Anchor" href="#face-reconstruction"></a> Face Reconstruction</h2>
+<h2 id="face-reconstruction" tabindex="-1">Face Reconstruction</h2>
 <p>人脸重建是从图像中恢复面部几何形状的任务。</p>
-<h2 id="face-anti-spoofing"><a class="markdownIt-Anchor" href="#face-anti-spoofing"></a> Face Anti-Spoofing</h2>
+<h2 id="face-anti-spoofing" tabindex="-1">Face Anti-Spoofing</h2>
 <p>人脸呈现攻击检测（常称活体检测）要区分真实呈现和照片、屏幕回放、面具等仿冒呈现。它和身份验证回答的是两个问题，前者判断呈现是否真实，后者比较身份是否匹配。</p>
-<h2 id="face-identification"><a class="markdownIt-Anchor" href="#face-identification"></a> Face Identification</h2>
+<h2 id="face-identification" tabindex="-1">Face Identification</h2>
 <p>人脸辨认通常是一对多检索。闭集任务假定待查询的人就在图库里，开放集任务还要允许返回“库中没有匹配对象”。</p>
-<h2 id="facial-inpainting"><a class="markdownIt-Anchor" href="#facial-inpainting"></a> Facial Inpainting</h2>
+<h2 id="facial-inpainting" tabindex="-1">Facial Inpainting</h2>
 <p>人脸修复（或面部完成）是指为人脸图像中缺失的像素生成合理的面部结构的任务。</p>
-<h2 id="face-hallucination"><a class="markdownIt-Anchor" href="#face-hallucination"></a> Face Hallucination</h2>
+<h2 id="face-hallucination" tabindex="-1">Face Hallucination</h2>
 <p>人脸超分辨率从低分辨率图像估计高分辨率图像。生成的高频细节未必与原来的真实细节一致。</p>
-<h2 id="facial-expression-recognition-fer"><a class="markdownIt-Anchor" href="#facial-expression-recognition-fer"></a> Facial Expression Recognition (FER)</h2>
+<h2 id="facial-expression-recognition-fer" tabindex="-1">Facial Expression Recognition (FER)</h2>
 <p>面部表情识别对图片或视频中可见的表情进行分类。数据集里的表情标签不能直接代表当事人的真实情绪。</p>
-<h2 id="facial-action-unit-detection"><a class="markdownIt-Anchor" href="#facial-action-unit-detection"></a> Facial Action Unit Detection</h2>
+<h2 id="facial-action-unit-detection" tabindex="-1">Facial Action Unit Detection</h2>
 <p>面部动作单元检测是从面部视频中检测动作单元的任务，例如嘴唇紧缩和面颊抬高。</p>
-<h2 id="age-estimation"><a class="markdownIt-Anchor" href="#age-estimation"></a> Age Estimation</h2>
+<h2 id="age-estimation" tabindex="-1">Age Estimation</h2>
 <p>年龄估计是从图像或其他类型的数据中估计一个人的年龄的任务。</p>
-<h2 id="gender-prediction"><a class="markdownIt-Anchor" href="#gender-prediction"></a> Gender Prediction</h2>
+<h2 id="gender-prediction" tabindex="-1">Gender Prediction</h2>
 <p>这类分类器学习数据集中的性别标签。外貌与标签的对应受标注方式和样本分布影响，不能据此确定个人的性别认同。</p>
-<h2 id="age-and-gender-classification"><a class="markdownIt-Anchor" href="#age-and-gender-classification"></a> Age And Gender Classification</h2>
+<h2 id="age-and-gender-classification" tabindex="-1">Age And Gender Classification</h2>
 <p>常见做法是共享一个特征提取网络，用两个分类头分别预测数据集标注的年龄段和性别类别。</p>
-<h2 id="face-sketch-synthesis"><a class="markdownIt-Anchor" href="#face-sketch-synthesis"></a> Face Sketch Synthesis</h2>
+<h2 id="face-sketch-synthesis" tabindex="-1">Face Sketch Synthesis</h2>
 <p>人脸素描合成是从输入的人脸照片中生成素描的任务。</p>
-<h2 id="facial-attribute-classification"><a class="markdownIt-Anchor" href="#facial-attribute-classification"></a> Facial Attribute Classification</h2>
+<h2 id="facial-attribute-classification" tabindex="-1">Facial Attribute Classification</h2>
 <p>面部属性分类是对面部图像的各种属性进行分类的任务，例如是否有胡须、是否戴帽子等。</p>
-<h2 id="facial-beauty-prediction"><a class="markdownIt-Anchor" href="#facial-beauty-prediction"></a> Facial Beauty Prediction</h2>
+<h2 id="facial-beauty-prediction" tabindex="-1">Facial Beauty Prediction</h2>
 <p>面部美感预测拟合一组评分者对图像给出的主观分数，结果取决于样本和评分群体。</p>
-<h2 id="3d-facial-expression-recognition"><a class="markdownIt-Anchor" href="#3d-facial-expression-recognition"></a> 3D Facial Expression Recognition</h2>
+<h2 id="3d-facial-expression-recognition" tabindex="-1">3D Facial Expression Recognition</h2>
 <p>三维面部表情识别利用深度图、点云或三维网格等几何信息判断表情。</p>
-<h2 id="face-image-retrieval"><a class="markdownIt-Anchor" href="#face-image-retrieval"></a> Face Image Retrieval</h2>
+<h2 id="face-image-retrieval" tabindex="-1">Face Image Retrieval</h2>
 <p>人脸图像检索是根据给定的标准（例如身份）检索与查询相似的人脸，并根据它们与查询的距离对它们进行排名的任务。</p>
 
                 
@@ -527,8 +521,13 @@
 
     <script async defer>
       document.addEventListener("copy", function (e) {
-        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
-        M.toast({html: toastHTML})
+        const toast = new M.Toast({ text: '复制成功，请遵循本文的转载规则' });
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'btn-flat toast-action';
+        action.textContent = '查看';
+        action.addEventListener('click', navToReprintStatement);
+        toast.el.appendChild(action);
       });
 
       function navToReprintStatement() {
@@ -847,19 +846,19 @@
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+<dialog id="searchModal" class="modal" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
-            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" autofocus aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
     </div>
-</div>
+</dialog>
 
-<script defer src="/js/search.js"></script>
+<script defer src="/js/search.js?v=2"></script>
 
     <!-- 白天和黑夜主题 -->
 <div class="stars-con">
@@ -867,23 +866,6 @@
     <div id="stars2"></div>
     <div id="stars3"></div>  
 </div>
-
-<script>
-    function switchNightMode() {
-        $('<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>').appendTo($('body')),
-        setTimeout(function () {
-            $('body').hasClass('DarkMode') 
-            ? ($('body').removeClass('DarkMode'), localStorage.setItem('isDark', '0'), $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')) 
-            : ($('body').addClass('DarkMode'), localStorage.setItem('isDark', '1'), $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')),
-            
-            setTimeout(function () {
-            $('.Cuteen_DarkSky').fadeOut(1e3, function () {
-                $(this).remove()
-            })
-            }, 2e3)
-        })
-    }
-</script>
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
@@ -893,18 +875,16 @@
 </div>
 
 
-    <script defer src="/libs/materialize/materialize.min.js"></script>
+    <script defer src="/libs/materialize/ui.min.js"></script>
     
     <script defer src="/libs/aos/aos.js"></script>
     
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js?v=2"></script>
+    <script defer src="/js/matery.js?v=3"></script>
 
     
-    
-
     
         <script defer type="text/javascript" src="/js/tw_cn.js"></script>
         <script type="text/javascript">

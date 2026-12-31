@@ -48,7 +48,7 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css?v=3">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=4">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
@@ -56,9 +56,7 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -76,7 +74,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-expanded="false" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -169,11 +167,11 @@
 </ul>
 
 
-<div id="mobile-nav" class="side-nav sidenav">
+<div id="mobile-nav" inert class="side-nav sidenav">
 
     <div class="mobile-head bg-color">
         
-        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        <img src="/medias/logo.png" class="logo-img circle responsive-img" alt="">
         
         <div class="logo-name">季俊豪的博客</div>
         <div class="logo-desc">
@@ -777,19 +775,19 @@
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+<dialog id="searchModal" class="modal" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
-            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" autofocus aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
     </div>
-</div>
+</dialog>
 
-<script defer src="/js/search.js"></script>
+<script defer src="/js/search.js?v=2"></script>
 
     <!-- 白天和黑夜主题 -->
 <div class="stars-con">
@@ -797,23 +795,6 @@
     <div id="stars2"></div>
     <div id="stars3"></div>  
 </div>
-
-<script>
-    function switchNightMode() {
-        $('<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>').appendTo($('body')),
-        setTimeout(function () {
-            $('body').hasClass('DarkMode') 
-            ? ($('body').removeClass('DarkMode'), localStorage.setItem('isDark', '0'), $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')) 
-            : ($('body').addClass('DarkMode'), localStorage.setItem('isDark', '1'), $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')),
-            
-            setTimeout(function () {
-            $('.Cuteen_DarkSky').fadeOut(1e3, function () {
-                $(this).remove()
-            })
-            }, 2e3)
-        })
-    }
-</script>
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
@@ -823,7 +804,7 @@
 </div>
 
 
-    <script defer src="/libs/materialize/materialize.min.js"></script>
+    <script defer src="/libs/materialize/ui.min.js"></script>
     
     <script defer src="/libs/masonry/masonry.pkgd.min.js"></script>
     
@@ -832,11 +813,9 @@
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js?v=2"></script>
+    <script defer src="/js/matery.js?v=3"></script>
 
     
-    
-
     
         <script defer type="text/javascript" src="/js/tw_cn.js"></script>
         <script type="text/javascript">

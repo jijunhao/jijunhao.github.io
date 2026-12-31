@@ -33,7 +33,7 @@
 <link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
 
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
-<link rel="stylesheet" type="text/css" href="/css/my.css?v=3">
+<link rel="stylesheet" type="text/css" href="/css/my.css?v=4">
 <link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
 
 
@@ -41,7 +41,7 @@
 
 
     <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
-    <link rel="stylesheet" href="/css/post.css?v=2">
+    <link rel="stylesheet" href="/css/post.css?v=3">
 
 
 
@@ -50,9 +50,7 @@
     <script defer src="/libs/jquery/jquery-3.6.0.min.js"></script>
     
     
-<meta name="generator" content="Hexo 6.3.0">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="季俊豪的博客" type="application/atom+xml">
 </head>
 
 
@@ -70,7 +68,7 @@
             </div>
             
 
-<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<a href="#" data-target="mobile-nav" aria-controls="mobile-nav" aria-expanded="false" aria-label="打开菜单" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
 <ul class="right nav-menu">
   
   <li class="hide-on-med-and-down nav-item">
@@ -163,11 +161,11 @@
 </ul>
 
 
-<div id="mobile-nav" class="side-nav sidenav">
+<div id="mobile-nav" inert class="side-nav sidenav">
 
     <div class="mobile-head bg-color">
         
-        <img src="/medias/logo.png" class="logo-img circle responsive-img">
+        <img src="/medias/logo.png" class="logo-img circle responsive-img" alt="">
         
         <div class="logo-name">季俊豪的博客</div>
         <div class="logo-desc">
@@ -430,8 +428,8 @@
 
 
         
-        <!-- 是否加载使用自带的 prismjs. -->
-        <link rel="stylesheet" href="/libs/prism/prism.css">
+        <!-- Hexo renders the syntax tokens at build time. -->
+        <link rel="stylesheet" href="/libs/prism/tomorrow.min.css">
         
 
 
@@ -445,16 +443,15 @@
             </details>
             
             <div id="articleContent">
-                
                 <blockquote>
 <p><strong>参考文献</strong></p>
 <p><a target="_blank" rel="noopener" href="https://repo.anaconda.com/miniconda/">Miniconda 安装包列表</a> · <a target="_blank" rel="noopener" href="https://www.anaconda.com/">Anaconda</a></p>
 </blockquote>
-<h2 id="简介"><a class="markdownIt-Anchor" href="#简介"></a> 简介</h2>
+<h2 id="简介" tabindex="-1">简介</h2>
 <p>Miniconda 和 Anaconda Distribution 都带 conda 和 Python。区别主要在预装的包。Miniconda 先装一个小环境，用什么再装什么。Anaconda Distribution 预装了不少数据分析和可视化工具，下载和安装占用的空间也更多。</p>
 <p>下面用 Miniconda 给每个项目单独建环境。</p>
-<h2 id="1-安装-miniconda"><a class="markdownIt-Anchor" href="#1-安装-miniconda"></a> 1. 安装 Miniconda</h2>
-<h3 id="11-windows下安装"><a class="markdownIt-Anchor" href="#11-windows下安装"></a> 1.1 Windows下安装</h3>
+<h2 id="1-安装-miniconda" tabindex="-1">1. 安装 Miniconda</h2>
+<h3 id="11-windows下安装" tabindex="-1">1.1 Windows下安装</h3>
 <p>在 Windows 系统下安装 Miniconda，可以按照以下步骤进行：</p>
 <ul>
 <li>
@@ -471,7 +468,7 @@
 </li>
 </ul>
 <p>安装后打开 Anaconda Prompt，执行 <code>conda --version</code>。如果要在 PowerShell 里用，可在 Anaconda Prompt 中运行 <code>conda init powershell</code>，然后重新打开 PowerShell。</p>
-<h3 id="12-macos下安装"><a class="markdownIt-Anchor" href="#12-macos下安装"></a> 1.2 macOS下安装</h3>
+<h3 id="12-macos下安装" tabindex="-1">1.2 macOS下安装</h3>
 <p>在 macOS 系统下安装 Miniconda，可以按照以下步骤进行：</p>
 <ul>
 <li>
@@ -485,9 +482,9 @@
 </li>
 </ul>
 <p>记下实际安装目录。安装结束后重新打开终端，用 <code>conda --version</code> 验证。如果用的是 zsh，且提示找不到命令，可按下面的方式初始化。示例假定安装在用户目录的 <code>miniconda3</code> 下。</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token string">"<span class="token environment constant">$HOME</span>/miniconda3/bin/conda"</span> init <span class="token function">zsh</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token string">"<span class="token environment constant">$HOME</span>/miniconda3/bin/conda"</span> init <span class="token function">zsh</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>关掉当前终端，重新打开。使用 Bash 时把 <code>zsh</code> 换成 <code>bash</code>。</p>
-<h3 id="13-linux下安装"><a class="markdownIt-Anchor" href="#13-linux下安装"></a> 1.3 Linux下安装</h3>
+<h3 id="13-linux下安装" tabindex="-1">1.3 Linux下安装</h3>
 <p>在 Linux 下安装 Miniconda，可以按照以下步骤进行：</p>
 <ul>
 <li>
@@ -497,7 +494,7 @@
 <p>打开终端，进入下载目录，执行以下命令，安装 Miniconda：</p>
 </li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">bash</span> Miniconda3-latest-Linux-x86_64.sh<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">bash</span> Miniconda3-latest-Linux-x86_64.sh<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <blockquote>
 <p><strong>注意</strong>：如果你下载的是不同版本的安装程序，文件名也会有所不同，请根据你下载的版本自行更改文件名。</p>
 </blockquote>
@@ -513,7 +510,7 @@
 </li>
 </ul>
 <p>安装完成后，你就可以在终端中使用 conda 命令了，创建环境，安装依赖等操作都可以使用 conda 命令完成。</p>
-<h2 id="2-配置-miniconda"><a class="markdownIt-Anchor" href="#2-配置-miniconda"></a> 2. 配置 Miniconda</h2>
+<h2 id="2-配置-miniconda" tabindex="-1">2. 配置 Miniconda</h2>
 <ul>
 <li>
 <p>打开终端或 Anaconda Prompt（Windows 用户）。</p>
@@ -522,13 +519,13 @@
 <p>创建并激活 conda 环境：</p>
 </li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">--name</span> env_name <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.11</span> pip
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">--name</span> env_name <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.11</span> pip
 conda activate env_name<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <p>这里的 <code>env_name</code> 是你想要创建的环境名称。</p>
 <ul>
 <li>安装所需的包和工具：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">install</span> package_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">install</span> package_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>这里的 package_name 是你想要安装的包名称。</p>
 <ul>
 <li>可以通过修改 .condarc 文件来修改默认的 conda 配置。</li>
@@ -545,90 +542,90 @@ conda activate env_name<span aria-hidden="true" class="line-numbers-rows"><span>
 </ul>
 <p>可运行 <code>conda config --show-sources</code> 核对当前实际读取了哪些文件。</p>
 </blockquote>
-<h2 id="3-常用的-conda-命令"><a class="markdownIt-Anchor" href="#3-常用的-conda-命令"></a> 3. 常用的 conda 命令</h2>
+<h2 id="3-常用的-conda-命令" tabindex="-1">3. 常用的 conda 命令</h2>
 <p>conda 是一个用于包管理和环境管理的工具，可以方便地创建、安装、升级和删除不同的软件包和其依赖项。以下是一些常用的 conda 命令：</p>
 <ul>
 <li>创建一个新的环境：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">--name</span> env_name <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.11</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">--name</span> env_name <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.11</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p><code>env_name</code> 是示例环境名。</p>
 <ul>
 <li>激活一个环境：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda activate env_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda activate env_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p><code>env_name</code> 为你想要激活的环境名称。</p>
 <ul>
 <li>在激活的环境中安装一个软件包：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">install</span> package_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">install</span> package_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p><code>package_name</code> 为你想要安装的软件包名称。</p>
 <ul>
 <li>列出当前环境中安装的所有软件包：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ul>
 <li>列出所有可用的环境：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">env</span> list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">env</span> list<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ul>
 <li>更新 conda：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda update <span class="token parameter variable">-n</span> base conda<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda update <span class="token parameter variable">-n</span> base conda<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ul>
 <li>更新当前环境的软件包，确认变更列表后再继续。</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda update <span class="token parameter variable">--all</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda update <span class="token parameter variable">--all</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ul>
 <li>从环境中删除一个软件包：</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda remove package_name
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda remove package_name
 
 conda remove <span class="token parameter variable">-n</span> env_name package_name<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <p><code>package_name</code> 为你想要删除的软件包名称。</p>
 <ul>
 <li>退出环境</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda deactivate<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda deactivate<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ul>
 <li>删除一个环境</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda remove <span class="token parameter variable">-n</span> env_name <span class="token parameter variable">--all</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda remove <span class="token parameter variable">-n</span> env_name <span class="token parameter variable">--all</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <ul>
 <li>conda清理缓存</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda clean <span class="token parameter variable">-p</span>              <span class="token comment"># 清理未使用的包缓存</span>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda clean <span class="token parameter variable">-p</span>              <span class="token comment"># 清理未使用的包缓存</span>
 conda clean <span class="token parameter variable">-t</span>              <span class="token comment"># 清理下载的包压缩文件</span>
 conda clean <span class="token parameter variable">--all</span> --dry-run <span class="token comment"># 先看会清理哪些缓存</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <ul>
 <li>控制新终端是否自动激活基础环境。以下两条按需要选一条。</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config <span class="token parameter variable">--set</span> auto_activate_base <span class="token boolean">false</span>  <span class="token comment"># 关闭自动激活状态</span>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config <span class="token parameter variable">--set</span> auto_activate_base <span class="token boolean">false</span>  <span class="token comment"># 关闭自动激活状态</span>
 conda config <span class="token parameter variable">--set</span> auto_activate_base <span class="token boolean">true</span>   <span class="token comment"># 开启自动激活</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <ul>
 <li>复制一个环境</li>
 </ul>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">--name</span> new <span class="token parameter variable">--clone</span> old<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">--name</span> new <span class="token parameter variable">--clone</span> old<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>用 <code>conda env list</code> 查看各环境的实际路径，<code>conda config --show envs_dirs</code> 查看候选目录。如果要新增环境目录，可以执行下面的命令。</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config <span class="token parameter variable">--add</span> envs_dirs /path/to/new/envs/folder<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config <span class="token parameter variable">--add</span> envs_dirs /path/to/new/envs/folder<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>把路径换成自己有写权限的目录。<code>envs_dirs</code> 指定的是存放各环境的父目录，修改配置不会自动搬迁现有环境。</p>
-<h2 id="4-conda-换源"><a class="markdownIt-Anchor" href="#4-conda-换源"></a> 4. conda 换源</h2>
+<h2 id="4-conda-换源" tabindex="-1">4. conda 换源</h2>
 <p>先看<a target="_blank" rel="noopener" href="https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/">清华镜像站的 Anaconda 使用说明</a>，确认它提供自己所需的频道和平台。只想试一次时，可以在创建环境的命令里指定频道。</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">-n</span> demo --override-channels <span class="token parameter variable">-c</span> https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.11</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda create <span class="token parameter variable">-n</span> demo --override-channels <span class="token parameter variable">-c</span> https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main <span class="token assign-left variable">python</span><span class="token operator">=</span><span class="token number">3.11</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p><code>--override-channels</code> 只影响这次操作。需要长期调整时，先检查原有配置，再添加需要的频道。</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config --show-sources
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config --show-sources
 conda config <span class="token parameter variable">--show</span> channels
 conda config <span class="token parameter variable">--add</span> channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <p>如果这个地址是刚加的，取消时只移除它。直接删除整个 <code>channels</code> 会把原来配置的其他频道一起清掉。</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config <span class="token parameter variable">--remove</span> channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda config <span class="token parameter variable">--remove</span> channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>conda 频道和 pip 的 PyPI 索引用途不同，不能把 PyPI 的 <code>simple</code> 地址填到 conda 的 <code>channels</code> 里。</p>
-<h2 id="5-导出环境"><a class="markdownIt-Anchor" href="#5-导出环境"></a> 5. 导出环境</h2>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">env</span> <span class="token builtin class-name">export</span> <span class="token parameter variable">-n</span> env_name <span class="token operator">&gt;</span> environment.yaml
+<h2 id="5-导出环境" tabindex="-1">5. 导出环境</h2>
+<pre tabindex="0" class="line-numbers language-bash" data-language="bash"><code class="language-bash">conda <span class="token function">env</span> <span class="token builtin class-name">export</span> <span class="token parameter variable">-n</span> env_name <span class="token operator">></span> environment.yaml
 
 conda <span class="token function">env</span> create <span class="token parameter variable">-n</span> restored <span class="token parameter variable">-f</span> environment.yaml<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <blockquote>
 <p>完整导出时，conda 能识别的 pip 包也会列在 <code>pip:</code> 小节里。把文件发给别人前，检查是否带有本机路径、环境变量或私有源地址。跨平台迁移时，可以用 <code>conda env export --from-history</code> 导出显式安装的 conda 依赖，再单独核对 pip 依赖。详见 <a target="_blank" rel="noopener" href="https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html">conda 环境管理文档</a>。</p>
 </blockquote>
-<h2 id="6-总结"><a class="markdownIt-Anchor" href="#6-总结"></a> 6. 总结</h2>
+<h2 id="6-总结" tabindex="-1">6. 总结</h2>
 <p>使用 conda 时，需要注意以下几点：</p>
 <ol>
 <li><strong>环境隔离</strong>：conda 可以创建虚拟环境来隔离不同的 Python 包和版本。在使用 conda 安装包时，需要确保安装在正确的环境中，以免出现冲突或版本不兼容的问题。可以使用 <code>conda env list</code> 查看当前存在的环境，使用 <code>conda activate env_name</code> 激活指定的环境。</li>
@@ -685,8 +682,13 @@ conda <span class="token function">env</span> create <span class="token paramete
 
     <script async defer>
       document.addEventListener("copy", function (e) {
-        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
-        M.toast({html: toastHTML})
+        const toast = new M.Toast({ text: '复制成功，请遵循本文的转载规则' });
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'btn-flat toast-action';
+        action.textContent = '查看';
+        action.addEventListener('click', navToReprintStatement);
+        toast.el.appendChild(action);
       });
 
       function navToReprintStatement() {
@@ -882,11 +884,6 @@ conda <span class="token function">env</span> create <span class="token paramete
 
 <!-- 代码块功能依赖 -->
 <script defer type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
-
-
-  <!-- 是否加载使用自带的 prismjs. -->
-  <script defer type="text/javascript" src="/libs/prism/prism.js"></script>
-
 
 <!-- 代码语言 -->
 
@@ -1118,19 +1115,19 @@ conda <span class="token function">env</span> create <span class="token paramete
 
 
     <!-- 搜索遮罩框 -->
-<div id="searchModal" class="modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+<dialog id="searchModal" class="modal" aria-label="站内搜索">
     <div class="modal-content">
         <div class="search-header">
             <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
-            <button type="button" class="modal-close hide-on-large-only" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
-            <input type="search" aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+            <button type="button" class="modal-close" aria-label="关闭搜索"><i class="fas fa-times"></i></button>
+            <input type="search" autofocus aria-label="搜索关键词" id="searchInput" name="s" placeholder="请输入搜索的关键字"
                    class="search-input" data-index="/search.xml">
         </div>
         <div id="searchResult" aria-live="polite"></div>
     </div>
-</div>
+</dialog>
 
-<script defer src="/js/search.js"></script>
+<script defer src="/js/search.js?v=2"></script>
 
     <!-- 白天和黑夜主题 -->
 <div class="stars-con">
@@ -1138,23 +1135,6 @@ conda <span class="token function">env</span> create <span class="token paramete
     <div id="stars2"></div>
     <div id="stars3"></div>  
 </div>
-
-<script>
-    function switchNightMode() {
-        $('<div class="Cuteen_DarkSky"><div class="Cuteen_DarkPlanet"></div></div>').appendTo($('body')),
-        setTimeout(function () {
-            $('body').hasClass('DarkMode') 
-            ? ($('body').removeClass('DarkMode'), localStorage.setItem('isDark', '0'), $('#sum-moon-icon').removeClass("fa-sun").addClass('fa-moon')) 
-            : ($('body').addClass('DarkMode'), localStorage.setItem('isDark', '1'), $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')),
-            
-            setTimeout(function () {
-            $('.Cuteen_DarkSky').fadeOut(1e3, function () {
-                $(this).remove()
-            })
-            }, 2e3)
-        })
-    }
-</script>
 
     <!-- 回到顶部按钮 -->
 <div id="backTop" class="top-scroll">
@@ -1164,18 +1144,16 @@ conda <span class="token function">env</span> create <span class="token paramete
 </div>
 
 
-    <script defer src="/libs/materialize/materialize.min.js"></script>
+    <script defer src="/libs/materialize/ui.min.js"></script>
     
     <script defer src="/libs/aos/aos.js"></script>
     
     <script defer src="/libs/scrollprogress/scrollProgress.min.js"></script>
     
     
-    <script defer src="/js/matery.js?v=2"></script>
+    <script defer src="/js/matery.js?v=3"></script>
 
     
-    
-
     
         <script defer type="text/javascript" src="/js/tw_cn.js"></script>
         <script type="text/javascript">

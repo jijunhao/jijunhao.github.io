@@ -2,6 +2,28 @@
 (() => {
     const input = document.getElementById('searchInput');
     const result = document.getElementById('searchResult');
+    const dialog = document.getElementById('searchModal');
+    for (const trigger of document.querySelectorAll('a[href="#searchModal"]')) {
+        trigger.addEventListener('click', event => {
+            event.preventDefault();
+            dialog.showModal();
+            input.focus();
+        });
+    }
+    dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const { left, right, top, bottom } = dialog.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+            dialog.close();
+        }
+    });
+    dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            dialog.close();
+        }
+    });
     let index;
 
     async function loadIndex() {

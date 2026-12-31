@@ -1,3 +1,18 @@
+.Cuteen_DarkSky { pointer-events: none; }
+#searchModal.modal { margin: 0 auto; bottom: auto; top: 10vh; border: 0; }
+#searchModal.modal[open] { display: block; }
+#searchModal::backdrop { background: rgba(0, 0, 0, .5); }
+#searchModal .modal-close {
+    float: right;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 8px;
+    cursor: pointer;
+}
+#searchModal .modal-close:focus-visible { outline: 2px solid currentColor; }
+html:has(#searchModal[open]) { overflow: hidden; }
+
 /* Here is your custom css styles. */
 /* Fall back to native MathML if the formula stylesheet is unavailable. */
 .katex-html { display: none; }
