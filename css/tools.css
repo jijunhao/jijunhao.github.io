@@ -270,7 +270,13 @@ body.DarkMode {
 #workbench .diff-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 18px 0; }
 #workbench .trim span { font-size: 14px; color: var(--muted); padding-left: 28px; }
 #workbench .trim input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
-#workbench #diff-result { overflow: auto; max-height: 62vh; padding: 8px 0; }
+#workbench #diff-result {
+    overflow: auto;
+    max-height: 62vh;
+    padding: 8px 0;
+    /* Leave room for the floating back-to-top button on tall screens. */
+    scroll-margin-bottom: clamp(0px, 50vh - 220px, 64px);
+}
 #workbench .diff-line { display: grid; grid-template-columns: 46px 46px 30px 1fr; padding-block: 3px; }
 #workbench .diff-line span:nth-child(-n+2) { border-right: 1px solid var(--rule); font-size: 12px; color: var(--muted); text-align: right; padding-right: 9px; }
 #workbench .diff-line span:nth-child(3) { text-align: center; }

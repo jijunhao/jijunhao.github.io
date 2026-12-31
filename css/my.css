@@ -1,6 +1,20 @@
 .Cuteen_DarkSky { pointer-events: none; }
 #searchModal.modal { margin: 0 auto; bottom: auto; top: 10vh; border: 0; }
-#searchModal.modal[open] { display: block; }
+#searchModal.modal[open] { display: flex; flex-direction: column; overflow: hidden; }
+#searchModal .modal-content { display: flex; flex-direction: column; min-height: 0; }
+#searchModal .search-header { flex: none; }
+#searchModal .search-input { margin-bottom: 4px; }
+#searchResult h3 { margin: 16px 0 0; font-size: 15px; font-weight: 600; }
+#searchResult .search-result-title { display: block; width: fit-content; max-width: 100%; }
+#searchResult a:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+#searchResult p { color: #545d63; line-height: 1.65; }
+body.DarkMode #searchModal.modal { filter: none; background: #282c34; color: #e5e8ec; color-scheme: dark; }
+body.DarkMode #searchModal :is(.title, .fas, input, p, h3) { color: #e5e8ec; }
+body.DarkMode #searchModal #searchInput::placeholder { color: #a8b2bd; }
+body.DarkMode #searchResult .search-result-title { color: #76dcb2; }
+body.DarkMode #searchResult li { border-color: #495260; }
+body.DarkMode #searchResult .search-keyword { background: #554328; color: #ffe0a4; }
+#searchModal #searchInput::placeholder { color: #626c73; }
 #searchModal::backdrop { background: rgba(0, 0, 0, .5); }
 #searchModal .modal-close {
     float: right;
@@ -12,6 +26,31 @@
 }
 #searchModal .modal-close:focus-visible { outline: 2px solid currentColor; }
 html:has(#searchModal[open]) { overflow: hidden; }
+
+#articles { scroll-margin-top: 72px; }
+#articles:focus { outline: none; }
+.index-cover :is(a, button, .indicator-item):focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #21313f;
+}
+/* Keep the original 8px dots inside larger, non-overlapping click areas. */
+.index-cover.carousel .indicators .indicator-item {
+    width: 24px;
+    height: 24px;
+    margin: 16px 0;
+    border: 8px solid transparent;
+    background-clip: content-box;
+}
+#tag-wordcloud span.w1 { font-size: 12px; }
+#tag-wordcloud span a { display: inline-block; min-width: 26px; min-height: 26px; line-height: max(1.1em, 26px); text-align: center; }
+body:not(.DarkMode) #tag-wordcloud a { color: #357593; }
+body:not(.DarkMode) #tag-wordcloud :is(.w10, .w9, .w8) a { color: #00849e; }
+
+.index-cover .carousel-control:focus { background-color: rgba(0,0,0,.32); }
+.paging .page-info .b-text-gray { color: #525d65; }
+body.DarkMode .paging .page-info .b-text-gray { color: #d4e0e7; }
+body.DarkMode .chip-default .tag-length { color: #253749; }
 
 /* Here is your custom css styles. */
 /* Fall back to native MathML if the formula stylesheet is unavailable. */
@@ -25,6 +64,19 @@ html:has(#searchModal[open]) { overflow: hidden; }
 
 .index-cover .about-cover {
     visibility: visible;
+}
+
+/* Shade only photo headers. Tools and web navigation keep their solid bars. */
+body:has(.bg-cover) #headNav.nav-transparent {
+    text-shadow: 0 1px 4px #071728b3;
+    background-image: linear-gradient(#07192d59, transparent);
+}
+@media (min-width: 993px) {
+    .bg-cover::before { background: linear-gradient(#09192847, #09192830 44%, #09192812); }
+    .bg-cover .container { text-shadow: 0 1px 4px #071826aa, 0 1px 8px #07182655; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bg-cover::after { animation: none; }
 }
 
 /* Use the same breakpoint as the Materialize drawer. */
@@ -97,17 +149,13 @@ html:has(#searchModal[open]) { overflow: hidden; }
         font-size: 19px;
     }
     #searchModal #searchInput { font-size: 16px; height: 44px; }
-    #searchResult { margin: 0; overflow-wrap: anywhere; }
-    #searchResult .search-result-list { margin: 0; }
     #searchResult .search-result-title { font-size: 17px; color: #107959; }
-    body.DarkMode #searchResult .search-result-title { color: #76dcb2; }
-    #searchModal #searchInput::placeholder { color: #737d85; }
 
     /* The desktop invert filter makes the mobile drawer text nearly invisible. */
     body.DarkMode #headNav { opacity: 1; }
     .Cuteen_DarkSky { display: none !important; }
     body.DarkMode .stars-con :is(#stars, #stars2, #stars3) { animation: none; }
-    body.DarkMode #mobile-nav, body.DarkMode #searchModal.modal {
+    body.DarkMode #mobile-nav {
         filter: none;
         background: #282c34;
         color: #e5e8ec;
@@ -115,8 +163,7 @@ html:has(#searchModal[open]) { overflow: hidden; }
     body.DarkMode #mobile-nav .mobile-head { background: #343c47; opacity: 1; }
     body.DarkMode #mobile-nav .menu-list a, body.DarkMode #mobile-nav .menu-list i,
     body.DarkMode #mobile-nav .mobile-head :is(.logo-name, .logo-desc),
-    body.DarkMode #searchModal :is(.title, .fas, input, .search-result) { color: #e5e8ec !important; }
-    body.DarkMode #searchModal #searchInput::placeholder { color: #a8b2bd; }
+    body.DarkMode #mobile-nav .menu-list { color: #e5e8ec !important; }
     body.DarkMode .bg-cover :is(.title, .post-title) { color: #fff; }
     body.DarkMode .bg-cover.about-cover { filter: none; }
     body.DarkMode #headNav .brand-logo .logo-img { display: inline-block; filter: none; }

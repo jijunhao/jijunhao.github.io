@@ -11,9 +11,70 @@
     visibility: hidden;
 }
 
-#articleContent :focus {
-    outline: none;
+#articleContent :is(a, button, [tabindex="0"]):focus-visible,
+#article-share :focus-visible, #floating-toc-btn button:focus-visible, #toc-content a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
 }
+#articleContent .code-area button { color: #d9e1e8; }
+#articleContent .code-area button:focus-visible { outline-color: white; }
+#articleContent a, #artDetail .reprint a { color: #09694e; }
+#artDetail .tag_share .article-tag .chip, #artDetail .post-cate a { color: #09694e; }
+#artDetail .tag_share .article-tag .chip:hover { background: #09694e; }
+body.DarkMode #artDetail .post-cate a { color: #8ce7c3; }
+body.DarkMode #artDetail .tag_share .article-tag .chip {
+    filter: none;
+    opacity: 1;
+    background: transparent;
+    border-color: #76dcb2;
+    color: #8ce7c3;
+}
+body.DarkMode #artDetail .tag_share .article-tag .chip:hover { background: #34423f; }
+body.DarkMode #artDetail .reprint, body.DarkMode #artDetail .reprint-info { color: #dbe2e9; }
+body.DarkMode #articleContent a, body.DarkMode #artDetail .reprint a { color: #8ce7c3; }
+body.DarkMode #articleContent blockquote { background: #34423f !important; }
+body.DarkMode #articleContent :not(pre) > code { background: #554328; color: #ffe0a4; }
+body.DarkMode #articleContent th { color: #b7f4df; background: #34423f !important; }
+
+/* Fade only the sides with more formula to read. */
+#articleContent .katex-display:is(.more-left, .more-right) {
+    mask-image: linear-gradient(to right, var(--start, black), black 20px,
+                black calc(100% - 20px), var(--end, black));
+}
+#articleContent .katex-display.more-left { --start: transparent; }
+#articleContent .katex-display.more-right { --end: transparent; }
+
+.copy-fallback { position: fixed; top: 0; left: -200vw; opacity: 0; }
+.codecopy_notice {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 5px 10px;
+    color: white;
+    font: 14px/1.6 system-ui, sans-serif;
+    border-radius: 6px;
+    background: #23343f;
+    pointer-events: none;
+    z-index: 2;
+}
+.codecopy_notice:empty { display: none; }
+.code-area .codecopy_notice { top: 34px; right: 6px; }
+#article-share .social-share { position: relative; }
+#article-share .copy-link {
+    padding: 0;
+    font-size: 16px;
+    background: transparent;
+    border-color: #157457;
+    color: #157457;
+    cursor: pointer;
+}
+#article-share .copy-link i { font-family: "Font Awesome 6 Free" !important; }
+#article-share .codecopy_notice { font-family: system-ui, sans-serif !important; }
+body.DarkMode #article-share .copy-link { border-color: #8ce7c3; color: #8ce7c3; }
+#article-share .icon-wechat:focus-visible .wechat-qrcode { display: block; }
+#article-share .icon-wechat .wechat-qrcode :is(h4, p) { color: #334155; }
+#toc-content .toc-link { display: block; min-height: 26px; line-height: 1.65; }
+#toc-content .is-collapsed { visibility: hidden; }
 
 .toc-fixed {
     position: fixed;
@@ -51,7 +112,7 @@
 }
 
 #toc-content .toc-link:hover {
-    color: #42b983;
+    color: #09694e;
     font-weight: 700;
     text-decoration: underline;
 }
@@ -66,7 +127,7 @@
 }
 
 #toc-content .is-active-link {
-    color: #42b983;
+    color: #09694e;
 }
 
 #floating-toc-btn {
@@ -79,6 +140,8 @@
 }
 
 #floating-toc-btn .btn-floating {
+    border: none;
+    padding: 0;
     width: 48px;
     height: 48px;
 }
@@ -209,8 +272,6 @@ body.DarkMode #articleContent .paper-link { color: #76dcb2; }
     #articleContent pre code { white-space: pre; }
     #articleContent .code-area::after { margin-top: 16px; }
     #articleContent .code_copy, #articleContent .code-expand {
-        display: grid;
-        place-items: center;
         width: 44px;
         height: 44px;
         top: 0;
@@ -218,6 +279,7 @@ body.DarkMode #articleContent .paper-link { color: #76dcb2; }
         z-index: 1 !important;
     }
     #articleContent .code_copy { right: 44px; }
+    #articleContent .codecopy_notice { top: 44px; }
     #articleContent .code_lang { top: 22px; right: 90px; font-size: 13px; }
     /* Anchor KaTeX's visually hidden MathML to the scrollable expression. */
     #articleContent .katex { position: relative; }

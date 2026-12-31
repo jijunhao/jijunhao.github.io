@@ -507,7 +507,13 @@ function compare() {
 }
 before.oninput = after.oninput = resetDiff;
 trim.onchange = () => { if (diffStatus.textContent) compare(); };
-byId('diff-run').onclick = compare;
+byId('diff-run').onclick = () => {
+    compare();
+    // Keep the controls on screen when the comparison starts below the fold.
+    if (!diff.hidden && diff.getBoundingClientRect().top > window.innerHeight - 96) {
+        diff.scrollIntoView({ block: 'end', behavior: 'instant' });
+    }
+};
 for (const button of bench.querySelectorAll('[data-clear]')) button.onclick = () => {
     const field = byId(button.dataset.clear);
     field.value = '';

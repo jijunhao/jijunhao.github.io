@@ -1,31 +1,76 @@
-// Do not download or parse the full blog index until someone uses blog search.
-(() => {
+const shortcuts = [
+    ['json', 'JSON 解析', 'json格式化 json校验 json验证 json压缩 json预览 json可视化'],
+    ['time', '时间戳转换', '时间转换 日期转换 时间戳转换器 timestamp unix'],
+    ['ip', 'IP 查询', 'ip地址查询 公网ip ip归属地 ipv4 ipv6'],
+    ['codec', '编解码', '编码 解码 url编码 url解码 base64'],
+    ['diff', '文本对比', '文本比较 差异对比 文本差异 diff']
+];
+
+// Prefer standalone English words but allow prefixes such as Git in GitHub.
+function bestMatch(text, term) {
+    const at = text.indexOf(term);
+    if (at < 0) return null;
+    if (!/^[a-z0-9]+$/.test(term)) return { at, weight: 3 };
+    let best = null;
+    for (let i = at; i >= 0; i = text.indexOf(term, i + term.length)) {
+        const left = /[a-z0-9]/.test(text[i - 1] || '');
+        const right = /[a-z0-9]/.test(text[i + term.length] || '');
+        if (!left && !right) return { at: i, weight: 3 };
+        if (!left && term.length > 2) best ||= { at: i, weight: 2 };
+    }
+    return best;
+}
+
+export function rank(post, words) {
+    let score = post.heading === words.join(' ') ? 100 : 0;
+    let excerpt;
+    for (const word of words) {
+        const title = bestMatch(post.heading, word);
+        const match = bestMatch(post.text, word);
+        if (!title && !match) return null;
+        if (title) score += 10 + title.weight;
+        else score += match.weight;
+        if (match && (!excerpt || match.weight > excerpt.weight)) excerpt = { ...match, word };
+    }
+    return { ...post, score, excerpt };
+}
+
+export function matchTools(words) {
+    if (!words.length) return [];
+    return shortcuts.filter(([, name, aliases]) => {
+        const labels = [name.replace(/\s+/g, '').toLowerCase(), ...aliases.split(' ')];
+        return words.every(word => labels.some(label => bestMatch(label, word)));
+    });
+}
+
+if (typeof document !== 'undefined') setupSearch();
+
+function setupSearch() {
+    const dialog = document.getElementById('searchModal');
     const input = document.getElementById('searchInput');
     const result = document.getElementById('searchResult');
-    const dialog = document.getElementById('searchModal');
+    const display = value => Number(window.targetEncoding) === 1 && window.Traditionalized ? window.Traditionalized(value) : value;
+    const terms = () => (window.Simplized?.(input.value.trim()) ?? input.value.trim()).toLowerCase().split(/\s+/).filter(Boolean);
+    let posts;
+    let pending;
+
     for (const trigger of document.querySelectorAll('a[href="#searchModal"]')) {
         trigger.addEventListener('click', event => {
             event.preventDefault();
             dialog.showModal();
             input.focus();
+            result.scrollTop = 0;
         });
     }
     dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
         if (event.target !== dialog) return;
-        const { left, right, top, bottom } = dialog.getBoundingClientRect();
-        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-            dialog.close();
-        }
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     });
-    dialog.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            dialog.close();
-        }
-    });
-    let index;
 
+    // Fetch only after the first nonempty query. Tool links work even if this fails.
     async function loadIndex() {
         const response = await fetch(input.dataset.index);
         if (!response.ok) throw new Error('Search index unavailable');
@@ -34,60 +79,131 @@
         return Array.from(xml.querySelectorAll('entry'), entry => {
             const title = entry.querySelector('title').textContent.trim();
             const url = new URL(entry.querySelector('url').textContent.trim(), location.origin);
-            const content = entry.querySelector('content').textContent
-                .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-            return { title, url, content, text: (title + ' ' + content).toLowerCase() };
-        });
+            const content = entry.querySelector('content').textContent;
+            return { title, url, content, heading: title.toLowerCase(), text: content.toLowerCase() };
+        }).filter(post => post.url.origin === location.origin);
     }
 
-    function showResults(posts) {
-        const query = input.value.trim().toLowerCase();
-        result.replaceChildren();
-        if (!query) return;
-        const terms = query.split(/\s+/);
+    function add(list, href, title) {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = href;
+        link.className = 'search-result-title';
+        link.textContent = display(title);
+        row.append(link);
+        list.append(row);
+        return row;
+    }
+
+    function section(title) {
+        if (title) {
+            const label = document.createElement('h3');
+            label.textContent = display(title);
+            result.append(label);
+        }
         const list = document.createElement('ul');
         list.className = 'search-result-list';
-        for (const post of posts) {
-            if (post.url.origin !== location.origin || !terms.every(term => post.text.includes(term))) continue;
-            const row = document.createElement('li');
-            const link = document.createElement('a');
-            link.href = post.url.href;
-            link.className = 'search-result-title';
-            link.textContent = post.title;
-            row.append(link);
-            const at = post.content.toLowerCase().indexOf(terms[0]);
-            const desc = document.createElement('p');
-            desc.className = 'search-result';
-            if (at >= 0) {
-                const end = at + terms[0].length;
-                const keyword = document.createElement('em');
-                keyword.className = 'search-keyword';
-                keyword.textContent = post.content.slice(at, end);
-                desc.append(post.content.slice(Math.max(0, at - 20), at), keyword,
-                    post.content.slice(end, end + 80));
-            } else {
-                desc.textContent = post.content.slice(0, 100);
-            }
-            row.append(desc);
-            list.append(row);
-        }
-        result.append(list.children.length ? list : '没有找到相关文章');
+        result.append(list);
+        return list;
     }
 
-    input.addEventListener('input', () => {
-        if (!input.value.trim()) {
-            result.replaceChildren();
-        } else if (index) {
-            showResults(index);
-        } else if (!result.hasAttribute('aria-busy')) {
-            result.setAttribute('aria-busy', 'true');
-            result.textContent = '正在搜索…';
-            loadIndex().then(posts => {
-                index = posts;
-                showResults(posts);
-            }).catch(() => {
-                result.textContent = input.value.trim() ? '搜索索引加载失败，请重新输入以重试。' : '';
-            }).finally(() => result.removeAttribute('aria-busy'));
+    // The index may arrive after a tool link has already received keyboard focus.
+    // Keep those links mounted and replace only the loading message.
+    const status = document.createElement('p');
+    function renderArticles(message = '') {
+        status.remove();
+        const words = terms();
+        if (!words.length) return;
+        const hasTools = !!result.querySelector('a');
+        if (message) {
+            status.textContent = display(message);
+            result.append(status);
+            return;
+        }
+        const hits = posts.map(post => rank(post, words)).filter(Boolean).sort((a, b) => b.score - a.score);
+        if (!hits.length) {
+            if (!hasTools) result.textContent = display('没有找到相关文章或工具');
+            return;
+        }
+        const list = section(hasTools ? '相关文章' : '');
+        for (const { url, title, content, excerpt } of hits) {
+            const row = add(list, url.href, title);
+            const desc = document.createElement('p');
+            desc.className = 'search-result';
+            if (excerpt) {
+                const { at, word } = excerpt;
+                const end = at + word.length;
+                const mark = document.createElement('em');
+                mark.className = 'search-keyword';
+                mark.textContent = display(content.slice(at, end));
+                const start = Math.max(0, at - 20);
+                const stop = end + 72;
+                desc.append(start ? '…' : '', display(content.slice(start, at)), mark,
+                    display(content.slice(end, stop)), stop < content.length ? '…' : '');
+            } else {
+                desc.textContent = display(content.slice(0, 92)) + (content.length > 92 ? '…' : '');
+            }
+            row.append(desc);
+        }
+    }
+
+    function refresh() {
+        result.replaceChildren();
+        result.scrollTop = 0;
+        const words = terms();
+        if (!words.length) return;
+        const tools = matchTools(words);
+        if (tools.length) {
+            const list = section('常用工具');
+            for (const [key, name] of tools) add(list, '/tools/#' + key, name);
+        }
+        if (posts) return renderArticles();
+        renderArticles('正在搜索…');
+        if (pending) return;
+        result.setAttribute('aria-busy', 'true');
+        pending = loadIndex().then(data => {
+            posts = data;
+            renderArticles();
+        }).catch(() => renderArticles('文章索引加载失败，请重新输入以重试。')).finally(() => {
+            pending = null;
+            result.removeAttribute('aria-busy');
+        });
+    }
+    input.addEventListener('input', refresh);
+    dialog.addEventListener('keydown', async event => {
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            dialog.close();
+            return;
+        }
+        const fromInput = event.target === input;
+        if (!fromInput && !result.contains(event.target)) return;
+        if (fromInput && event.key === 'Enter') {
+            event.preventDefault();
+            const query = input.value;
+            if (pending && !result.querySelector('a')) await pending;
+            if (dialog.open && query === input.value && document.activeElement === input) {
+                result.querySelector('a')?.click();
+            }
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            const links = [...result.querySelectorAll('a')];
+            if (!links.length) return;
+            event.preventDefault();
+            const current = links.indexOf(event.target);
+            const next = event.key === 'ArrowDown' ? current + 1 : current - 1;
+            if (next < 0) input.focus();
+            else links[Math.min(next, links.length - 1)].focus();
         }
     });
-})();
+    // Tool links can change only the hash when searching from the workbench.
+    result.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        dialog.close();
+        if (link.pathname === '/tools/' && location.pathname === link.pathname) {
+            document.getElementById('tab-' + link.hash.slice(1))?.focus();
+            window.scrollTo(0, 0);
+        }
+    });
+}

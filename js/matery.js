@@ -1,3 +1,90 @@
+async function copyArticleText(button, text) {
+    const parent = button.parentElement;
+    let notice = parent.querySelector('.codecopy_notice');
+    if (!notice) {
+        notice = document.createElement('span');
+        notice.className = 'codecopy_notice';
+        notice.setAttribute('role', 'status');
+        parent.append(notice);
+    }
+    let success = false;
+    try {
+        await navigator.clipboard.writeText(text);
+        success = true;
+    } catch {
+        // Select outside the article so its copyright listener never alters code.
+        const field = document.createElement('textarea');
+        field.className = 'copy-fallback';
+        field.value = text;
+        field.readOnly = true;
+        document.body.append(field);
+        try {
+            field.select();
+            success = document.execCommand('copy') === true;
+        } catch {
+            success = false;
+        } finally {
+            field.remove();
+            button.focus({ preventScroll: true });
+        }
+    }
+    clearTimeout(notice.timer);
+    notice.textContent = success ? '复制成功' : '复制失败，请手动复制';
+    notice.timer = setTimeout(() => { notice.textContent = ''; }, 1800);
+}
+
+function setupArticleSharing() {
+    const share = document.querySelector('#article-share .social-share');
+    if (!share) return;
+    const labels = { wechat: '微信', qq: 'QQ', qzone: 'QQ 空间', weibo: '微博',
+        douban: '豆瓣', twitter: 'X', facebook: 'Facebook', linkedin: 'LinkedIn' };
+    for (const [site, name] of Object.entries(labels)) {
+        const link = share.querySelector('.icon-' + site);
+        if (!link) continue;
+        link.title = '分享到' + name;
+        link.setAttribute('aria-label', link.title);
+        if (site === 'wechat') {
+            link.addEventListener('keydown', event => {
+                if (event.key === 'Escape') link.blur();
+            });
+        } else {
+            if (link.protocol === 'http:') link.protocol = 'https:';
+            link.rel = 'noopener noreferrer';
+        }
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'social-share-icon copy-link';
+    button.title = '复制文章链接';
+    button.setAttribute('aria-label', button.title);
+    const icon = document.createElement('i');
+    icon.className = 'fas fa-link';
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(icon);
+    button.addEventListener('click', () => copyArticleText(button, location.origin + location.pathname));
+    share.prepend(button);
+}
+
+function markWideEquations() {
+    const formulas = document.querySelectorAll('#articleContent .katex-display');
+    if (!formulas.length) return;
+    function update(el) {
+        const extra = el.scrollWidth - el.clientWidth;
+        el.classList.toggle('more-left', el.scrollLeft > 1);
+        el.classList.toggle('more-right', extra - el.scrollLeft > 1);
+        if (extra > 1) el.tabIndex = 0;
+        else el.removeAttribute('tabindex');
+    }
+    const observer = window.ResizeObserver && new ResizeObserver(entries => {
+        for (const { target } of entries) update(target);
+    });
+    for (const el of formulas) {
+        observer?.observe(el);
+        el.addEventListener('scroll', () => update(el), { passive: true });
+    }
+    document.fonts.ready.then(() => formulas.forEach(update));
+}
+
 $(function () {
     /**
      * 添加文章卡片hover效果.
@@ -89,6 +176,8 @@ $(function () {
 
     /*文章内容详情的一些初始化特性*/
     let articleInit = function () {
+        setupArticleSharing();
+        markWideEquations();
         $('#articleContent a').attr('target', '_blank');
 
         // A normal link always works, including on mobile and without a PDF viewer.
@@ -250,6 +339,7 @@ function applyNightMode(dark) {
     const icon = document.getElementById('sum-moon-icon');
     icon.classList.toggle('fa-sun', dark);
     icon.classList.toggle('fa-moon', !dark);
+    document.dispatchEvent(new Event('themechange'));
 }
 
 let dark = false;
