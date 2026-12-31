@@ -79,6 +79,20 @@ body:has(.bg-cover) #headNav.nav-transparent {
     .bg-cover::after { animation: none; }
 }
 
+.site-subtitle {
+    display: block;
+    container: topics / inline-size;
+}
+.site-subtitle > span:not(.topic-divider) { display: inline-block; }
+@container topics (width < 27em) {
+    .site-subtitle > .topic-divider:nth-last-child(2) { display: none; }
+    .site-subtitle > span:last-child { display: block; }
+}
+@container topics (width < 18em) {
+    .site-subtitle > .topic-divider { display: none; }
+    .site-subtitle > span:not(.topic-divider) { display: block; }
+}
+
 /* Use the same breakpoint as the Materialize drawer. */
 @media (max-width: 992px) {
     :root {
